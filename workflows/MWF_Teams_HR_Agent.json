@@ -4,9 +4,9 @@
   "active": true,
   "activeVersionId": "bfd6d130-2560-4dc1-b787-7d6b0a6f0a2c",
   "createdAt": "2026-08-14T06:02:15.587Z",
-  "updatedAt": "2026-11-20T15:21:44.034Z",
+  "updatedAt": "2026-11-28T09:15:56.573Z",
   "isArchived": false,
-  "versionId": "bfd6d130-2560-4dc1-b787-7d6b0a6f0a2c",
+  "versionId": "8b204ced-04c0-4cb1-aab0-bd420f8d0980",
   "triggerCount": 1,
   "nodes": [
     {
@@ -975,8 +975,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
       "typeVersion": 1,
       "position": [
-        304,
-        1056
+        296,
+        1048
       ],
       "id": "8107c926-f8b9-48b7-b120-9c8b914485ff",
       "name": "OpenRouter Chat Model",
