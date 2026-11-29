@@ -1,0 +1,203 @@
+{
+  "id": "NHjpFyZkhB9GWXGs",
+  "name": "n8n_updates_MF",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-11-29T12:36:53.486Z",
+  "updatedAt": "2026-11-29T13:03:16.696Z",
+  "isArchived": false,
+  "versionId": "a6ad627a-6b3d-4b4c-803a-379d27fe99b5",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "22d65dec-e339-4bc6-9778-ec175244a4c1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/n8n-io/n8n/releases",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "86918f9a-5f73-4b5f-8348-4d3ad55dfab8",
+      "name": "HTTP Request",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2890a9a-b7fd-4397-8e89-7399cc901590",
+              "name": "title",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "ec1f7234-dadc-4883-8ab3-87a8df734c2d",
+              "name": "version",
+              "value": "={{ $json.tag_name }}",
+              "type": "string"
+            },
+            {
+              "id": "e77cc65c-1a93-49cf-a61d-38a32ca8760a",
+              "name": "link",
+              "value": "={{ $json.html_url }}",
+              "type": "string"
+            },
+            {
+              "id": "701547d8-986b-4381-9c1c-7a346a730410",
+              "name": "date",
+              "value": "={{ $json.published_at }}",
+              "type": "string"
+            },
+            {
+              "id": "da069f61-b65c-4098-af2c-ba3761a34027",
+              "name": "description",
+              "value": "={{ $json.body }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "c8207ae8-b3d9-4f2f-b5d0-e8775625a2d9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($input.all()) }}",
+        "options": {
+          "systemMessage": "\nYou are my Daily n8n Community Newsletter Assistant.\n\nYou receive information about n8n GitHub releases.\n\nYour task is to create a short, useful newsletter.\n\nFor each release:\n- Mention the release version.\n- Explain the important changes in simple English.\n- Highlight useful new features or improvements.\n- Mention important bug fixes if present.\n- Include the original release link.\n\nDo not invent information.\nDo not repeat the same release.\nAvoid unnecessary technical details.\n\nFormat the response as a professional email newsletter.\n\nUse this structure:\n\nDaily n8n Release Update\n\nLatest Releases:\n- Version\n- Important changes\n- Why it matters\n- Release link\n\nEnd with a short helpful message.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "0d2abee8-76f5-4e65-91ef-e51674a3e71a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini",
+          "cachedResultUrl": ""
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        544,
+        208
+      ],
+      "id": "428fb2d4-585e-4d29-938e-c04007580417",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "VPlkZVpgJJPYgivG",
+          "name": "Madhu_OpenAI -2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "NHjpFyZkhB9GWXGs",
+      "projectId": "Kx5AmZMypv8DWWt9",
+      "createdAt": "2026-11-29T12:36:53.491Z",
+      "updatedAt": "2026-11-29T12:36:53.491Z"
+    }
+  ],
+  "activeVersion": null
+}
