@@ -1,0 +1,629 @@
+{
+  "id": "XcEx4dgofMHKvsQa",
+  "name": "Duplicate [SWF] Create_Salesforce_Case copy",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-11-29T06:48:29.791Z",
+  "updatedAt": "2026-11-29T06:51:13.056Z",
+  "isArchived": false,
+  "versionId": "1397f453-f4bf-4882-bd07-1772583249dc",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5bfc48b8-544e-475e-84a8-772ad4aa80d2",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1120,
+        -288
+      ],
+      "id": "9dafa833-c455-4501-81e2-1c4f5405994c",
+      "name": "Case created?",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "warehouseId": {
+          "__rl": true,
+          "value": "322f5fdc0a818d07",
+          "mode": "list",
+          "cachedResultName": "Serverless Starter Warehouse",
+          "cachedResultUrl": "https://dbc-c445a5af-7020.cloud.databricks.com/sql/warehouses/322f5fdc0a818d07"
+        },
+        "query": "=INSERT INTO workspace.agentic_support.request_tracker\n  (kind, external_system, external_id, external_alt, customer_id, order_id, whatsapp_phone, language, last_status)\nVALUES (\n  'case',\n  'salesforce',\n  '{{ $('Create Case').first().json.id }}',\n  NULLIF('{{ $('Fetch CaseNumber').first().json.CaseNumber }}', ''),\n  '{{ String($('Build case fields').first().json.customer_id ?? '').replace(/'/g, \"''\") }}',\n  NULLIF('{{ String($('Build case fields').first().json.order_id ?? '').replace(/'/g, \"''\") }}', ''),\n  NULLIF(REPLACE(REPLACE('{{ String($('Build case fields').first().json.phone ?? '').replace(/'/g, \"''\") }}', '+', ''), ' ', ''), ''),\n  NULLIF('{{ String($('Build case fields').first().json.language ?? '').replace(/'/g, \"''\") }}', ''),\n  'New'\n)",
+        "queryParameters": {
+          "parameters": []
+        }
+      },
+      "type": "n8n-nodes-base.databricks",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        -400
+      ],
+      "id": "897e5267-6107-49ae-a445-27497bc40e92",
+      "name": "Log request",
+      "retryOnFail": true,
+      "credentials": {
+        "databricksApi": {
+          "id": "ZFuywACgqSLruVqu",
+          "name": "Mounika Databricks account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "case",
+        "type": "=",
+        "additionalFields": {
+          "customFieldsUi": {
+            "customFieldsValues": [
+              {
+                "fieldId": "Customer_Id__c",
+                "value": "={{ $('Build case fields').first().json.customer_id }}"
+              }
+            ]
+          },
+          "description": "={{ $('Build case fields').first().json.details }}",
+          "priority": "={{ $('Build case fields').first().json.sf_priority }}",
+          "reason": "={{ $('Build case fields').first().json.reason }}",
+          "status": "=New",
+          "subject": "={{ $('Build case fields').first().json.subject }}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        -288
+      ],
+      "id": "36b5f3e6-e1b2-4e79-b956-67cb3972cfea",
+      "name": "Create Case",
+      "alwaysOutputData": true,
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "VlHF4T5DMFTy6KSY",
+          "name": "Mounika_Salesforce account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "customer_id"
+            },
+            {
+              "name": "order_id"
+            },
+            {
+              "name": "subject"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "category"
+            },
+            {
+              "name": "phone"
+            },
+            {
+              "name": "language"
+            },
+            {
+              "name": "priority"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -288
+      ],
+      "id": "4374a721-7c5e-4310-aef3-0cfb0916d6f3",
+      "name": "Execute Workflow Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8b7336a2-dc77-4acd-809f-6813cb5ff458",
+              "name": "success",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "332ef255-5d4e-4396-b46c-085596945283",
+              "name": "case_id",
+              "value": "={{ $('Fetch CaseNumber').item.json.CaseNumber }}",
+              "type": "string"
+            },
+            {
+              "id": "7c329746-5418-4313-9f46-0952333644a9",
+              "name": "message",
+              "value": "=Case logged. Expected response time: {{ $('Get lane text').first().json.response_time }}. Next steps: {{ $('Get lane text').first().json.next_steps }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1792,
+        -384
+      ],
+      "id": "b5e85a43-67e9-489e-afbb-4b717f11d585",
+      "name": "Return success"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7ca141e0-a3e6-401e-b788-5e2cc192163f",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "d2ce4ef1-e783-4549-8bf1-392645a2929b",
+              "name": "message",
+              "value": "The request could not be logged. Apologise, do not guess, and offer to try again.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1344,
+        -32
+      ],
+      "id": "a56843d8-ba18-445f-b62f-1acf6fc536c5",
+      "name": "Return failure"
+    },
+    {
+      "parameters": {
+        "resource": "search",
+        "query": "=SELECT CaseNumber FROM Case WHERE Id = '{{ $('Create Case').item.json.id }}'"
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        -384
+      ],
+      "id": "2543459a-b3e6-475f-883a-921913bfd04a",
+      "name": "Fetch CaseNumber",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "VlHF4T5DMFTy6KSY",
+          "name": "Mounika_Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "Y6c1mzvsWWlxB2XK",
+          "mode": "list",
+          "cachedResultName": "case_lanes",
+          "cachedResultUrl": "/projects/xuQhXJEHtH8zY0MB/datatables/Y6c1mzvsWWlxB2XK"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lane",
+              "keyValue": "={{ $json.lane }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        -288
+      ],
+      "id": "24d7af52-8c0f-4c9a-b77e-a7e1f48b2641",
+      "name": "Get lane text"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "601f69f0-e818-4a50-b425-717c563d7a7d",
+              "name": "reason",
+              "value": "={{ $json.kind === 'escalation' ? 'General' : (['Carrier claim','Review','Address','Warranty'].find(v => v.toLowerCase() === String($json.category ?? '').trim().toLowerCase()) ?? 'General') }}",
+              "type": "string"
+            },
+            {
+              "id": "864d300c-78bd-4143-88be-d91965ffbef2",
+              "name": "urgent",
+              "value": "={{ $json.kind === 'escalation' || ['urgent','high'].includes(String($json.priority ?? '').trim().toLowerCase()) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "5a27405d-2f70-4654-9191-e995d0f401bc",
+              "name": "hot",
+              "value": "={{ $json.kind === 'escalation' || String($json.priority ?? '').trim().toLowerCase() === 'urgent' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "8d6334e0-0687-4849-a528-3a8204e1c3a7",
+              "name": "base_subject",
+              "value": "={{ String($json.subject ?? '').trim() || ($json.kind === 'escalation' ? 'Escalation: ' + (String($json.reason_code ?? '').trim().replace(/_/g, ' ') || 'needs a senior colleague') : 'Customer request') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        -288
+      ],
+      "id": "9c4bade4-6c8b-48a8-8f32-9ab67f0de964",
+      "name": "Classify"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d3af9b6e-51b7-456a-a0f8-fdee61128fe0",
+              "name": "subject",
+              "value": "={{ $json.hot && !$json.base_subject.startsWith('[URGENT]') ? '[URGENT] ' + $json.base_subject : $json.base_subject }}",
+              "type": "string"
+            },
+            {
+              "id": "d7d0f27a-1639-41f2-b1ba-d62dc9d6d8fe",
+              "name": "sf_priority",
+              "value": "={{ $json.urgent ? 'High' : 'Medium' }}",
+              "type": "string"
+            },
+            {
+              "id": "ca94eefb-0098-4d47-a88e-8b7ab9b3f850",
+              "name": "lane",
+              "value": "={{ $json.urgent ? 'urgent' : $json.reason }}",
+              "type": "string"
+            },
+            {
+              "id": "c506d963-d06e-46dd-8628-24ab46be19f7",
+              "name": "details",
+              "value": "={{ [String($json.description ?? '').trim(), $json.order_id ? 'Order: ' + $json.order_id : null, 'Customer: ' + $json.customer_id, $json.phone ? 'Reply on WhatsApp: +' + String($json.phone).replace('+','') : null, $json.language ? 'Customer language: ' + $json.language : null].filter(Boolean).join('\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -288
+      ],
+      "id": "989b67f2-453d-463e-9e9c-70ea2060faf7",
+      "name": "Build case fields"
+    },
+    {
+      "parameters": {
+        "content": "Receives the agent’s inputs",
+        "height": 80,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -32,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "bfc7df8c-cf56-44a8-b7c8-bc8ea39eb961",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Works out the case’s reason and whether it’s urgent",
+        "height": 80,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        192,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "8cc8ed7f-9aec-4d37-9686-c271ba58153c",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Builds the final subject, priority and description text",
+        "height": 96,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        416,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "95c896f7-a634-4789-b79a-457d864d9621",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Looks up the response time and next steps for this lane in the case_lanes data table",
+        "height": 96,
+        "width": 198
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        608,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "3d8e7510-6ccd-41b3-b6ba-b3b22f542337",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "Creates the Salesforce Case (Status New, Subject, Description, Priority, Reason, Customer_Id__c)",
+        "height": 112,
+        "width": 182
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        848,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "d923457b-797c-4f2a-8a9a-4c7b54197d81",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "Case created?",
+        "height": 80,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1104,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "dc1f9483-633e-4f1e-89a8-a0b5cfb8f4c3",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "Writes a tracking row to request_tracker in Databricks",
+        "height": 96,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "6fe8ecef-e1c6-490c-b179-7b316afc3fbc",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "Sends the result back to the agent\nsuccess: true, case_id, message",
+        "height": 96,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1776,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "09a93233-ffdb-480f-9cbb-ac1a40c95ea2",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "Sends the failure result back\nsuccess: false, message",
+        "height": 96,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1328,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "cf442212-2774-45be-aed8-edf443c82644",
+      "name": "Sticky Note9"
+    }
+  ],
+  "connections": {
+    "Case created?": {
+      "main": [
+        [
+          {
+            "node": "Fetch CaseNumber",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Case": {
+      "main": [
+        [
+          {
+            "node": "Case created?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Classify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log request": {
+      "main": [
+        [
+          {
+            "node": "Return success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch CaseNumber": {
+      "main": [
+        [
+          {
+            "node": "Log request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get lane text": {
+      "main": [
+        [
+          {
+            "node": "Create Case",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify": {
+      "main": [
+        [
+          {
+            "node": "Build case fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build case fields": {
+      "main": [
+        [
+          {
+            "node": "Get lane text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {
+    "Execute Workflow Trigger": [
+      {
+        "json": {
+          "customer_id": "CUST-1005",
+          "order_id": "ORD-5001",
+          "subject": "Parcel shows delivered but not received",
+          "description": "Customer says the parcel was marked delivered on 1 Nov but nothing arrived.",
+          "category": "Carrier claim",
+          "phone": "+919876543210",
+          "language": "English",
+          "priority": "medium"
+        }
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "id": "qr19h78HfheBzgb6",
+      "name": "Create Case",
+      "createdAt": "2026-11-29T06:48:27.067Z",
+      "updatedAt": "2026-11-29T06:48:27.067Z"
+    }
+  ],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "XcEx4dgofMHKvsQa",
+      "projectId": "xuQhXJEHtH8zY0MB",
+      "createdAt": "2026-11-29T06:48:29.795Z",
+      "updatedAt": "2026-11-29T06:48:29.795Z"
+    }
+  ],
+  "activeVersion": null
+}
