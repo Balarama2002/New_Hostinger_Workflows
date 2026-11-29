@@ -4,7 +4,7 @@
   "active": true,
   "activeVersionId": "c3e82079-4957-4b52-a047-f6d145c7ce6a",
   "createdAt": "2026-09-02T07:31:18.998Z",
-  "updatedAt": "2026-11-20T15:23:26.745Z",
+  "updatedAt": "2026-11-29T07:13:29.584Z",
   "isArchived": false,
   "versionId": "c3e82079-4957-4b52-a047-f6d145c7ce6a",
   "triggerCount": 1,
@@ -523,7 +523,10 @@
       }
     ]
   },
-  "meta": null,
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
   "tags": [],
   "shared": [
     {
