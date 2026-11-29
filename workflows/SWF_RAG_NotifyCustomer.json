@@ -4,9 +4,9 @@
   "active": true,
   "activeVersionId": "ca971c32-b677-4608-9ba2-20ef61d06c03",
   "createdAt": "2026-08-20T11:19:57.531Z",
-  "updatedAt": "2026-11-25T18:03:43.280Z",
+  "updatedAt": "2026-11-29T07:23:41.134Z",
   "isArchived": false,
-  "versionId": "8cdbe7b3-4e9f-4847-9f14-2ea1bbb28e09",
+  "versionId": "0ba6e52d-5946-4553-8299-291f9cfac621",
   "triggerCount": 1,
   "nodes": [
     {
@@ -113,7 +113,7 @@
           "mode": "list",
           "cachedResultName": "Service Request"
         },
-        "summary": "={{ JSON.parse($json.output).summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
+        "summary": "={{ JSON.parse($json.output.replace(/```json/gi, '').replace(/```/g, '').trim()).summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
         "additionalFields": {
           "description": "={{ JSON.parse($json.output).description }} ",
           "priority": {
