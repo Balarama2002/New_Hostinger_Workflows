@@ -4,7 +4,7 @@
   "active": true,
   "activeVersionId": "77eb92ff-6076-4b8e-9167-1c9e6e357920",
   "createdAt": "2026-11-03T18:46:59.530Z",
-  "updatedAt": "2026-11-20T15:23:07.618Z",
+  "updatedAt": "2026-11-29T07:13:41.103Z",
   "isArchived": false,
   "versionId": "77eb92ff-6076-4b8e-9167-1c9e6e357920",
   "triggerCount": 1,
@@ -136,7 +136,9 @@
     ]
   },
   "meta": {
-    "templateCredsSetupCompleted": true
+    "templateCredsSetupCompleted": true,
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
   },
   "tags": [],
   "shared": [
