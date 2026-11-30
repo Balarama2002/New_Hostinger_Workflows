@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-11-29T06:48:29.791Z",
-  "updatedAt": "2026-11-29T06:51:13.056Z",
+  "updatedAt": "2026-11-30T06:46:29.248Z",
   "isArchived": false,
-  "versionId": "1397f453-f4bf-4882-bd07-1772583249dc",
+  "versionId": "570b578b-b868-4fd4-894b-2b8af54bb90c",
   "triggerCount": 0,
   "nodes": [
     {
@@ -272,7 +272,7 @@
             {
               "id": "601f69f0-e818-4a50-b425-717c563d7a7d",
               "name": "reason",
-              "value": "={{ $json.kind === 'escalation' ? 'General' : (['Carrier claim','Review','Address','Warranty'].find(v => v.toLowerCase() === String($json.category ?? '').trim().toLowerCase()) ?? 'General') }}",
+              "value": "={{ $json.kind === 'escalation' ? 'General' : (['Carrier claim','Review','Address','Warranty'].find(v => v.toLowerCase() === String($json.category ?? '').trim().toLowerCase()) ?? 'General') }}\n\n // If the kind is 'escalation', assign the category as 'General'\n // Otherwise, check whether the incoming category matches an allowed category\n// If no matching category is found, assign 'General' as the default",
               "type": "string"
             },
             {
@@ -426,14 +426,14 @@
     },
     {
       "parameters": {
-        "content": "Case created?",
-        "height": 80,
-        "width": 150
+        "content": "Case created?\nChecks that Salesforce returned a case Id. True: continue. False: tell the agent it failed.",
+        "height": 128,
+        "width": 198
       },
       "type": "n8n-nodes-base.stickyNote",
       "position": [
         1104,
-        -96
+        -112
       ],
       "typeVersion": 1,
       "id": "dc1f9483-633e-4f1e-89a8-a0b5cfb8f4c3",
@@ -483,6 +483,21 @@
       "typeVersion": 1,
       "id": "cf442212-2774-45be-aed8-edf443c82644",
       "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "Gets the readable case number (for example 00001071) from the Id.",
+        "height": 96,
+        "width": 166
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1328,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "25ac8fd6-80d3-47b2-81b4-1f5c1a8fc1de",
+      "name": "Sticky Note10"
     }
   ],
   "connections": {
