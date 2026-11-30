@@ -4,9 +4,9 @@
   "active": true,
   "activeVersionId": "776e4c22-3eb2-4fe6-b01e-7f7158fd8da6",
   "createdAt": "2026-11-27T07:33:05.017Z",
-  "updatedAt": "2026-11-27T10:49:40.141Z",
+  "updatedAt": "2026-11-30T07:53:56.133Z",
   "isArchived": false,
-  "versionId": "776e4c22-3eb2-4fe6-b01e-7f7158fd8da6",
+  "versionId": "d5d6dd60-914a-4e6d-acb2-5eaa257042da",
   "triggerCount": 1,
   "nodes": [
     {
@@ -32,7 +32,7 @@
       "type": "n8n-nodes-base.html",
       "typeVersion": 1.2,
       "position": [
-        672,
+        896,
         -96
       ],
       "id": "646a756a-b7be-4e19-8272-980d6bc3c874",
@@ -51,7 +51,7 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        896,
+        1120,
         0
       ],
       "id": "9082cbff-7161-44cc-b7d2-17c6047a5160",
@@ -104,7 +104,7 @@
       "type": "n8n-nodes-base.html",
       "typeVersion": 1.2,
       "position": [
-        672,
+        896,
         96
       ],
       "id": "978e4b3d-9f89-4484-b131-d40be2251b23",
@@ -128,7 +128,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        448,
+        672,
         -96
       ],
       "id": "d034b9fc-1485-4dc7-94a2-388837ac6342",
@@ -152,11 +152,85 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        448,
+        672,
         96
       ],
       "id": "8ae6e5b1-8112-4423-b7ad-01c08b4594af",
       "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "rk4ZEwr51UuUX1JH",
+          "mode": "list",
+          "cachedResultName": "HR_Employee_Master",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/rk4ZEwr51UuUX1JH"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Employee_Name": "={{ $json.body.name }}",
+            "Employee_Email": "={{ $json.body.username }}",
+            "Role": "={{ $json.body.role }}",
+            "Employee_Department": "={{ $json.body.department }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Employee_Name",
+              "displayName": "Employee_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Employee_Email",
+              "displayName": "Employee_Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Employee_Department",
+              "displayName": "Employee_Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "76c63079-5507-44d9-b112-eff09f6692e7",
+      "name": "Insert row"
     }
   ],
   "connections": {
@@ -186,7 +260,7 @@
       "main": [
         [
           {
-            "node": "Edit Fields",
+            "node": "Insert row",
             "type": "main",
             "index": 0
           }
@@ -232,6 +306,17 @@
           }
         ]
       ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "nodeGroups": [],
@@ -247,7 +332,7 @@
           "headers": {
             "host": "n8n.srv1901759.hstgr.cloud",
             "user-agent": "node",
-            "content-length": "370",
+            "content-length": "400",
             "accept": "*/*",
             "accept-encoding": "br, gzip, deflate",
             "accept-language": "*",
@@ -269,16 +354,16 @@
             "action": "account_activation",
             "type": "account_activation",
             "event": "ACCOUNT_ACTIVATION",
-            "username": "tghai@techygeekhub.com",
-            "name": "TGH AI",
-            "email": "tghai@techygeekhub.com",
-            "full_name": "TGH AI",
-            "user_name": "tghai",
-            "username_prefix": "tghai",
+            "username": "sumit.aggarwal@techygeekhub.com",
+            "name": "Sumit",
+            "email": "sumit.aggarwal@techygeekhub.com",
+            "full_name": "Sumit",
+            "user_name": "sumit.aggarwal",
+            "username_prefix": "sumit.aggarwal",
             "department": "Engineering & IT",
-            "role": "technical",
-            "created_at": "2026-11-27T10:30:37.369Z",
-            "timestamp": "2026-11-27T10:30:37.369Z"
+            "role": "admin",
+            "created_at": "2026-11-29T08:08:23.812Z",
+            "timestamp": "2026-11-29T08:08:23.812Z"
           },
           "webhookUrl": "https://n8n.srv1901759.hstgr.cloud/webhook/email-service",
           "executionMode": "production"
