@@ -2,11 +2,11 @@
   "id": "9sBzfdzAz6mYV1Za",
   "name": "MWF_Send Email Notification",
   "active": true,
-  "activeVersionId": "776e4c22-3eb2-4fe6-b01e-7f7158fd8da6",
+  "activeVersionId": "aa738cb7-3559-4901-8929-5c2c5af2a3e8",
   "createdAt": "2026-11-27T07:33:05.017Z",
-  "updatedAt": "2026-11-30T07:53:56.133Z",
+  "updatedAt": "2026-12-01T10:39:47.476Z",
   "isArchived": false,
-  "versionId": "d5d6dd60-914a-4e6d-acb2-5eaa257042da",
+  "versionId": "aa738cb7-3559-4901-8929-5c2c5af2a3e8",
   "triggerCount": 1,
   "nodes": [
     {
@@ -19,7 +19,7 @@
       "typeVersion": 2.2,
       "position": [
         0,
-        0
+        272
       ],
       "id": "2f962b1a-032d-4616-a8b2-33b894b8f336",
       "name": "Webhook",
@@ -33,7 +33,7 @@
       "typeVersion": 1.2,
       "position": [
         896,
-        -96
+        -64
       ],
       "id": "646a756a-b7be-4e19-8272-980d6bc3c874",
       "name": "HTML"
@@ -52,7 +52,7 @@
       "typeVersion": 2,
       "position": [
         1120,
-        0
+        32
       ],
       "id": "9082cbff-7161-44cc-b7d2-17c6047a5160",
       "name": "Send a message",
@@ -91,8 +91,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        224,
-        0
+        0,
+        -288
       ],
       "id": "a0d6b67e-380d-419d-a639-3b5a516c17d3",
       "name": "If"
@@ -105,7 +105,7 @@
       "typeVersion": 1.2,
       "position": [
         896,
-        96
+        128
       ],
       "id": "978e4b3d-9f89-4484-b131-d40be2251b23",
       "name": "HTML1"
@@ -129,7 +129,7 @@
       "typeVersion": 3.5,
       "position": [
         672,
-        -96
+        -64
       ],
       "id": "d034b9fc-1485-4dc7-94a2-388837ac6342",
       "name": "Edit Fields"
@@ -153,7 +153,7 @@
       "typeVersion": 3.5,
       "position": [
         672,
-        96
+        128
       ],
       "id": "8ae6e5b1-8112-4423-b7ad-01c08b4594af",
       "name": "Edit Fields1"
@@ -227,10 +227,379 @@
       "typeVersion": 1.1,
       "position": [
         448,
-        -96
+        -64
       ],
       "id": "76c63079-5507-44d9-b112-eff09f6692e7",
       "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.query.action }}",
+                    "rightValue": "account_activation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "43749963-a181-410a-83e8-3c2844bac921"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Activate_Account"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "42a84eaa-9834-4038-9c95-28a8845e834f",
+                    "leftValue": "={{ $json.query.action }}",
+                    "rightValue": "send_otp",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Send_OTP"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "e428facd-ccaf-41ad-8df7-f6cb60d2db8e",
+                    "leftValue": "={{ $json.query.action }}",
+                    "rightValue": "role_updated",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Update_Role"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "529aa016-9d3d-47da-8b9a-7263c912183a",
+                    "leftValue": "={{ $json.query.action }}",
+                    "rightValue": "sync_users",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Sync_Users"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8c0dbf70-99a8-4d75-9f6a-08e3c900494a",
+                    "leftValue": "={{ $json.query.action }}",
+                    "rightValue": "user_deleted",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Delete Users"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "93b308e8-c507-4d96-aa22-2ae205144a72",
+                    "leftValue": "={{ $json.query.action }}",
+                    "rightValue": "delete_all_users",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "delete_all_users"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        208
+      ],
+      "id": "7002254c-a6cb-48f1-a2d6-7b8ef5cc2a4d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "rk4ZEwr51UuUX1JH",
+          "mode": "list",
+          "cachedResultName": "HR_Employee_Master",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/rk4ZEwr51UuUX1JH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Employee_Email",
+              "keyValue": "={{ $json.body.username }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Role": "={{ $json.body.role }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Employee_Name",
+              "displayName": "Employee_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Employee_Email",
+              "displayName": "Employee_Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Employee_Department",
+              "displayName": "Employee_Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        272
+      ],
+      "id": "ccf3bf82-b3ab-484f-8823-3358c02ba2e5",
+      "name": "Update row(s)"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "rk4ZEwr51UuUX1JH",
+          "mode": "list",
+          "cachedResultName": "HR_Employee_Master",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/rk4ZEwr51UuUX1JH"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Employee_Email",
+              "keyValue": "={{ $json.body.username }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        656
+      ],
+      "id": "931b809f-255a-4ac6-a662-559af138a46a",
+      "name": "Delete row(s)"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "rk4ZEwr51UuUX1JH",
+          "mode": "list",
+          "cachedResultName": "HR_Employee_Master",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/rk4ZEwr51UuUX1JH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Employee_Email",
+              "keyValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Employee_Name": "={{ $json.name }}",
+            "Employee_Email": "={{ $json.email }}",
+            "Employee_Department": "={{ $json.department }}",
+            "Role": "={{ $json.role }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Employee_Name",
+              "displayName": "Employee_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Employee_Email",
+              "displayName": "Employee_Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Employee_Department",
+              "displayName": "Employee_Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        464
+      ],
+      "id": "259cff45-1903-4436-b822-e9c22a522cc1",
+      "name": "Upsert row(s)"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "body.users",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        464
+      ],
+      "id": "16c87184-6915-4548-8c9a-47816e0f843c",
+      "name": "Split Out"
     }
   ],
   "connections": {
@@ -238,7 +607,7 @@
       "main": [
         [
           {
-            "node": "If",
+            "node": "Switch",
             "type": "main",
             "index": 0
           }
@@ -258,20 +627,8 @@
     },
     "If": {
       "main": [
-        [
-          {
-            "node": "Insert row",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Edit Fields1",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        [],
+        []
       ]
     },
     "HTML1": {
@@ -317,6 +674,63 @@
           }
         ]
       ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Upsert row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "nodeGroups": [],
@@ -332,7 +746,7 @@
           "headers": {
             "host": "n8n.srv1901759.hstgr.cloud",
             "user-agent": "node",
-            "content-length": "400",
+            "content-length": "871",
             "accept": "*/*",
             "accept-encoding": "br, gzip, deflate",
             "accept-language": "*",
@@ -347,23 +761,49 @@
           },
           "params": {},
           "query": {
-            "action": "account_activation",
-            "type": "account_activation"
+            "action": "sync_users",
+            "type": "sync_users"
           },
           "body": {
-            "action": "account_activation",
-            "type": "account_activation",
-            "event": "ACCOUNT_ACTIVATION",
-            "username": "sumit.aggarwal@techygeekhub.com",
-            "name": "Sumit",
-            "email": "sumit.aggarwal@techygeekhub.com",
-            "full_name": "Sumit",
-            "user_name": "sumit.aggarwal",
-            "username_prefix": "sumit.aggarwal",
-            "department": "Engineering & IT",
-            "role": "admin",
-            "created_at": "2026-11-29T08:08:23.812Z",
-            "timestamp": "2026-11-29T08:08:23.812Z"
+            "action": "sync_users",
+            "type": "sync_users",
+            "timestamp": "2026-12-01T10:35:56.699Z",
+            "event": "SYNC_USERS",
+            "count": 4,
+            "users": [
+              {
+                "email": "cbala@techygeekhub.com",
+                "username": "cbala@techygeekhub.com",
+                "name": "Cherukuri Bala Rama Krishna",
+                "full_name": "Cherukuri Bala Rama Krishna",
+                "department": "Human Resources (HR)",
+                "role": "admin"
+              },
+              {
+                "email": "omdilip.takey@techygeekhub.com",
+                "username": "omdilip.takey@techygeekhub.com",
+                "name": "Om",
+                "full_name": "Om",
+                "department": "Engineering & IT",
+                "role": "technical"
+              },
+              {
+                "email": "cbala.ramakrishna@techygeekhub.com",
+                "username": "cbala.ramakrishna@techygeekhub.com",
+                "name": "Bala Rama Cherukuri",
+                "full_name": "Bala Rama Cherukuri",
+                "department": "Engineering & IT",
+                "role": "technical"
+              },
+              {
+                "email": "sumit.aggarwal@techygeekhub.com",
+                "username": "sumit.aggarwal@techygeekhub.com",
+                "name": "Sumit",
+                "full_name": "Sumit",
+                "department": "Engineering & IT",
+                "role": "admin"
+              }
+            ]
           },
           "webhookUrl": "https://n8n.srv1901759.hstgr.cloud/webhook/email-service",
           "executionMode": "production"
@@ -388,7 +828,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "776e4c22-3eb2-4fe6-b01e-7f7158fd8da6",
+    "versionId": "aa738cb7-3559-4901-8929-5c2c5af2a3e8",
     "workflowId": "9sBzfdzAz6mYV1Za",
     "nodes": [
       {
@@ -401,7 +841,7 @@
         "typeVersion": 2.2,
         "position": [
           0,
-          0
+          272
         ],
         "id": "2f962b1a-032d-4616-a8b2-33b894b8f336",
         "name": "Webhook",
@@ -414,8 +854,8 @@
         "type": "n8n-nodes-base.html",
         "typeVersion": 1.2,
         "position": [
-          672,
-          -96
+          896,
+          -64
         ],
         "id": "646a756a-b7be-4e19-8272-980d6bc3c874",
         "name": "HTML"
@@ -433,8 +873,8 @@
         "type": "n8n-nodes-base.microsoftOutlook",
         "typeVersion": 2,
         "position": [
-          896,
-          0
+          1120,
+          32
         ],
         "id": "9082cbff-7161-44cc-b7d2-17c6047a5160",
         "name": "Send a message",
@@ -473,8 +913,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.4,
         "position": [
-          224,
-          0
+          0,
+          -288
         ],
         "id": "a0d6b67e-380d-419d-a639-3b5a516c17d3",
         "name": "If"
@@ -486,8 +926,8 @@
         "type": "n8n-nodes-base.html",
         "typeVersion": 1.2,
         "position": [
-          672,
-          96
+          896,
+          128
         ],
         "id": "978e4b3d-9f89-4484-b131-d40be2251b23",
         "name": "HTML1"
@@ -510,8 +950,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          448,
-          -96
+          672,
+          -64
         ],
         "id": "d034b9fc-1485-4dc7-94a2-388837ac6342",
         "name": "Edit Fields"
@@ -534,11 +974,454 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          448,
-          96
+          672,
+          128
         ],
         "id": "8ae6e5b1-8112-4423-b7ad-01c08b4594af",
         "name": "Edit Fields1"
+      },
+      {
+        "parameters": {
+          "dataTableId": {
+            "__rl": true,
+            "value": "rk4ZEwr51UuUX1JH",
+            "mode": "list",
+            "cachedResultName": "HR_Employee_Master",
+            "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/rk4ZEwr51UuUX1JH"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Employee_Name": "={{ $json.body.name }}",
+              "Employee_Email": "={{ $json.body.username }}",
+              "Role": "={{ $json.body.role }}",
+              "Employee_Department": "={{ $json.body.department }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Employee_Name",
+                "displayName": "Employee_Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Employee_Email",
+                "displayName": "Employee_Email",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Role",
+                "displayName": "Role",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Employee_Department",
+                "displayName": "Employee_Department",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          448,
+          -64
+        ],
+        "id": "76c63079-5507-44d9-b112-eff09f6692e7",
+        "name": "Insert row"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.query.action }}",
+                      "rightValue": "account_activation",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "43749963-a181-410a-83e8-3c2844bac921"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Activate_Account"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "42a84eaa-9834-4038-9c95-28a8845e834f",
+                      "leftValue": "={{ $json.query.action }}",
+                      "rightValue": "send_otp",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Send_OTP"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "e428facd-ccaf-41ad-8df7-f6cb60d2db8e",
+                      "leftValue": "={{ $json.query.action }}",
+                      "rightValue": "role_updated",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Update_Role"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "529aa016-9d3d-47da-8b9a-7263c912183a",
+                      "leftValue": "={{ $json.query.action }}",
+                      "rightValue": "sync_users",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Sync_Users"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "8c0dbf70-99a8-4d75-9f6a-08e3c900494a",
+                      "leftValue": "={{ $json.query.action }}",
+                      "rightValue": "user_deleted",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Delete Users"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "93b308e8-c507-4d96-aa22-2ae205144a72",
+                      "leftValue": "={{ $json.query.action }}",
+                      "rightValue": "delete_all_users",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "delete_all_users"
+              }
+            ]
+          },
+          "looseTypeValidation": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.5,
+        "position": [
+          224,
+          208
+        ],
+        "id": "7002254c-a6cb-48f1-a2d6-7b8ef5cc2a4d",
+        "name": "Switch"
+      },
+      {
+        "parameters": {
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "value": "rk4ZEwr51UuUX1JH",
+            "mode": "list",
+            "cachedResultName": "HR_Employee_Master",
+            "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/rk4ZEwr51UuUX1JH"
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "Employee_Email",
+                "keyValue": "={{ $json.body.username }}"
+              }
+            ]
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Role": "={{ $json.body.role }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Employee_Name",
+                "displayName": "Employee_Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Employee_Email",
+                "displayName": "Employee_Email",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Role",
+                "displayName": "Role",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Employee_Department",
+                "displayName": "Employee_Department",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          448,
+          272
+        ],
+        "id": "ccf3bf82-b3ab-484f-8823-3358c02ba2e5",
+        "name": "Update row(s)"
+      },
+      {
+        "parameters": {
+          "operation": "deleteRows",
+          "dataTableId": {
+            "__rl": true,
+            "value": "rk4ZEwr51UuUX1JH",
+            "mode": "list",
+            "cachedResultName": "HR_Employee_Master",
+            "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/rk4ZEwr51UuUX1JH"
+          },
+          "matchType": "allConditions",
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "Employee_Email",
+                "keyValue": "={{ $json.body.username }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          448,
+          656
+        ],
+        "id": "931b809f-255a-4ac6-a662-559af138a46a",
+        "name": "Delete row(s)"
+      },
+      {
+        "parameters": {
+          "operation": "upsert",
+          "dataTableId": {
+            "__rl": true,
+            "value": "rk4ZEwr51UuUX1JH",
+            "mode": "list",
+            "cachedResultName": "HR_Employee_Master",
+            "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/rk4ZEwr51UuUX1JH"
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "Employee_Email",
+                "keyValue": "={{ $json.email }}"
+              }
+            ]
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Employee_Name": "={{ $json.name }}",
+              "Employee_Email": "={{ $json.email }}",
+              "Employee_Department": "={{ $json.department }}",
+              "Role": "={{ $json.role }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Employee_Name",
+                "displayName": "Employee_Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Employee_Email",
+                "displayName": "Employee_Email",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Role",
+                "displayName": "Role",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Employee_Department",
+                "displayName": "Employee_Department",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          672,
+          464
+        ],
+        "id": "259cff45-1903-4436-b822-e9c22a522cc1",
+        "name": "Upsert row(s)"
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "body.users",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1.1,
+        "position": [
+          448,
+          464
+        ],
+        "id": "16c87184-6915-4548-8c9a-47816e0f843c",
+        "name": "Split Out"
       }
     ],
     "connections": {
@@ -546,7 +1429,7 @@
         "main": [
           [
             {
-              "node": "If",
+              "node": "Switch",
               "type": "main",
               "index": 0
             }
@@ -566,20 +1449,8 @@
       },
       "If": {
         "main": [
-          [
-            {
-              "node": "Edit Fields",
-              "type": "main",
-              "index": 0
-            }
-          ],
-          [
-            {
-              "node": "Edit Fields1",
-              "type": "main",
-              "index": 0
-            }
-          ]
+          [],
+          []
         ]
       },
       "HTML1": {
@@ -614,14 +1485,82 @@
             }
           ]
         ]
+      },
+      "Insert row": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch": {
+        "main": [
+          [
+            {
+              "node": "Insert row",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Edit Fields1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Update row(s)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Split Out",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Delete row(s)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Delete row(s)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split Out": {
+        "main": [
+          [
+            {
+              "node": "Upsert row(s)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version 776e4c22",
+    "name": "Version aa738cb7",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-11-27T10:49:22.992Z",
-    "updatedAt": "2026-11-27T10:49:49.000Z"
+    "createdAt": "2026-12-01T10:39:47.478Z",
+    "updatedAt": "2026-12-01T10:39:59.000Z"
   }
 }
