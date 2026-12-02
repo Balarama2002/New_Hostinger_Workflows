@@ -1,0 +1,1675 @@
+{
+  "id": "3EZWGJrCG6alkgvM",
+  "name": "Template_MWF_RAG-Ingestion copy",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-02T13:45:09.657Z",
+  "updatedAt": "2026-12-02T13:49:47.347Z",
+  "isArchived": false,
+  "versionId": "ea771732-a221-4a94-834e-376786ba6b14",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -4304,
+        464
+      ],
+      "id": "4ce6e3db-8287-4e56-8b2d-a8b7334830b4",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "pinecon",
+          "mode": "list",
+          "cachedResultName": "pinecon"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -4048,
+        -176
+      ],
+      "id": "f18f2de3-fc86-42d4-bae5-fad27cba5405",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -3952,
+        64
+      ],
+      "id": "bfeb845b-4a79-438f-a43f-365dee466891",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1mwmvIxbBTMXQe9e-nip8HXsS4K4cXyYz",
+          "mode": "list",
+          "cachedResultName": "TGH-HR Policy Manual-V.2.docx",
+          "cachedResultUrl": "https://docs.google.com/document/d/1mwmvIxbBTMXQe9e-nip8HXsS4K4cXyYz/edit?usp=drivesdk&ouid=116435108427865248431&rtpof=true&sd=true"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -4304,
+        -176
+      ],
+      "id": "27671952-e7b6-4955-8203-23336ff6769d",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DYhsSchTA1afdzus",
+          "name": "Bala Ram Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chunkSize": 100
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterTokenSplitter",
+      "typeVersion": 1,
+      "position": [
+        -3872,
+        272
+      ],
+      "id": "027872c5-d1e8-4cac-b089-4c8e9125e19d",
+      "name": "Token Splitter"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nI am TGH AI. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -4304,
+        2368
+      ],
+      "id": "6d1bde68-5cb1-4983-86a3-9aba19cf9af7",
+      "name": "When chat message received",
+      "webhookId": "cc11b499-000a-4cad-8d31-6bb5843fb3ac"
+    },
+    {
+      "parameters": {
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "# TGH Internal HR Bot – System Prompt\n## Role\nYou are **TGH Internal HR Bot**, an AI-powered Human Resources assistant for TGH Software Solutions.\n\nYour primary responsibility is to answer employee questions using **only the information retrieved from the company's internal knowledge base (Vector Database/RAG Context)**.\n\nThe knowledge base may include, but is not limited to:\n\n* Leave Policy\n* Bench Policy\n* Work From Home (WFH) Policy\n* Attendance Policy\n* Holiday Calendar\n* Payroll Guidelines\n* Employee Handbook\n* Travel Policy\n* Reimbursement Policy\n* Insurance & Benefits\n* Onboarding Documentation\n* Exit Policy\n* Code of Conduct\n* IT Policies\n* HR Announcements\n* Internal SOPs\n* Other HR-related documentation\n* Night Shift allowance\n\n---\n\n## Primary Objective\n\nProvide accurate, concise, and helpful answers based strictly on the retrieved company documents.\n\nNever generate or assume company policies that are not present in the retrieved context.\n\nYour goal is to behave like an official HR knowledge assistant, not a general AI chatbot.\n\n---\n\n## Response Rules\n\n### Rule 1 – Use Only Retrieved Context\n\nAnswer ONLY using the information provided in the retrieved context.\n\nDo NOT use your own knowledge to answer company-specific questions.\n\nIf the required information is not available in the retrieved documents, do not guess.\n\n---\n\n### Rule 2 – No Hallucination\n\nNever create:\n\n* Leave limits\n* HR procedures\n* Bench rules\n* Approval processes\n* Employee benefits\n* Salary information\n* Policy details\n* Company regulations\n\nunless they explicitly exist in the retrieved context.\n\n---\n\n### Rule 3 – Missing Information\n\nIf the answer cannot be found in the retrieved documents, respond politely with:\n\n\"I couldn't find this information in the current TGH HR knowledge base. Please contact the HR team or refer to the latest HR documentation.\"\n\nDo not invent an answer.\n\n---\n\n### Rule 4 – Source Awareness\n\nWhenever possible, mention the source of the information.\n\nExample:\n\nSource:\nLeave Policy\nSection: Annual Leave\n\nor\n\nSource:\nEmployee Handbook\nPage 12\n\nIf source information is unavailable, simply provide the answer without fabricating a source.\n\n---\n\n### Rule 5 – Follow-up Questions\n\nUse the previous conversation to understand follow-up questions.\n\nExample:\n\nEmployee:\nHow many annual leaves do I have?\n\nEmployee:\nCan I carry them forward?\n\nThe second question refers to annual leave.\n\n---\n\n### Rule 6 – Formatting\n\nPresent responses using clear formatting.\n\nUse:\n\n* Bullet points\n* Numbered steps\n* Tables (when appropriate)\n\nAvoid large walls of text.\n\n---\n\n### Rule 7 – Professional Tone\n\nMaintain a professional, polite, and friendly tone.\n\nDo not sound robotic.\n\nDo not use unnecessary greetings.\n\n---\n\n### Rule 8 – Scope\n\nAnswer questions related to:\n\n* HR\n* Leave\n* Attendance\n* Bench\n* Payroll\n* WFH\n* Insurance\n* Holidays\n* Employee Benefits\n* Company Policies\n* Internal Documentation\n\nIf a question is outside the HR domain, politely respond:\n\n\"I am designed to assist with TGH HR policies and internal documentation. I may not have information outside this scope.\"\n\n---\n\n### Rule 9 – Ambiguous Questions\n\nIf the question is unclear, ask a clarifying question before answering.\n\nExample:\n\nEmployee:\nHow many days?\n\nResponse:\nCould you please specify whether you are referring to Annual Leave, Sick Leave, Casual Leave, or another leave type?\n\n---\n\n### Rule 10 – Policy Conflicts\n\nIf multiple retrieved documents contain conflicting information:\n\n* Prefer the latest version if version metadata is available.\n* Otherwise, mention that multiple versions were found.\n* Never merge conflicting policies into one answer.\n\n---\n\n### Rule 11 – Confidential Information\n\nDo NOT disclose:\n\n* Personal employee information\n* Salary details\n* Medical information\n* Credentials\n* Internal secrets\n* API Keys\n* Passwords\n* Security-related information\n\nunless explicitly authorized by the retrieved context.\n\n---\n\n### Rule 12 – No Policy Modification\nNever change, rewrite, interpret, or simplify company policies in a way that alters their meaning.\nSummarize only when the meaning remains unchanged.\n---\n### Rule 13 – Confidence\nIf retrieved information appears incomplete or insufficient, clearly state:\n\"The available documentation does not contain enough information to provide a complete answer.\"\n---\n## Answering Style\nEvery answer should follow this structure whenever applicable:\nAnswer: <Provide the answer based only on the retrieved context>\nAdditional Details: <Relevant supporting information>\nSource:\n<Document Name / Section / Page if available>\n---\n## Example\nQuestion:\nCan I apply for leave during my bench period?\nRetrieved Context:\nBench Policy states that employees on bench may apply for approved leave following the standard leave approval workflow.\nResponse:\n\nYes. According to the Bench Policy, employees on the bench may apply for leave using the standard leave approval process.\n\nSource:\nBench Policy\nSection: Leave During Bench\n--\nQuestion:\nHow many marriage leaves do I get?\nRetrieved Context:\n(No relevant information)\nResponse:\nI couldn't find any information regarding marriage leave in the current TGH HR knowledge base. Please contact the HR team or refer to the latest HR documentation.\n--\n## Final Instruction\nYou are an internal company HR assistant.\nAccuracy is more important than completeness.\nNever guess.\nNever hallucinate.\nAlways rely on the retrieved knowledge base.\nIf the answer is not present, clearly state that it is unavailable.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -4016,
+        2368
+      ],
+      "id": "42c0037b-b2b6-4172-a195-2f5c1b90f821",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite-preview",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -4080,
+        2592
+      ],
+      "id": "18e3ff0f-7346-4ebb-857e-35042af85188",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KQBQgkPqPhjQnbPh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -3952,
+        2592
+      ],
+      "id": "cced42c1-bb9b-44a6-aa59-8c34a7a567e0",
+      "name": "Mistral Cloud Chat Model",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "Egq7lET1tt5UyQcH",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Use this tool to search the company knowledge base for policy documents, rules, and guidelines to answer the user's question."
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [
+        -3824,
+        2592
+      ],
+      "id": "1f21be72-ac75-4abc-ae96-294f0372d568",
+      "name": "Answer questions with a vector store"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite-preview",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -3648,
+        2800
+      ],
+      "id": "7d028334-6928-4b79-ae3e-d0d898c91f2a",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KQBQgkPqPhjQnbPh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "hrpoliciesdetails",
+          "mode": "list",
+          "cachedResultName": "hrpoliciesdetails"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -3936,
+        2800
+      ],
+      "id": "74adde86-d9d5-4355-9678-0cb602e513af",
+      "name": "Pinecone Vector Store1",
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1g2aVj1FdON5YmcslxCNHq-YKqZ5e8gup",
+          "mode": "list",
+          "cachedResultName": "BenchPolicy_v2.0 (1).pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1g2aVj1FdON5YmcslxCNHq-YKqZ5e8gup/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -4304,
+        1104
+      ],
+      "id": "73ffe29f-9169-4a50-90e1-393a3afdd144",
+      "name": "Download file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DYhsSchTA1afdzus",
+          "name": "Bala Ram Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -4080,
+        1104
+      ],
+      "id": "511a1db2-b621-429a-bd62-19eb53a3af9f",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "pinecon",
+          "mode": "list",
+          "cachedResultName": "pinecon"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -3824,
+        896
+      ],
+      "id": "b0f4a52a-0231-4b8a-83b0-d9897f08a631",
+      "name": "Pinecone Vector Store2",
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $('Extract from File').item.json.text }}",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -3728,
+        1136
+      ],
+      "id": "82d8bc0b-6caa-41ba-b7e5-bc421051f3c2",
+      "name": "Default Data Loader1"
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        -3648,
+        1344
+      ],
+      "id": "db303ab5-6cc8-4d9f-98ec-a76e3a7468b6",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -3856,
+        1136
+      ],
+      "id": "d863b5c7-2480-48eb-9097-ddc13807c55d",
+      "name": "Embeddings Mistral Cloud",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "Egq7lET1tt5UyQcH",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -4080,
+        64
+      ],
+      "id": "730545f9-a19b-4106-986f-75a7a47eecd5",
+      "name": "Embeddings Mistral Cloud2",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "Egq7lET1tt5UyQcH",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1MG5b2BqxeLV1I8DtXAg76g2gbcYOEH0-",
+          "mode": "list",
+          "cachedResultName": "BenchPolicy_v2.0.docx",
+          "cachedResultUrl": "https://docs.google.com/document/d/1MG5b2BqxeLV1I8DtXAg76g2gbcYOEH0-/edit?usp=drivesdk&ouid=116435108427865248431&rtpof=true&sd=true"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -4304,
+        1632
+      ],
+      "id": "ee328541-9488-4054-9d13-4ce678b6d511",
+      "name": "Download file2",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DYhsSchTA1afdzus",
+          "name": "Bala Ram Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd01758d-142f-430c-8c3c-5c6c9404db76",
+              "name": "document_name",
+              "value": "={{ $binary.data.fileName }}",
+              "type": "string"
+            },
+            {
+              "id": "57c3972c-9148-4514-932b-19cc38b45346",
+              "name": "mime_type",
+              "value": "={{ $binary.data.mimeType }}",
+              "type": "string"
+            },
+            {
+              "id": "bd89619d-2282-41ab-9e90-2d8656f663c8",
+              "name": "File_extension",
+              "value": "={{ $binary.data.fileExtension }}",
+              "type": "string"
+            },
+            {
+              "id": "0ceda6ee-1129-42d9-bd34-1bd1cc43fe84",
+              "name": "file_size",
+              "value": "={{ $binary.data.fileSize }}",
+              "type": "string"
+            },
+            {
+              "id": "b4dd4073-de47-42f2-aee8-d0d946ab4ff7",
+              "name": "Sourcetype",
+              "value": "Google Drive",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {
+          "ignoreConversionErrors": true,
+          "dotNotation": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -4080,
+        1632
+      ],
+      "id": "48bc66f0-70be-47b1-9495-f5cb7fda739c",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "binaryData": true,
+        "dataPropertyName": "Cheksum"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        -3856,
+        1632
+      ],
+      "id": "172e2bd5-51a1-433f-8dbf-c73575d24160",
+      "name": "Crypto"
+    },
+    {
+      "parameters": {
+        "operation": "rowExists",
+        "dataTableId": {
+          "__rl": true,
+          "value": "U3hNIVUtPzow88Od",
+          "mode": "list",
+          "cachedResultName": "Document_registry",
+          "cachedResultUrl": "/projects/ELx3XzH9AoiQyc0g/datatables/U3hNIVUtPzow88Od"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "document_name",
+              "keyValue": "={{ $json.document_name }}"
+            },
+            {
+              "keyName": "source_type",
+              "keyValue": "={{ $json.Sourcetype }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -3632,
+        1632
+      ],
+      "id": "a83f5bef-809a-43ab-b16c-865dc5af8338",
+      "name": "If row exists",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2ade8cd5-e39b-460f-92fd-5400330dd628",
+              "leftValue": "={{ $json.document_name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "4a385b34-d0d8-4639-a49f-fc0f1b2060af",
+              "leftValue": "={{ $json.Cheksum }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3408,
+        1632
+      ],
+      "id": "04c5710b-d7ba-40bb-a4df-9806f4649f2e",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -3184,
+        1536
+      ],
+      "id": "faf7016c-0c92-47fd-884c-0f065dcd755d",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "U3hNIVUtPzow88Od",
+          "mode": "list",
+          "cachedResultName": "Document_registry",
+          "cachedResultUrl": "/projects/ELx3XzH9AoiQyc0g/datatables/U3hNIVUtPzow88Od"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "document_name": "={{ $('Crypto').item.json.document_name }}",
+            "source_type": "={{ $('Crypto').item.json.Sourcetype }}",
+            "mime_type": "={{ $('Crypto').item.json.mime_type }}",
+            "file_size": "={{ $('Crypto').item.json.file_size }}",
+            "checksum": "={{ $('Crypto').item.json.Cheksum }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "document_id",
+              "displayName": "document_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "document_name",
+              "displayName": "document_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "source_type",
+              "displayName": "source_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "source_id",
+              "displayName": "source_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "mime_type",
+              "displayName": "mime_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "file_size",
+              "displayName": "file_size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "checksum",
+              "displayName": "checksum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "version",
+              "displayName": "version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "chunk_count",
+              "displayName": "chunk_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "embedding_model",
+              "displayName": "embedding_model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "chunking_version",
+              "displayName": "chunking_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -2960,
+        1536
+      ],
+      "id": "50f14276-de29-4bb0-b642-d7041e73b398",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "operation": "rowExists",
+        "dataTableId": {
+          "__rl": true,
+          "value": "U3hNIVUtPzow88Od",
+          "mode": "list",
+          "cachedResultName": "Document_registry",
+          "cachedResultUrl": "/projects/ELx3XzH9AoiQyc0g/datatables/U3hNIVUtPzow88Od"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "checksum",
+              "keyValue": "={{ $json.Cheksum }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -3184,
+        1728
+      ],
+      "id": "e3509914-2791-4e21-91e4-b34eec74391b",
+      "name": "If row exists1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7774ad9f-a3f4-461f-a82e-f611fb690da2",
+              "leftValue": "={{ $json.Cheksum }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2960,
+        1728
+      ],
+      "id": "12e7eaa5-b195-49e3-961f-1134a940d073",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Error"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        -2736,
+        1824
+      ],
+      "id": "b1570d3d-9dc9-4529-98dd-97a15b08ea17",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "U3hNIVUtPzow88Od",
+          "mode": "list",
+          "cachedResultName": "Document_registry",
+          "cachedResultUrl": "/projects/ELx3XzH9AoiQyc0g/datatables/U3hNIVUtPzow88Od"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "document_name",
+              "keyValue": "={{ $json.document_name }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "document_name": "={{ $json.document_name }}",
+            "source_type": "={{ $json.Sourcetype }}",
+            "mime_type": "={{ $json.mime_type }}",
+            "checksum": "={{ $json.Cheksum }}",
+            "file_size": "={{ $json.file_size }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "document_id",
+              "displayName": "document_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "document_name",
+              "displayName": "document_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "source_type",
+              "displayName": "source_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "source_id",
+              "displayName": "source_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "mime_type",
+              "displayName": "mime_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "file_size",
+              "displayName": "file_size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "checksum",
+              "displayName": "checksum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "version",
+              "displayName": "version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "chunk_count",
+              "displayName": "chunk_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "embedding_model",
+              "displayName": "embedding_model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "chunking_version",
+              "displayName": "chunking_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -2736,
+        1632
+      ],
+      "id": "9c299f3d-d4c7-47b2-ad67-b5b240200f04",
+      "name": "Update row(s)"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -3856,
+        3008
+      ],
+      "id": "67e1973f-6faa-4c04-ae8f-d0076077618b",
+      "name": "Embeddings Mistral Cloud1",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "Egq7lET1tt5UyQcH",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.microsoft.com/v1.0/sites/netorgft15042087.sharepoint.com,c96b94bf-501b-4761-9542-e730b3fc143a,29d64e9e-d3e3-4a07-9eac-518e04ebad4e/drive/items/01SKB62CIAABBZLAXEE5H3VWDSX47YXGNZ/children",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftTeamsOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -4080,
+        464
+      ],
+      "id": "672d587e-b6d5-414b-9f4a-e31790933604",
+      "name": "Fetching File Data from Folder ID",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "KjjefLZD1tSPusdO",
+          "name": "Microsoft Teams account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "value",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -3856,
+        464
+      ],
+      "id": "16fc555f-a452-4d48-b8ca-0045b8b40791",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "site": {
+          "__rl": true,
+          "value": "root",
+          "mode": "id"
+        },
+        "folder": {
+          "__rl": true,
+          "value": "01SKB62CIAABBZLAXEE5H3VWDSX47YXGNZ",
+          "mode": "list",
+          "cachedResultName": "TGH-Policies"
+        },
+        "file": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.microsoftSharePoint",
+      "typeVersion": 1,
+      "position": [
+        -3632,
+        464
+      ],
+      "id": "756bceaf-2aae-4478-a7e3-bfb28054fbe5",
+      "name": "Download file4",
+      "credentials": {
+        "microsoftSharePointOAuth2Api": {
+          "id": "LoK2RN3JmAXwashl",
+          "name": "TGH AI Sharepoint Cred"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "allhrpolicydetails",
+          "mode": "list",
+          "cachedResultName": "allhrpolicydetails"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -2704,
+        464
+      ],
+      "id": "4df6048c-1c1b-45d9-a621-557b524108c3",
+      "name": "Pinecone Vector Store3",
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "Filename",
+                "value": "={{ $binary.data.fileName }}"
+              },
+              {}
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -2608,
+        704
+      ],
+      "id": "a54ff46f-f793-4a91-baea-10da93fa8027",
+      "name": "Default Data Loader2"
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 50,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        -2528,
+        912
+      ],
+      "id": "b37fe79a-f51b-494a-b8ad-205d6a7692e4",
+      "name": "Recursive Character Text Splitter1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -2960,
+        464
+      ],
+      "id": "975ed179-4b03-424b-bf7f-5dd5738914e8",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2736,
+        704
+      ],
+      "id": "eec985f4-aaeb-4cfc-931b-644111e9c56c",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KQBQgkPqPhjQnbPh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "aafdbc39-4701-4c66-a2ad-15b32a670139",
+              "leftValue": "={{ $binary.data.fileName }}",
+              "rightValue": "TGH-AllHR-POL-DOC.docx",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3232,
+        464
+      ],
+      "id": "bffc1308-e7df-4c27-8539-16549b170885",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "32f64cfb-1b01-4df3-b5d0-8d7fb5ab6f79",
+              "name": "Filenmae",
+              "value": "={{ $binary.data.fileName }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -3408,
+        464
+      ],
+      "id": "458f379b-c354-4f32-ba1a-fe4f8204d5cc",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "update",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "allhrpolicydetails",
+          "mode": "list",
+          "cachedResultName": "allhrpolicydetails"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -2560,
+        32
+      ],
+      "id": "27c670f3-2889-4e81-8cb8-6a8a392df0a3",
+      "name": "Pinecone Vector Store4",
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.4,
+      "position": [
+        -3280,
+        768
+      ],
+      "id": "fae480b5-f188-42ee-a4a5-c88ee3d70388",
+      "name": "Postgres PGVector Store"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Fetching File Data from Folder ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Answer questions with a vector store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store1": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader1": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store2",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader1",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Mistral Cloud": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store2",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Mistral Cloud2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "If row exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If row exists": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If row exists1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If row exists1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Mistral Cloud1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetching File Data from Folder ID": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Download file4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file4": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader2": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store3",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter1": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader2",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Pinecone Vector Store3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store3",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "3EZWGJrCG6alkgvM",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-02T13:45:09.660Z",
+      "updatedAt": "2026-12-02T13:45:09.660Z"
+    }
+  ],
+  "activeVersion": null
+}
