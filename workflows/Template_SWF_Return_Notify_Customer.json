@@ -1,0 +1,534 @@
+{
+  "id": "7yDVEzhwxx9XQi69",
+  "name": "Template_SWF_Return-Notify_Customer",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-02T13:47:42.802Z",
+  "updatedAt": "2026-12-02T13:49:09.220Z",
+  "isArchived": false,
+  "versionId": "6e3ee196-2427-43ec-b78f-37551d89dc67",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "chatMessage",
+        "chatId": {
+          "__rl": true,
+          "value": "19:582034f1e4704a64b39d01850c1e7935@thread.v2",
+          "mode": "list",
+          "cachedResultName": "Bathini Sindhura, Cherukuri Bala Rama Krishna, TGH AI (group)",
+          "cachedResultUrl": "https://teams.microsoft.com/l/chat/19%3A582034f1e4704a64b39d01850c1e7935%40thread.v2/0?tenantId=261bcec6-f2fd-4665-bd3f-a1e563b397b3"
+        },
+        "contentType": "html",
+        "message": "={{ $json.Output }}- <b>Requested by:</b> {{ $json[\"Teams UserName\"] }}\n<br>\n<b>JIRA Ticket Number:</b>\n<a href=\"https://ram25tgh.atlassian.net/browse/{{ $json.Key }}\">\n{{ $json.Key }}\n</a>",
+        "options": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        192,
+        32
+      ],
+      "id": "436daf7d-4479-45e0-a51b-6b076d78d762",
+      "name": "Create chat message1",
+      "webhookId": "15e3a056-0ce3-4bad-9bd0-bfa16d66a6a8",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "KjjefLZD1tSPusdO",
+          "name": "Microsoft Teams account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "chatMessage",
+        "chatId": {
+          "__rl": true,
+          "value": "={{ $('Edit Fields').item.json[\"Teams Chat Id\"] }}",
+          "mode": "id"
+        },
+        "contentType": "html",
+        "message": "=JIRA Ticket Created Successfully. Due to insufficient data, please track the request using the URL below. <br>\n<b>JIRA Ticket Number:</b>\n<a href=\"https://ram25tgh.atlassian.net/browse/{{ $('Edit Fields').item.json.Key }}\">\n{{ $('Edit Fields').item.json.Key }}\n</a>",
+        "options": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        416,
+        32
+      ],
+      "id": "c9bfdd8a-5d93-4cf9-b00a-2a8abcab5dd5",
+      "name": "Create chat message",
+      "webhookId": "e1b2bfec-c8e9-47e3-a6b9-9ae0964d93be",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "KjjefLZD1tSPusdO",
+          "name": "Microsoft Teams account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/0Xa3cI3xvJp6UKV4"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "MESSAGE_ID",
+              "keyValue": "={{ $('Edit Fields').item.json[\"Message ID\"] }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "JIRA_NUMBER": "={{ $('Edit Fields').item.json.Key }}",
+            "JIRA_URL": "=<a href=\"https://ram25tgh.atlassian.net/browse/{{ $('Edit Fields').item.json.Key }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_NUMBER",
+              "displayName": "JIRA_NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_URL",
+              "displayName": "JIRA_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "QUESTION",
+              "displayName": "QUESTION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RESPONSE",
+              "displayName": "RESPONSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MESSAGE_ID",
+              "displayName": "MESSAGE_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        32
+      ],
+      "id": "0963e3d0-e7d7-40fa-9558-25c6dbfa05c5",
+      "name": "Update row(s)"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "Description"
+            },
+            {
+              "name": "Teams UserName"
+            },
+            {
+              "name": "Key"
+            },
+            {
+              "name": "Teams Chat Id"
+            },
+            {
+              "name": "Message ID"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -480,
+        128
+      ],
+      "id": "e22d4c4e-b44c-4e05-a569-d64649138f05",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ef5c337-0b26-4d15-905d-19b87941e1d1",
+              "name": "Output",
+              "value": "={{ ($json.Description ?? '').replace(/^Status:\\s*Insufficient Data\\s*/i, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "include": "except",
+        "excludeFields": "Description",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -256,
+        128
+      ],
+      "id": "05b28202-08d9-4c13-9a35-88703871ce9c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "93cdb3ec-4cf4-42d8-9099-2d504496d65c",
+              "leftValue": "={{ $json[\"Teams UserName\"] }}",
+              "rightValue": "U0BNEM72MM3",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -32,
+        128
+      ],
+      "id": "3c006349-ba00-467b-ab3d-47997976da05",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0BNJ4X18KC",
+          "mode": "list",
+          "cachedResultName": "all-tgh-software-solutions"
+        },
+        "text": "=JIRA Ticket Created Successfully. Due to insufficient data, please track the request using the link below.\n\n*JIRA Ticket Number:* <https://ram25tgh.atlassian.net/browse/{{ $('Edit Fields').item.json.Key }}|{{ $('Edit Fields').item.json.Key }}>",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        272,
+        240
+      ],
+      "id": "eb11defc-44f9-42e8-a386-80858c4cf218",
+      "name": "Send a message",
+      "webhookId": "7f4838c9-dc30-4990-89d8-f0c6c150c550",
+      "credentials": {
+        "slackApi": {
+          "id": "tVj8PKrricG5oViQ",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/0Xa3cI3xvJp6UKV4"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "MESSAGE_ID",
+              "keyValue": "={{ $('When Executed by Another Workflow').item.json[\"Message ID\"] }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "JIRA_NUMBER": "={{ $('Edit Fields').item.json.Key }}",
+            "JIRA_URL": "=<a href=\"https://ram25tgh.atlassian.net/browse/{{ $('Edit Fields').item.json.Key }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_NUMBER",
+              "displayName": "JIRA_NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_URL",
+              "displayName": "JIRA_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "QUESTION",
+              "displayName": "QUESTION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RESPONSE",
+              "displayName": "RESPONSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MESSAGE_ID",
+              "displayName": "MESSAGE_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        240
+      ],
+      "id": "b0c3f841-bf07-47e2-9fe7-3796f4e84913",
+      "name": "Update row(s)1"
+    }
+  ],
+  "connections": {
+    "Create chat message1": {
+      "main": [
+        [
+          {
+            "node": "Create chat message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create chat message": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create chat message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "vtN1JQvH45zQjAiD",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "Description": "The user is inquiring about cab reimbursement policies for late night shifts. Current HR documentation specifies a Night Shift Allowance of INR 300 per shift but lacks information regarding transport or cab reimbursements. The user requires further clarification on whether such reimbursements are available beyond the existing allowance.",
+          "Teams UserName": "Cherukuri Bala Rama Krishna",
+          "Key": "KAN-94",
+          "Teams Chat Id": "19:4103cf02-cdbf-482b-ac9a-8d12c05ea963_b78da932-2796-4818-80d2-fdd6496dc824@unq.gbl.spaces",
+          "Message ID": "1793717473266"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "7yDVEzhwxx9XQi69",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-02T13:47:42.809Z",
+      "updatedAt": "2026-12-02T13:47:42.809Z"
+    }
+  ],
+  "activeVersion": null
+}
