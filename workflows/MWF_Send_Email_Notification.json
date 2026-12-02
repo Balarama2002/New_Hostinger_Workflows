@@ -2,11 +2,11 @@
   "id": "9sBzfdzAz6mYV1Za",
   "name": "MWF_Send Email Notification",
   "active": true,
-  "activeVersionId": "aa738cb7-3559-4901-8929-5c2c5af2a3e8",
+  "activeVersionId": "3f95f265-ff1a-4a06-9155-a789dbe4d670",
   "createdAt": "2026-11-27T07:33:05.017Z",
-  "updatedAt": "2026-12-01T10:39:47.476Z",
+  "updatedAt": "2026-12-02T13:52:34.827Z",
   "isArchived": false,
-  "versionId": "aa738cb7-3559-4901-8929-5c2c5af2a3e8",
+  "versionId": "3f95f265-ff1a-4a06-9155-a789dbe4d670",
   "triggerCount": 1,
   "nodes": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "parameters": {
-        "html": "\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Welcome to TGH HR Agent</title>\n</head>\n<body style=\"margin:0; padding:0; width:100%; font-family:Arial,Helvetica,sans-serif; background:#ffffff;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n         style=\"width:100%; border-collapse:collapse;\">\n\n    <!-- Full-width Header -->\n    <tr>\n      <td style=\"background:#ad5138; padding:28px 6%; color:#ffffff;\">\n        <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n          <tr>\n            <td style=\"font-size:22px; font-weight:bold;\">\n              TGH HR AGENT\n            </td>\n            <td align=\"right\" style=\"font-size:12px; color:#ffe4d9;\">\n              A WARM WELCOME\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n\n    <!-- Full-width Welcome Section -->\n    <tr>\n      <td style=\"background:#fbf0eb; padding:55px 6%;\">\n        <p style=\"color:#b34e35; font-size:13px; letter-spacing:2px;\">\n          ✨ YOUR HR EXPERIENCE STARTS HERE\n        </p>\n\n        <h1 style=\"color:#293550; font-size:38px; line-height:1.2; margin:20px 0;\">\n          Hey {{ $json.body.name }},<br>\n          you're in! 👋\n        </h1>\n\n        <p style=\"color:#68758d; font-size:16px; line-height:1.8; max-width:850px;\">\n          We've got some good news! You've been successfully added to the\n          <strong>TGH HR Agent</strong> platform. Your access is active,\n          and your new HR companion is ready to help.\n        </p>\n      </td>\n    </tr>\n\n    <!-- Main Content -->\n    <tr>\n      <td style=\"padding:45px 6%; background:#ffffff;\">\n\n        <h2 style=\"color:#293550; font-size:23px;\">\n          A little help goes a long way.\n        </h2>\n\n        <p style=\"color:#68758d; font-size:16px; line-height:1.8;\">\n          From finding HR policies to getting answers to everyday workplace\n          questions, your TGH HR Agent is here to make your HR experience\n          simpler and more convenient.\n        </p>\n\n        <p style=\"color:#293550; font-size:16px; line-height:1.8;\">\n          <strong>Your registered email:</strong> {{ $json.body.username }}\n        </p>\n\n        <p style=\"margin-top:35px;\">\n          <a href=\"http://200.234.36.24:3000/\"\n             style=\"display:inline-block; background:#ad5138;\n                    color:#ffffff; text-decoration:none;\n                    padding:17px 32px; font-size:16px;\n                    font-weight:bold; border-radius:5px;\">\n            Launch TGH HR Agent →\n          </a>\n        </p>\n\n        <p style=\"color:#68758d; font-size:14px; line-height:1.7; margin-top:30px;\">\n          Click the button above to access the platform and start exploring\n          your HR assistant.\n        </p>\n\n      </td>\n    </tr>\n\n    <!-- Full-width Footer -->\n    <tr>\n      <td style=\"background:#293550; padding:28px 6%; color:#ffffff;\">\n        <p style=\"font-size:15px; margin:0 0 8px;\">\n          TGH HR Agent\n        </p>\n        <p style=\"font-size:12px; color:#d4dbea; margin:0;\">\n          Your workplace HR companion. Always here to help.\n        </p>\n      </td>\n    </tr>\n\n  </table>\n</body>\n</html>\n"
+        "html": "\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Welcome to TGH HR Agent</title>\n</head>\n<body style=\"margin:0; padding:0; width:100%; font-family:Arial,Helvetica,sans-serif; background:#ffffff;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n         style=\"width:100%; border-collapse:collapse;\">\n\n    <!-- Full-width Header -->\n    <tr>\n      <td style=\"background:#ad5138; padding:28px 6%; color:#ffffff;\">\n        <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n          <tr>\n            <td style=\"font-size:22px; font-weight:bold;\">\n              TGH HR AGENT\n            </td>\n            <td align=\"right\" style=\"font-size:12px; color:#ffe4d9;\">\n              A WARM WELCOME\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n\n    <!-- Full-width Welcome Section -->\n    <tr>\n      <td style=\"background:#fbf0eb; padding:55px 6%;\">\n        <p style=\"color:#b34e35; font-size:13px; letter-spacing:2px;\">\n          ✨ YOUR HR EXPERIENCE STARTS HERE\n        </p>\n\n        <h1 style=\"color:#293550; font-size:38px; line-height:1.2; margin:20px 0;\">\n          Hey {{ $json.Employee_Name }},<br>\n          you're in! 👋\n        </h1>\n\n        <p style=\"color:#68758d; font-size:16px; line-height:1.8; max-width:850px;\">\n          We've got some good news! You've been successfully added to the\n          <strong>TGH HR Agent</strong> platform. Your access is active,\n          and your new HR companion is ready to help.\n        </p>\n      </td>\n    </tr>\n\n    <!-- Main Content -->\n    <tr>\n      <td style=\"padding:45px 6%; background:#ffffff;\">\n\n        <h2 style=\"color:#293550; font-size:23px;\">\n          A little help goes a long way.\n        </h2>\n\n        <p style=\"color:#68758d; font-size:16px; line-height:1.8;\">\n          From finding HR policies to getting answers to everyday workplace\n          questions, your TGH HR Agent is here to make your HR experience\n          simpler and more convenient.\n        </p>\n\n        <p style=\"color:#293550; font-size:16px; line-height:1.8;\">\n          <strong>Your registered email:</strong> {{ $json.Employee_Email }}\n        </p>\n\n        <p style=\"margin-top:35px;\">\n          <a href=\"http://200.234.36.24:3000/\"\n             style=\"display:inline-block; background:#ad5138;\n                    color:#ffffff; text-decoration:none;\n                    padding:17px 32px; font-size:16px;\n                    font-weight:bold; border-radius:5px;\">\n            Launch TGH HR Agent →\n          </a>\n        </p>\n\n        <p style=\"color:#68758d; font-size:14px; line-height:1.7; margin-top:30px;\">\n          Click the button above to access the platform and start exploring\n          your HR assistant.\n        </p>\n\n      </td>\n    </tr>\n\n    <!-- Full-width Footer -->\n    <tr>\n      <td style=\"background:#293550; padding:28px 6%; color:#ffffff;\">\n        <p style=\"font-size:15px; margin:0 0 8px;\">\n          TGH HR Agent\n        </p>\n        <p style=\"font-size:12px; color:#d4dbea; margin:0;\">\n          Your workplace HR companion. Always here to help.\n        </p>\n      </td>\n    </tr>\n\n  </table>\n</body>\n</html>\n"
       },
       "type": "n8n-nodes-base.html",
       "typeVersion": 1.2,
@@ -173,7 +173,8 @@
             "Employee_Name": "={{ $json.body.name }}",
             "Employee_Email": "={{ $json.body.username }}",
             "Role": "={{ $json.body.role }}",
-            "Employee_Department": "={{ $json.body.department }}"
+            "Employee_Department": "={{ $json.body.department }}",
+            "Tenant_Name": "={{ $json.body.company_name }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -210,6 +211,16 @@
             {
               "id": "Employee_Department",
               "displayName": "Employee_Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tenant_Name",
+              "displayName": "Tenant_Name",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -746,7 +757,7 @@
           "headers": {
             "host": "n8n.srv1901759.hstgr.cloud",
             "user-agent": "node",
-            "content-length": "871",
+            "content-length": "433",
             "accept": "*/*",
             "accept-encoding": "br, gzip, deflate",
             "accept-language": "*",
@@ -756,54 +767,30 @@
             "x-forwarded-host": "n8n.srv1901759.hstgr.cloud",
             "x-forwarded-port": "443",
             "x-forwarded-proto": "https",
-            "x-forwarded-server": "5d266102faf5",
+            "x-forwarded-server": "b2861146f8c6",
             "x-real-ip": "172.16.1.1"
           },
           "params": {},
           "query": {
-            "action": "sync_users",
-            "type": "sync_users"
+            "action": "account_activation",
+            "type": "account_activation"
           },
           "body": {
-            "action": "sync_users",
-            "type": "sync_users",
-            "timestamp": "2026-12-01T10:35:56.699Z",
-            "event": "SYNC_USERS",
-            "count": 4,
-            "users": [
-              {
-                "email": "cbala@techygeekhub.com",
-                "username": "cbala@techygeekhub.com",
-                "name": "Cherukuri Bala Rama Krishna",
-                "full_name": "Cherukuri Bala Rama Krishna",
-                "department": "Human Resources (HR)",
-                "role": "admin"
-              },
-              {
-                "email": "omdilip.takey@techygeekhub.com",
-                "username": "omdilip.takey@techygeekhub.com",
-                "name": "Om",
-                "full_name": "Om",
-                "department": "Engineering & IT",
-                "role": "technical"
-              },
-              {
-                "email": "cbala.ramakrishna@techygeekhub.com",
-                "username": "cbala.ramakrishna@techygeekhub.com",
-                "name": "Bala Rama Cherukuri",
-                "full_name": "Bala Rama Cherukuri",
-                "department": "Engineering & IT",
-                "role": "technical"
-              },
-              {
-                "email": "sumit.aggarwal@techygeekhub.com",
-                "username": "sumit.aggarwal@techygeekhub.com",
-                "name": "Sumit",
-                "full_name": "Sumit",
-                "department": "Engineering & IT",
-                "role": "admin"
-              }
-            ]
+            "action": "account_activation",
+            "type": "account_activation",
+            "timestamp": "2026-12-02T13:14:24.922Z",
+            "event": "ACCOUNT_ACTIVATION",
+            "username": "balaram.ch7569@gmail.com",
+            "name": "BalaRam",
+            "email": "balaram.ch7569@gmail.com",
+            "full_name": "BalaRam",
+            "user_name": "balaram.ch7569",
+            "username_prefix": "balaram.ch7569",
+            "department": "Administration",
+            "role": "admin",
+            "tenant_id": 2,
+            "company_name": "VyomAnalytics",
+            "created_at": "2026-12-02T13:14:24.922Z"
           },
           "webhookUrl": "https://n8n.srv1901759.hstgr.cloud/webhook/email-service",
           "executionMode": "production"
@@ -828,7 +815,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "aa738cb7-3559-4901-8929-5c2c5af2a3e8",
+    "versionId": "3f95f265-ff1a-4a06-9155-a789dbe4d670",
     "workflowId": "9sBzfdzAz6mYV1Za",
     "nodes": [
       {
@@ -849,7 +836,7 @@
       },
       {
         "parameters": {
-          "html": "\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Welcome to TGH HR Agent</title>\n</head>\n<body style=\"margin:0; padding:0; width:100%; font-family:Arial,Helvetica,sans-serif; background:#ffffff;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n         style=\"width:100%; border-collapse:collapse;\">\n\n    <!-- Full-width Header -->\n    <tr>\n      <td style=\"background:#ad5138; padding:28px 6%; color:#ffffff;\">\n        <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n          <tr>\n            <td style=\"font-size:22px; font-weight:bold;\">\n              TGH HR AGENT\n            </td>\n            <td align=\"right\" style=\"font-size:12px; color:#ffe4d9;\">\n              A WARM WELCOME\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n\n    <!-- Full-width Welcome Section -->\n    <tr>\n      <td style=\"background:#fbf0eb; padding:55px 6%;\">\n        <p style=\"color:#b34e35; font-size:13px; letter-spacing:2px;\">\n          ✨ YOUR HR EXPERIENCE STARTS HERE\n        </p>\n\n        <h1 style=\"color:#293550; font-size:38px; line-height:1.2; margin:20px 0;\">\n          Hey {{ $json.body.name }},<br>\n          you're in! 👋\n        </h1>\n\n        <p style=\"color:#68758d; font-size:16px; line-height:1.8; max-width:850px;\">\n          We've got some good news! You've been successfully added to the\n          <strong>TGH HR Agent</strong> platform. Your access is active,\n          and your new HR companion is ready to help.\n        </p>\n      </td>\n    </tr>\n\n    <!-- Main Content -->\n    <tr>\n      <td style=\"padding:45px 6%; background:#ffffff;\">\n\n        <h2 style=\"color:#293550; font-size:23px;\">\n          A little help goes a long way.\n        </h2>\n\n        <p style=\"color:#68758d; font-size:16px; line-height:1.8;\">\n          From finding HR policies to getting answers to everyday workplace\n          questions, your TGH HR Agent is here to make your HR experience\n          simpler and more convenient.\n        </p>\n\n        <p style=\"color:#293550; font-size:16px; line-height:1.8;\">\n          <strong>Your registered email:</strong> {{ $json.body.username }}\n        </p>\n\n        <p style=\"margin-top:35px;\">\n          <a href=\"http://200.234.36.24:3000/\"\n             style=\"display:inline-block; background:#ad5138;\n                    color:#ffffff; text-decoration:none;\n                    padding:17px 32px; font-size:16px;\n                    font-weight:bold; border-radius:5px;\">\n            Launch TGH HR Agent →\n          </a>\n        </p>\n\n        <p style=\"color:#68758d; font-size:14px; line-height:1.7; margin-top:30px;\">\n          Click the button above to access the platform and start exploring\n          your HR assistant.\n        </p>\n\n      </td>\n    </tr>\n\n    <!-- Full-width Footer -->\n    <tr>\n      <td style=\"background:#293550; padding:28px 6%; color:#ffffff;\">\n        <p style=\"font-size:15px; margin:0 0 8px;\">\n          TGH HR Agent\n        </p>\n        <p style=\"font-size:12px; color:#d4dbea; margin:0;\">\n          Your workplace HR companion. Always here to help.\n        </p>\n      </td>\n    </tr>\n\n  </table>\n</body>\n</html>\n"
+          "html": "\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Welcome to TGH HR Agent</title>\n</head>\n<body style=\"margin:0; padding:0; width:100%; font-family:Arial,Helvetica,sans-serif; background:#ffffff;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n         style=\"width:100%; border-collapse:collapse;\">\n\n    <!-- Full-width Header -->\n    <tr>\n      <td style=\"background:#ad5138; padding:28px 6%; color:#ffffff;\">\n        <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n          <tr>\n            <td style=\"font-size:22px; font-weight:bold;\">\n              TGH HR AGENT\n            </td>\n            <td align=\"right\" style=\"font-size:12px; color:#ffe4d9;\">\n              A WARM WELCOME\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n\n    <!-- Full-width Welcome Section -->\n    <tr>\n      <td style=\"background:#fbf0eb; padding:55px 6%;\">\n        <p style=\"color:#b34e35; font-size:13px; letter-spacing:2px;\">\n          ✨ YOUR HR EXPERIENCE STARTS HERE\n        </p>\n\n        <h1 style=\"color:#293550; font-size:38px; line-height:1.2; margin:20px 0;\">\n          Hey {{ $json.Employee_Name }},<br>\n          you're in! 👋\n        </h1>\n\n        <p style=\"color:#68758d; font-size:16px; line-height:1.8; max-width:850px;\">\n          We've got some good news! You've been successfully added to the\n          <strong>TGH HR Agent</strong> platform. Your access is active,\n          and your new HR companion is ready to help.\n        </p>\n      </td>\n    </tr>\n\n    <!-- Main Content -->\n    <tr>\n      <td style=\"padding:45px 6%; background:#ffffff;\">\n\n        <h2 style=\"color:#293550; font-size:23px;\">\n          A little help goes a long way.\n        </h2>\n\n        <p style=\"color:#68758d; font-size:16px; line-height:1.8;\">\n          From finding HR policies to getting answers to everyday workplace\n          questions, your TGH HR Agent is here to make your HR experience\n          simpler and more convenient.\n        </p>\n\n        <p style=\"color:#293550; font-size:16px; line-height:1.8;\">\n          <strong>Your registered email:</strong> {{ $json.Employee_Email }}\n        </p>\n\n        <p style=\"margin-top:35px;\">\n          <a href=\"http://200.234.36.24:3000/\"\n             style=\"display:inline-block; background:#ad5138;\n                    color:#ffffff; text-decoration:none;\n                    padding:17px 32px; font-size:16px;\n                    font-weight:bold; border-radius:5px;\">\n            Launch TGH HR Agent →\n          </a>\n        </p>\n\n        <p style=\"color:#68758d; font-size:14px; line-height:1.7; margin-top:30px;\">\n          Click the button above to access the platform and start exploring\n          your HR assistant.\n        </p>\n\n      </td>\n    </tr>\n\n    <!-- Full-width Footer -->\n    <tr>\n      <td style=\"background:#293550; padding:28px 6%; color:#ffffff;\">\n        <p style=\"font-size:15px; margin:0 0 8px;\">\n          TGH HR Agent\n        </p>\n        <p style=\"font-size:12px; color:#d4dbea; margin:0;\">\n          Your workplace HR companion. Always here to help.\n        </p>\n      </td>\n    </tr>\n\n  </table>\n</body>\n</html>\n"
         },
         "type": "n8n-nodes-base.html",
         "typeVersion": 1.2,
@@ -995,7 +982,8 @@
               "Employee_Name": "={{ $json.body.name }}",
               "Employee_Email": "={{ $json.body.username }}",
               "Role": "={{ $json.body.role }}",
-              "Employee_Department": "={{ $json.body.department }}"
+              "Employee_Department": "={{ $json.body.department }}",
+              "Tenant_Name": "={{ $json.body.company_name }}"
             },
             "matchingColumns": [],
             "schema": [
@@ -1032,6 +1020,16 @@
               {
                 "id": "Employee_Department",
                 "displayName": "Employee_Department",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Tenant_Name",
+                "displayName": "Tenant_Name",
                 "required": false,
                 "defaultMatch": false,
                 "display": true,
@@ -1557,10 +1555,10 @@
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version aa738cb7",
+    "name": "Version 3f95f265",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-01T10:39:47.478Z",
-    "updatedAt": "2026-12-01T10:39:59.000Z"
+    "createdAt": "2026-12-02T13:52:34.829Z",
+    "updatedAt": "2026-12-02T13:52:54.000Z"
   }
 }
