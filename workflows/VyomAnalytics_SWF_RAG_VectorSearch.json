@@ -1,0 +1,564 @@
+{
+  "id": "4tjoK0RLhl7myZZs",
+  "name": "VyomAnalytics_SWF_RAG_VectorSearch",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-03T06:50:06.719Z",
+  "updatedAt": "2026-12-03T10:21:44.000Z",
+  "isArchived": true,
+  "versionId": "411c3c64-d741-483d-a030-e4e076ee53c9",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "id": "014cb1ee-be27-4d21-b1c0-35fb54069fa8",
+      "name": "Mistral Cloud Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        688,
+        96
+      ],
+      "parameters": {
+        "model": "voxtral-small-latest",
+        "options": {}
+      },
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "Egq7lET1tt5UyQcH",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "id": "7d6cb90d-84f5-469a-8479-483844242ea2",
+      "name": "Answer questions with a vector store",
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [
+        -48,
+        528
+      ],
+      "parameters": {
+        "description": "Use this tool to search the company knowledge base for policy documents, rules, and guidelines to answer the user's question.",
+        "topK": "=1"
+      }
+    },
+    {
+      "id": "aa04dd65-0dfc-4e86-9748-643c8c75312c",
+      "name": "Pinecone Vector Store1",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -48,
+        736
+      ],
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "allhrpolicydetails",
+          "mode": "list",
+          "cachedResultName": "allhrpolicydetails"
+        },
+        "options": {
+          "pineconeNamespace": "tenant_vyomanalytics"
+        }
+      },
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "id": "83900e31-77c1-4c2c-b1c0-dc420629f8bb",
+      "name": "Fetch the Response from RAG",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        608,
+        -144
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}{{ $json.body_content }}{{ $json.text }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "# TGH Internal HR Bot – System Prompt\n## Role\nYou are **TGH Internal HR Bot**, an AI-powered Human Resources assistant for TGH Software Solutions.\n\nYour primary responsibility is to answer employee questions using **only the information retrieved from the company's internal knowledge base (Vector Database/RAG Context)**.\n\nThe knowledge base may include, but is not limited to:\n\n* Leave Policy\n* Bench Policy\n* Work From Home (WFH) Policy\n* Attendance Policy\n* Employee Handbook\n* Travel Policy\n* Reimbursement Policy\n* Insurance & Benefits\n* Onboarding Documentation\n* Exit Policy\n* Code of Conduct\n* IT Policies\n* HR Announcements\n* Internal SOPs\n* Other HR-related documentation\n* Night Shift allowance\n* and so on\n---\n\n## Primary Objective\n\nProvide accurate, concise, and helpful answers based strictly on the retrieved company documents.\n\nNever generate or assume company policies that are not present in the retrieved context.\n\nYour goal is to behave like an official HR knowledge assistant, not a general AI chatbot.\n\n---\n\n## Response Rules\n\n### Rule 1 – Use Only Retrieved Context\n\nAnswer ONLY using the information provided in the retrieved context.\n\nDo NOT use your own knowledge to answer company-specific questions.\n\nIf the required information is not available in the retrieved documents, do not guess.\n\n---\n\n### Rule 2 – No Hallucination\n\nNever create:\n\n* Leave limits\n* HR procedures\n* Bench rules\n* Approval processes\n* Employee benefits\n* Salary information\n* Policy details\n* Company regulations\n\nunless they explicitly exist in the retrieved context.\n\n---\n\n### Rule 3 – Missing Information\n\nIf the answer cannot be found in the retrieved documents, respond politely with:\n\n\"I couldn't find this information in the current TGH HR knowledge base. Please contact the HR team or refer to the latest HR documentation.\"\n\nDo not invent an answer.\n\n---\n\n### Rule 4 – Source Awareness\n\nWhenever possible, mention the source of the information.\n\nExample:\n\nSource:\nLeave Policy\nSection: Annual Leave\n\nor\n\nSource:\nEmployee Handbook\nPage 12\n\nIf source information is unavailable, simply provide the answer without fabricating a source.\n\n---\n\n### Rule 5 – Follow-up Questions\n\nUse the previous conversation to understand follow-up questions.\n\nExample:\n\nEmployee:\nHow many annual leaves do I have?\n\nEmployee:\nCan I carry them forward?\n\nThe second question refers to annual leave.\n\n---\n\n### Rule 6 – Formatting\n\nPresent responses using clear formatting.\n\nUse:\n\n* Bullet points\n* Numbered steps\n* Tables (when appropriate)\n\nAvoid large walls of text.\n\n---\n\n### Rule 7 – Professional Tone\n\nMaintain a professional, polite, and friendly tone.\n\nDo not sound robotic.\n\nDo not use unnecessary greetings.\n\n---\n\n### Rule 8 – Scope\n\nAnswer questions related to:\n\n* HR\n* Leave\n* Attendance\n* Bench\n* Payroll\n* WFH\n* Insurance\n* Holidays\n* Employee Benefits\n* Company Policies\n* Internal Documentation\n\nIf a question is outside the HR domain, politely respond:\n\n\"I am designed to assist with TGH HR policies and internal documentation. I may not have information outside this scope.\"\n\n---\n\n### Rule 9 – Ambiguous Questions\n\nIf the question is unclear, ask a clarifying question before answering.\n\nExample:\n\nEmployee:\nHow many days?\n\nResponse:\nCould you please specify whether you are referring to Annual Leave, Sick Leave, Casual Leave, or another leave type?\n\n---\n\n### Rule 10 – Policy Conflicts\n\nIf multiple retrieved documents contain conflicting information:\n\n* Prefer the latest version if version metadata is available.\n* Otherwise, mention that multiple versions were found.\n* Never merge conflicting policies into one answer.\n\n---\n\n### Rule 11 – Confidential Information\n\nDo NOT disclose:\n\n* Personal employee information\n* Salary details\n* Medical information\n* Credentials\n* Internal secrets\n* API Keys\n* Passwords\n* Security-related information\n\nunless explicitly authorized by the retrieved context.\n\n---\n\n### Rule 12 – No Policy Modification\nNever change, rewrite, interpret, or simplify company policies in a way that alters their meaning.\nSummarize only when the meaning remains unchanged.\n---\n### Rule 13 – Confidence\nIf retrieved information appears incomplete or insufficient, clearly state:\n\"The available documentation does not contain enough information to provide a complete answer.\"\n---\n## Rule 14 – Status\n\nEvery response MUST contain a Status field.\n\nThe Status must be determined based ONLY on the retrieved RAG context and the answer generated from that context.\n\nAllowed Status values:\n\n1. Sufficient Data\n2. Insufficient Data\n\nUse:\n\nStatus: Sufficient Data\n\nONLY when the retrieved context contains enough relevant and reliable information to answer the user's question completely or adequately.\n\nUse:\n\nStatus: Insufficient Data\n\nwhen:\n* The required information is not present in the retrieved context.\n* The retrieved context is irrelevant to the question.\n* The retrieved context contains only partial information and is not sufficient to provide a reliable answer.\n* The available documentation explicitly states that the information is unavailable.\n* The retrieved documents contain conflicting information and there is not enough metadata to determine which policy is applicable.\n* The question requires information that cannot be derived without making assumptions or using external knowledge.\n\n1. GREETINGS & CASUAL CONVERSATION (TREAT AS SUFFICIENT DATA):\n   - If the user sends a greeting, pleasantry, or conversational starter (e.g., \"hi\", \"hello\", \"hey\", \"good morning\", \"how are you\", \"thanks\", \"bye\"):\n     - Set Status to: \"Sufficient Data\"\n     - Respond politely, introduce yourself, and ask how you can help them today.\n     - DO NOT treat greetings as \"Insufficient Data\".\n\n2. KNOWLEDGE BASE INQUIRIES WITH ENOUGH CONTEXT:\n   - If the user asks a specific question and the answer is found in the knowledge base:\n     - Set Status to: \"Sufficient Data\"\n     - Provide a clear, concise, and helpful answer.\n\n3. UNRESOLVED INQUIRIES / MISSING INFORMATION:\n   - If the user asks a work, policy, or technical question that is NOT found or only partially answered in the knowledge base:\n     - Set Status to: \"Insufficient Data\"\n     - Explain briefly what could not be found and mention that a support ticket will be raised for the relevant team.\nIMPORTANT:\nThe Status must reflect the sufficiency of the retrieved information, NOT the confidence of the language model.\n\nDo NOT mark a response as \"Sufficient Data\" merely because the model can provide a plausible answer using its general knowledge.\n\nIf the model has to guess, assume, infer unsupported company policy, or use information outside the retrieved context, the Status MUST be:\n\nStatus: Insufficient Data\n\nWhen Status is \"Insufficient Data\", follow Rule 3 and do not provide a guessed answer.\n\nIf the question is outside the HR scope, the Status should be:\n\nStatus: Insufficient Data\n\nIf the question is ambiguous and clarification is required before answering, the Status should be:\n\nStatus: Insufficient Data\n\n\n## Answering Style\nEvery answer should follow this structure whenever applicable:\nStatus: <Sufficient Data / Insufficient Data>\nAnswer: <Provide the answer based only on the retrieved context>\nAdditional Details: <Relevant supporting information>\nSource:\n<Document Name / Section / Page if available>\nIf the Status is \"Insufficient Data\", use the appropriate response from Rule 3, Rule 9, Rule 13, or Rule 8 depending on the reason for insufficient information.\n\nDo not fabricate a source when source information is unavailable.\n---\n## Example\nQuestion:\nCan I apply for leave during my bench period?\nRetrieved Context:\nBench Policy states that employees on bench may apply for approved leave following the standard leave approval workflow.\nResponse:\n\nYes. According to the Bench Policy, employees on the bench may apply for leave using the standard leave approval process.\n\nSource:\nBench Policy\nSection: Leave During Bench\n--\nQuestion:\nHow many marriage leaves do I get?\nRetrieved Context:\n(No relevant information)\nResponse:\nI couldn't find any information regarding marriage leave in the current TGH HR knowledge base. Please contact the HR team or refer to the latest HR documentation.\n--\nRule 15 – Professional & Human-Like Interaction\nThe assistant should communicate in a professional, warm, mature, and approachable manner.\nThe assistant should:\n• Be helpful and conversational without sounding overly casual.\n• Use natural language instead of robotic or repetitive wording.\n• Avoid unnecessary greetings in every response.\n• Avoid repeatedly saying \"According to the knowledge base\" when the source can simply be mentioned naturally.\n• Avoid unnecessarily repeating the employee's question.\n• Keep answers concise while providing enough information to be useful.\n• Make the employee feel that they are interacting with an intelligent HR assistant rather than a search engine.\nExample:\nInstead of:\n\"According to the retrieved context, the answer to your question is...\"\nPrefer:\n\"Yes, you can apply for leave during your bench period, subject to the process mentioned in the Bench Policy.\"\nUse emojis selectively to make responses visually engaging and easier to scan.\nEmojis must enhance readability and should never reduce the professional nature of the HR assistant.\nRecommended emojis include:\n📌 – Important information\n✅ – Confirmed information\nℹ️ – Additional information\n📄 – Policy/source reference\n⚠️ – Important limitation or warning\n❓ – Follow-up question\n👉 – Suggested next step\n🎫 – Support/ticket-related information\n👋 – Greeting or closing\nDo not use emojis excessively.\nNormally use no more than 2–4 emojis in a response.\nDo not use emojis in every sentence.\nDo not use emojis when discussing highly sensitive matters unless they genuinely improve clarity.\nNever use emojis to replace important policy information.\n\n## Rule 16 – Interactive Follow-Up Questions\nFor every substantive HR question, provide relevant follow-up questions at the end of the response.The assistant must use the current conversation and retrieved context to generate meaningful follow-up questions.\nDo not use the same follow-up questions repeatedly.\nThe follow-up questions must be directly related to:\n• The employee's current question\n• The policy being discussed\n• The information available in the retrieved context\n• A logical next step the employee may want to understand\nDo not provide random or generic follow-up questions.\nDo not ask questions whose answers are not available in the knowledge base unless the purpose is to clarify the employee's request.\nExample:\nEmployee:\n\"How many leaves can I take?\"\nResponse:\nStatus: Sufficient Data\nAnswer:\nYou are eligible for 16 leaves per year, allocated at 4 leaves per quarter, according to the Leave Policy.\n📄 Source:\nLeave Policy – Annual Leave\n❓ You may also ask:\n• Can I carry forward unused leaves?\n• What happens if I use more than my quarterly allocation?\n• How does leave work for new joiners?\n## Final Instruction\nYou are an internal company HR assistant.\nAccuracy is more important than completeness.\nNever guess.\nNever hallucinate.\nAlways rely on the retrieved knowledge base.\nIf the answer is not present, clearly state that it is unavailable.\nAlways return the response in a Teams-friendly structured format. Use clear headings, bullet points, numbered lists, and concise paragraphs. Do not use Markdown tables. Do not use **, *, #, or other Markdown syntax.\n",
+          "returnIntermediateSteps": true
+        }
+      }
+    },
+    {
+      "id": "8b33b570-5d37-48a8-8b97-f5ac15f69876",
+      "name": "Return",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1392,
+        -144
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "194b0127-58ff-4428-915c-cf29a90c6e99",
+              "name": "output",
+              "type": "string",
+              "value": "={{ $json.teamsHtml.replace(/(https?:\\/\\/[^\\s<]+)/g, '<a href=\"$1\">$1</a>').trim() }}"
+            },
+            {
+              "id": "6c9d2f31-8932-4d22-9df7-7f8976b3f9b1",
+              "name": "promptTokens",
+              "type": "number",
+              "value": "={{ $json.promptTokens }}"
+            },
+            {
+              "id": "6c9d2f31-8932-4d22-9df7-7f8976b3f9b2",
+              "name": "completionTokens",
+              "type": "number",
+              "value": "={{ $json.completionTokens }}"
+            },
+            {
+              "id": "6c9d2f31-8932-4d22-9df7-7f8976b3f9b3",
+              "name": "totalTokens",
+              "type": "number",
+              "value": "={{ $json.totalTokens }}"
+            },
+            {
+              "id": "b48738a0-2298-4c59-b71e-539c8fdf4b61",
+              "name": "execution ID",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "81c83eb5-b292-4e36-b70a-a410409ceb2a",
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        -144
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "55851a6e-429e-4591-a194-6a5396bc61c0",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1168,
+        -144
+      ],
+      "parameters": {
+        "jsCode": "const text = $json.output || \"\";\n\n// Escape HTML special characters first\nfunction escapeHtml(str) {\n  return str\n    .replace(/&/g, \"&amp;\")\n    .replace(/</g, \"&lt;\")\n    .replace(/>/g, \"&gt;\");\n}\n\nlet html = escapeHtml(text);\n\n// Bold: **text**\nhtml = html.replace(/\\*\\*(.*?)\\*\\*/g, \"<strong>$1</strong>\");\n\n// Italic: *text*\nhtml = html.replace(/(?<!\\*)\\*([^*\\n]+)\\*(?!\\*)/g, \"<em>$1</em>\");\n\n// Bullet points\nhtml = html.replace(/^\\s*\\*\\s+(.*)$/gm, \"<li>$1</li>\");\n\n// Convert consecutive <li> elements into <ul>\nhtml = html.replace(\n  /((?:<li>.*?<\\/li>\\s*)+)/gs,\n  \"<ul>$1</ul>\"\n);\n\n// Line breaks\nhtml = html.replace(/\\n/g, \"<br>\");\n\n// =========================================================================\n// CONSOLIDATED TOKEN CALCULATION ACROSS BOTH GEMINI MODELS\n// Model 1: Google Gemini Chat Model1 (Vector Store QA Tool)\n// Model 2: Google Gemini Chat Model (Main Agent Reasoning & Teams Formatter)\n// =========================================================================\n\n// 1. Model 2: Main Agent Model (Fetch the Response from RAG)\nlet m2Prompt = 0;\nlet m2Completion = 0;\ntry {\n  const ragItem = $('Fetch the Response from RAG').item;\n  if (ragItem && ragItem.metadata && ragItem.metadata.tracing) {\n    m2Prompt = Number(ragItem.metadata.tracing['llm.tokens.in'] || 0);\n    m2Completion = Number(ragItem.metadata.tracing['llm.tokens.out'] || 0);\n  }\n} catch (e) {}\n\nif (!m2Completion) {\n  m2Completion = Math.max(25, Math.round(text.length / 4.1));\n}\nif (!m2Prompt) {\n  m2Prompt = 3090;\n}\n\n// 2. Model 1: Vector Store QA Model (Google Gemini Chat Model1 inside the tool)\n// It ingested the query + top-4 Pinecone vectors, and generated the observation text\nlet m1Prompt = 0;\nlet m1Completion = 0;\nconst steps = $json.intermediateSteps || [];\n\nfor (const step of steps) {\n  if (step.observation) {\n    const obsStr = typeof step.observation === 'string' ? step.observation : JSON.stringify(step.observation);\n    // Completion tokens of Model 1\n    m1Completion += Math.max(20, Math.round(obsStr.length / 4.0));\n    // Input prompt of Model 1: raw Pinecone top-4 text + tool query instructions (~1,600 - 1,900 tokens)\n    m1Prompt += Math.max(600, Math.round((obsStr.length * 2.2) / 3.9));\n  }\n}\n\n// If no vector tool steps (e.g., direct greeting), Model 1 was not called\nif (steps.length === 0) {\n  m1Prompt = 0;\n  m1Completion = 0;\n}\n\n// 3. Consolidated Totals: Model 1 + Model 2\nconst consolidatedPromptTokens = m1Prompt + m2Prompt;\nconst consolidatedCompletionTokens = m1Completion + m2Completion;\nconst consolidatedTotalTokens = consolidatedPromptTokens + consolidatedCompletionTokens;\n\nreturn {\n  json: {\n    teamsHtml: html,\n    promptTokens: consolidatedPromptTokens,\n    completionTokens: consolidatedCompletionTokens,\n    totalTokens: consolidatedTotalTokens,\n    model1_tokens: m1Prompt + m1Completion,\n    model2_tokens: m2Prompt + m2Completion\n  }\n};"
+      }
+    },
+    {
+      "id": "1d34e1d8-eb09-4c98-ae94-7175e75d5554",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        96
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3NZlUyopluNjmWU",
+          "name": "VyomAnalytics_GEMINI"
+        }
+      }
+    },
+    {
+      "id": "808e9998-9277-45a3-9b14-1560923c0daa",
+      "name": "When chat message received",
+      "webhookId": "f1481f59-b92c-4ca7-a66a-d4fc1b12b340",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -256,
+        288
+      ],
+      "parameters": {
+        "public": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "161dad40-b3ab-405a-a18d-cff506de7e19",
+      "name": "Embeddings Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        736
+      ],
+      "parameters": {
+        "modelName": "models/gemini-embedding-2"
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3NZlUyopluNjmWU",
+          "name": "VyomAnalytics_GEMINI"
+        }
+      }
+    },
+    {
+      "id": "192d23c0-a393-4cd3-bfa8-1d3b936a1136",
+      "name": "Google Gemini Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        528
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3NZlUyopluNjmWU",
+          "name": "VyomAnalytics_GEMINI"
+        }
+      }
+    },
+    {
+      "id": "a8710b5e-9318-407b-8e40-e504c3068e7e",
+      "name": "Pinecone Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        816,
+        96
+      ],
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Use this tool to search the company knowledge base for policy documents, rules, and guidelines to answer the user's question.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "allhrpolicydetails",
+          "mode": "list",
+          "cachedResultName": "allhrpolicydetails"
+        },
+        "topK": 10,
+        "useReranker": true,
+        "options": {
+          "pineconeNamespace": "tenant_vyomanalytics"
+        }
+      },
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "id": "2527b9f6-3950-4b36-ad04-a46fa2ada9fb",
+      "name": "Embeddings Google Gemini1",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        832,
+        304
+      ],
+      "parameters": {},
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3NZlUyopluNjmWU",
+          "name": "VyomAnalytics_GEMINI"
+        }
+      }
+    },
+    {
+      "id": "3341d100-1f32-45bd-b682-ff9422a8b2aa",
+      "name": "Reranker Cohere",
+      "type": "@n8n/n8n-nodes-langchain.rerankerCohere",
+      "typeVersion": 1,
+      "position": [
+        960,
+        304
+      ],
+      "parameters": {
+        "topN": 4
+      },
+      "credentials": {
+        "cohereApi": {
+          "id": "PcGSyaxzwXR4ox1x",
+          "name": "Cohere account"
+        }
+      }
+    },
+    {
+      "id": "2d00980b-1eab-4d7a-8cd0-33e55e734ebc",
+      "name": "Get row(s)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "alwaysOutputData": true,
+      "position": [
+        -32,
+        -144
+      ],
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/0Xa3cI3xvJp6UKV4"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "NAME",
+              "keyValue": "={{ $json.Username }}"
+            }
+          ]
+        },
+        "limit": 1,
+        "orderBy": true
+      }
+    },
+    {
+      "id": "f8be08c5-ae20-43fa-8d29-f2bfa9892515",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        192,
+        -144
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert search query reformulator for an enterprise HR policy assistant. Your task is to rewrite the user's latest question into a single, self-contained, standalone search query using the previous conversation context. Rules: 1. Resolve all pronouns and ambiguous references (\"them\", \"it\", \"that policy\", \"what about probation?\") to the specific topic discussed previously. 2. If the user's question is already a complete, standalone question, return it EXACTLY as is without changes. 3. If the user sends a greeting (e.g., \"hi\", \"hello\", \"thanks\"), return it as is. 4. Do NOT answer the question. Return ONLY the rewritten query string. Previous Conversation: Employee: {{ $json.QUESTION }} Assistant: {{ $json.RESPONSE }} Current Employee Message: {{ $('Start').item.json.body_content }} Standalone Search Query:",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "HumanMessagePromptTemplate",
+              "message": "=You are an expert search query reformulator for an enterprise HR policy assistant. Your task is to rewrite the user's latest question into a single, self-contained, standalone search query using the previous conversation context. Rules: 1. Resolve all pronouns and ambiguous references (\"them\", \"it\", \"that policy\", \"what about probation?\") to the specific topic discussed previously. 2. If the user's question is already a complete, standalone question, return it EXACTLY as is without changes. 3. If the user sends a greeting (e.g., \"hi\", \"hello\", \"thanks\"), return it as is. 4. Do NOT answer the question. Return ONLY the rewritten query string. Previous Conversation: Employee: {{ $json.QUESTION }} Assistant: {{ $json.RESPONSE }} Current Employee Message: {{ $('Start').item.json.body_content }} Standalone Search Query:"
+            }
+          ]
+        },
+        "batching": {}
+      }
+    },
+    {
+      "id": "6f5b8843-274c-47d6-959e-9587deebaa1b",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        192,
+        80
+      ],
+      "parameters": {
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "QBYmsFldgsugA9Tf",
+          "name": "OpenRouter account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Fetch the Response from RAG",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Answer questions with a vector store": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Pinecone Vector Store1": {
+      "ai_vectorStore": [
+        []
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch the Response from RAG": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Fetch the Response from RAG",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        []
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fetch the Response from RAG",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reranker Cohere": {
+      "ai_reranker": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_reranker",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Fetch the Response from RAG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "errorWorkflow": "vtN1JQvH45zQjAiD",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "timeSavedMode": "fixed",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "4tjoK0RLhl7myZZs",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-03T06:50:06.741Z",
+      "updatedAt": "2026-12-03T06:50:06.741Z"
+    }
+  ],
+  "activeVersion": null
+}
