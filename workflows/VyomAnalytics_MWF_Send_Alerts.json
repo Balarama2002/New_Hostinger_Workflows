@@ -1,12 +1,12 @@
 {
-  "id": "2bjO9sPUrMdRGkmE",
+  "id": "9PtFEiu6lrWRp0mk",
   "name": "VyomAnalytics_MWF_Send_Alerts",
   "active": false,
   "activeVersionId": null,
-  "createdAt": "2026-12-03T09:55:18.315Z",
-  "updatedAt": "2026-12-03T10:21:44.000Z",
+  "createdAt": "2026-12-03T10:51:42.965Z",
+  "updatedAt": "2026-12-03T12:05:47.000Z",
   "isArchived": true,
-  "versionId": "cc7efb59-61db-4fce-b024-5058b06ae187",
+  "versionId": "d44560ff-084e-480a-9cab-ba7d518a08a6",
   "triggerCount": 0,
   "nodes": [
     {
@@ -82,10 +82,10 @@
   "shared": [
     {
       "role": "workflow:owner",
-      "workflowId": "2bjO9sPUrMdRGkmE",
+      "workflowId": "9PtFEiu6lrWRp0mk",
       "projectId": "2qHCdIvoXHur7xyh",
-      "createdAt": "2026-12-03T09:55:18.316Z",
-      "updatedAt": "2026-12-03T09:55:18.316Z"
+      "createdAt": "2026-12-03T10:51:42.966Z",
+      "updatedAt": "2026-12-03T10:51:42.966Z"
     }
   ],
   "activeVersion": null
