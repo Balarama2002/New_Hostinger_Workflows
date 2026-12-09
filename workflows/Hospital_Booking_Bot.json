@@ -1,0 +1,772 @@
+{
+  "id": "CoVqkNqD8iA4d4b0",
+  "name": "Hospital Booking Bot",
+  "active": true,
+  "activeVersionId": "5240ef69-4dab-4365-9692-9ba1bc5fe801",
+  "createdAt": "2026-12-09T12:43:10.202Z",
+  "updatedAt": "2026-12-09T14:17:39.942Z",
+  "isArchived": false,
+  "versionId": "5240ef69-4dab-4365-9692-9ba1bc5fe801",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2236df10-8282-4c1d-a331-eb872aab43f2",
+      "name": "WhatsApp Trigger",
+      "webhookId": "c723c8dc-f647-45bc-99d1-bb1376849c08",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "pKMCPI8DsGOc5OOM",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "af285aa7-79aa-4ef9-aef4-c51bee359d85",
+              "leftValue": "={{ $json.messages?.[0]?.type }}",
+              "rightValue": "text",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c2857487-9b26-4a5e-8639-d5ee123fe1df",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "18ede929-a984-48fc-af36-3f2664f415d7",
+              "name": "userMessage",
+              "value": "={{ $json.messages[0].text.body }}",
+              "type": "string"
+            },
+            {
+              "id": "d6fdb773-6b59-422d-9f40-d49d39c27528",
+              "name": "phone",
+              "value": "={{ $json.messages[0].from }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -64
+      ],
+      "id": "05a2e1fd-2db9-44d5-a4b4-2c3a292844c7",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        672,
+        -64
+      ],
+      "id": "f6c34ee1-ccd0-47b4-b056-4fa55fa1b957",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        544,
+        144
+      ],
+      "id": "49bc4561-25a1-4dc0-a900-944c90ba0b03",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qhvYZZKy7Hjii5Tq",
+          "name": "Vyshnavi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Edit Fields').item.json.phone }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        688,
+        144
+      ],
+      "id": "ed71cd7d-e76a-4525-9954-e0fdfcf2e158",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Get available appointment slots for a department on a date (YYYY-MM-DD).",
+        "workflowId": {
+          "__rl": true,
+          "value": "s0rn1AYaSeNCqjlF",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/s0rn1AYaSeNCqjlF",
+          "cachedResultName": "Get Available Slots"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "department": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('department', ``, 'string') }}",
+            "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        208
+      ],
+      "id": "43a31d22-f005-4787-869c-668dbcf41c52",
+      "name": "get_available_slots"
+    },
+    {
+      "parameters": {
+        "description": "Create the appointment after the patient confirms. Needs patientName, phone and slotId.",
+        "workflowId": {
+          "__rl": true,
+          "value": "4JtN2Uuixijt4Mq9",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/4JtN2Uuixijt4Mq9",
+          "cachedResultName": "Create Booking"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "patientName": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('patientName', ``, 'string') }}",
+            "phone": "={{ $('Edit Fields').item.json.phone }}",
+            "slotId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('slotId', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "patientName",
+              "displayName": "patientName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "slotId",
+              "displayName": "slotId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        208
+      ],
+      "id": "0df6347d-717d-41a4-a2a3-7e8cbeef574f",
+      "name": "Call 'Create Booking'"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1494814680381252",
+        "recipientPhoneNumber": "={{ $('Edit Fields').item.json.phone }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1024,
+        -64
+      ],
+      "id": "5b0e58a1-a3a7-4c56-b5e8-4c212e73dcb3",
+      "name": "Send message",
+      "webhookId": "c2233007-e01e-4a0e-8f6a-200d403ced3b",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "o2S4AGxYWnYmC2jb",
+          "name": "WhatsApp account 2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_available_slots": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Create Booking'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "CoVqkNqD8iA4d4b0",
+      "projectId": "JsvwmzNWOafa3NcM",
+      "createdAt": "2026-12-09T12:43:10.207Z",
+      "updatedAt": "2026-12-09T12:43:10.207Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "5240ef69-4dab-4365-9692-9ba1bc5fe801",
+    "workflowId": "CoVqkNqD8iA4d4b0",
+    "nodes": [
+      {
+        "parameters": {
+          "updates": [
+            "messages"
+          ],
+          "options": {}
+        },
+        "type": "n8n-nodes-base.whatsAppTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "2236df10-8282-4c1d-a331-eb872aab43f2",
+        "name": "WhatsApp Trigger",
+        "webhookId": "c723c8dc-f647-45bc-99d1-bb1376849c08",
+        "credentials": {
+          "whatsAppTriggerApi": {
+            "id": "pKMCPI8DsGOc5OOM",
+            "name": "WhatsApp OAuth account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "af285aa7-79aa-4ef9-aef4-c51bee359d85",
+                "leftValue": "={{ $json.messages?.[0]?.type }}",
+                "rightValue": "text",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals",
+                  "name": "filter.operator.equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          224,
+          0
+        ],
+        "id": "c2857487-9b26-4a5e-8639-d5ee123fe1df",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "18ede929-a984-48fc-af36-3f2664f415d7",
+                "name": "userMessage",
+                "value": "={{ $json.messages[0].text.body }}",
+                "type": "string"
+              },
+              {
+                "id": "d6fdb773-6b59-422d-9f40-d49d39c27528",
+                "name": "phone",
+                "value": "={{ $json.messages[0].from }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          448,
+          -64
+        ],
+        "id": "05a2e1fd-2db9-44d5-a4b4-2c3a292844c7",
+        "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3.1,
+        "position": [
+          672,
+          -64
+        ],
+        "id": "f6c34ee1-ccd0-47b4-b056-4fa55fa1b957",
+        "name": "AI Agent"
+      },
+      {
+        "parameters": {
+          "modelName": "models/gemini-3.5-flash-lite",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+        "typeVersion": 1.2,
+        "position": [
+          544,
+          144
+        ],
+        "id": "49bc4561-25a1-4dc0-a900-944c90ba0b03",
+        "name": "Google Gemini Chat Model",
+        "credentials": {
+          "googlePalmApi": {
+            "id": "qhvYZZKy7Hjii5Tq",
+            "name": "Vyshnavi"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sessionIdType": "customKey",
+          "sessionKey": "={{ $('Edit Fields').item.json.phone }}",
+          "contextWindowLength": 10
+        },
+        "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+        "typeVersion": 1.4,
+        "position": [
+          688,
+          144
+        ],
+        "id": "ed71cd7d-e76a-4525-9954-e0fdfcf2e158",
+        "name": "Simple Memory"
+      },
+      {
+        "parameters": {
+          "description": "Get available appointment slots for a department on a date (YYYY-MM-DD).",
+          "workflowId": {
+            "__rl": true,
+            "value": "s0rn1AYaSeNCqjlF",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/s0rn1AYaSeNCqjlF",
+            "cachedResultName": "Get Available Slots"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "department": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('department', ``, 'string') }}",
+              "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "department",
+                "displayName": "department",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "date",
+                "displayName": "date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+        "typeVersion": 2.2,
+        "position": [
+          816,
+          208
+        ],
+        "id": "43a31d22-f005-4787-869c-668dbcf41c52",
+        "name": "get_available_slots"
+      },
+      {
+        "parameters": {
+          "description": "Create the appointment after the patient confirms. Needs patientName, phone and slotId.",
+          "workflowId": {
+            "__rl": true,
+            "value": "4JtN2Uuixijt4Mq9",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/4JtN2Uuixijt4Mq9",
+            "cachedResultName": "Create Booking"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "patientName": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('patientName', ``, 'string') }}",
+              "phone": "={{ $('Edit Fields').item.json.phone }}",
+              "slotId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('slotId', ``, 'string') }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "patientName",
+                "displayName": "patientName",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "phone",
+                "displayName": "phone",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "slotId",
+                "displayName": "slotId",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+        "typeVersion": 2.2,
+        "position": [
+          992,
+          208
+        ],
+        "id": "0df6347d-717d-41a4-a2a3-7e8cbeef574f",
+        "name": "Call 'Create Booking'"
+      },
+      {
+        "parameters": {
+          "operation": "send",
+          "phoneNumberId": "1494814680381252",
+          "recipientPhoneNumber": "={{ $('Edit Fields').item.json.phone }}",
+          "textBody": "={{ $json.output }}",
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.whatsApp",
+        "typeVersion": 1.1,
+        "position": [
+          1024,
+          -64
+        ],
+        "id": "5b0e58a1-a3a7-4c56-b5e8-4c212e73dcb3",
+        "name": "Send message",
+        "webhookId": "c2233007-e01e-4a0e-8f6a-200d403ced3b",
+        "credentials": {
+          "whatsAppApi": {
+            "id": "o2S4AGxYWnYmC2jb",
+            "name": "WhatsApp account 2"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "WhatsApp Trigger": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Simple Memory": {
+        "ai_memory": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_memory",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "get_available_slots": {
+        "ai_tool": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call 'Create Booking'": {
+        "ai_tool": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AI Agent": {
+        "main": [
+          [
+            {
+              "node": "Send message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Vyshnavi Mule",
+    "name": "v1",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-09T14:17:39.943Z",
+    "updatedAt": "2026-12-09T14:17:47.000Z"
+  }
+}
