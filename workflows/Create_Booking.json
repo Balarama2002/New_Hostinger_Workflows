@@ -1,0 +1,1296 @@
+{
+  "id": "4JtN2Uuixijt4Mq9",
+  "name": "Create Booking",
+  "active": true,
+  "activeVersionId": "2462588f-fd9c-47f0-a579-b03cccec72c1",
+  "createdAt": "2026-12-09T00:59:08.492Z",
+  "updatedAt": "2026-12-09T01:42:26.709Z",
+  "isArchived": false,
+  "versionId": "2462588f-fd9c-47f0-a579-b03cccec72c1",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "patientName"
+            },
+            {
+              "name": "phone"
+            },
+            {
+              "name": "slotId"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c8beae57-3c79-4159-9674-123225297e36",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "I7fKwvGvYjBgKVzJ",
+          "mode": "list",
+          "cachedResultName": "slots",
+          "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/I7fKwvGvYjBgKVzJ"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "slot_id",
+              "keyValue": "={{ $json.slotId }}"
+            },
+            {
+              "keyName": "slot_status",
+              "keyValue": "AVAILABLE"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "slot_status": "BOOKED"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "slot_id",
+              "displayName": "slot_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "doctor_id",
+              "displayName": "doctor_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "slot_date",
+              "displayName": "slot_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "start_time",
+              "displayName": "start_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "end_time",
+              "displayName": "end_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "slot_status",
+              "displayName": "slot_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        16
+      ],
+      "id": "6ea0aca9-9d5f-4167-b26f-df3b172c24cf",
+      "name": "Book Slot",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dd45aaf6-ad4f-414a-9583-5a02984961e1",
+              "leftValue": "={{ $json.slot_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        16
+      ],
+      "id": "e4cbb653-3488-4112-b084-c0ab2e639f6c",
+      "name": "Slot Booked?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "81c07fef-dbda-4ef3-82eb-22c151fe4545",
+              "name": "status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "8c9a04d6-cb14-4704-8bac-44d5b1b05d56",
+              "name": "reason",
+              "value": "SLOT_TAKEN",
+              "type": "string"
+            },
+            {
+              "id": "c3f173fa-de02-4a22-bf0c-977515755c8a",
+              "name": "message",
+              "value": "This slot was just booked by someone else. Please choose another slot.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        112
+      ],
+      "id": "389719a7-75aa-4775-9d9f-c98f7efbdf90",
+      "name": "Slot Taken Result"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "94iBZMUHTh4Ae320",
+          "mode": "list",
+          "cachedResultName": "patients",
+          "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/94iBZMUHTh4Ae320"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone",
+              "keyValue": "={{ $('When Executed by Another Workflow').first().json.phone }}"
+            },
+            {
+              "keyName": "name",
+              "keyValue": "={{ $('When Executed by Another Workflow').first().json.patientName }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        -32
+      ],
+      "id": "aebc102a-41f1-4696-ad6b-0935e0e27929",
+      "name": "Find Patient",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ff231ad8-5d8f-47cd-9e77-b59f615d7812",
+              "leftValue": "={{ $json.patient_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        -32
+      ],
+      "id": "a20568fe-d6fe-472d-abbd-e181dc138c1d",
+      "name": "Patient Exists?"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "94iBZMUHTh4Ae320",
+          "mode": "list",
+          "cachedResultName": "patients",
+          "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/94iBZMUHTh4Ae320"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "patient_id": "={{ 'PAT-' + $now.toFormat('yyyyLLddHHmmss') + '-' + Math.floor(100 + Math.random()*900) }}",
+            "name": "={{ $('When Executed by Another Workflow').first().json.patientName }}",
+            "phone": "={{ $('When Executed by Another Workflow').first().json.phone }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "patient_id",
+              "displayName": "patient_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        64
+      ],
+      "id": "82efaf2f-3bda-4314-b764-221039b669c4",
+      "name": "Create Patient"
+    },
+    {
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1104,
+        -160
+      ],
+      "id": "4937d379-837c-47df-bf58-f04891e27d1f",
+      "name": "Use Existing Patient"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "u4wNAjvfRwxO2iWF",
+          "mode": "list",
+          "cachedResultName": "appointments",
+          "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/u4wNAjvfRwxO2iWF"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "appointment_id": "={{ 'BK-' + $now.toFormat('yyyyLLdd') + '-' + Math.floor(1000 + Math.random()*9000) }}",
+            "patient_id": "={{ $json.patient_id }}",
+            "doctor_id": "={{ $('Book Slot').first().json.doctor_id }}",
+            "slot_id": "={{ $('Book Slot').first().json.slot_id }}",
+            "appointment_status": "CONFIRMED"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "appointment_id",
+              "displayName": "appointment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "patient_id",
+              "displayName": "patient_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "doctor_id",
+              "displayName": "doctor_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "slot_id",
+              "displayName": "slot_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "appointment_status",
+              "displayName": "appointment_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        -48
+      ],
+      "id": "683ad895-56d2-4062-a1da-2bc86a19325d",
+      "name": "Create Appointment"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "DWpih2p1ebH6m8h1",
+          "mode": "list",
+          "cachedResultName": "doctors",
+          "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/DWpih2p1ebH6m8h1"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "doctor_id",
+              "keyValue": "={{ $json.doctor_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1664,
+        -48
+      ],
+      "id": "91897ed3-6f8b-4106-bea8-9986bc041c8b",
+      "name": "Get Doctor"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4e2999a9-f037-41f3-8df6-68c709cb6a96",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "9d87f259-5ed0-4f41-9bb2-766ff67a0e68",
+              "name": "bookingId",
+              "value": "={{ $('Create Appointment').first().json.appointment_id }}",
+              "type": "string"
+            },
+            {
+              "id": "ee137bb4-ac1e-4ced-bb33-d98ec290544b",
+              "name": "doctorName",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "6d878de8-9855-4e44-8bdf-dfc5ea3173b6",
+              "name": "date",
+              "value": "={{ $('Book Slot').first().json.slot_date }}",
+              "type": "string"
+            },
+            {
+              "id": "7acc498d-cdaa-4c95-9715-ec2652e5578f",
+              "name": "time",
+              "value": "={{ $('Book Slot').first().json.start_time }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1888,
+        -48
+      ],
+      "id": "8d25dd3a-4f20-4a77-841a-ba00d51bca47",
+      "name": "Return Success"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Book Slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book Slot": {
+      "main": [
+        [
+          {
+            "node": "Slot Booked?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slot Booked?": {
+      "main": [
+        [
+          {
+            "node": "Find Patient",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slot Taken Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Patient": {
+      "main": [
+        [
+          {
+            "node": "Patient Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Patient Exists?": {
+      "main": [
+        [
+          {
+            "node": "Use Existing Patient",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Patient",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use Existing Patient": {
+      "main": [
+        [
+          {
+            "node": "Create Appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Patient": {
+      "main": [
+        [
+          {
+            "node": "Create Appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Appointment": {
+      "main": [
+        [
+          {
+            "node": "Get Doctor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Doctor": {
+      "main": [
+        [
+          {
+            "node": "Return Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "patientName": "Ravi Kumar",
+          "phone": "919876543210",
+          "slotId": "SLT-D01-2026-12-16-0900"
+        }
+      }
+    ]
+  },
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "4JtN2Uuixijt4Mq9",
+      "projectId": "JsvwmzNWOafa3NcM",
+      "createdAt": "2026-12-09T00:59:08.495Z",
+      "updatedAt": "2026-12-09T00:59:08.495Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "2462588f-fd9c-47f0-a579-b03cccec72c1",
+    "workflowId": "4JtN2Uuixijt4Mq9",
+    "nodes": [
+      {
+        "parameters": {
+          "workflowInputs": {
+            "values": [
+              {
+                "name": "patientName"
+              },
+              {
+                "name": "phone"
+              },
+              {
+                "name": "slotId"
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.3,
+        "position": [
+          0,
+          0
+        ],
+        "id": "c8beae57-3c79-4159-9674-123225297e36",
+        "name": "When Executed by Another Workflow"
+      },
+      {
+        "parameters": {
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "value": "I7fKwvGvYjBgKVzJ",
+            "mode": "list",
+            "cachedResultName": "slots",
+            "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/I7fKwvGvYjBgKVzJ"
+          },
+          "matchType": "allConditions",
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "slot_id",
+                "keyValue": "={{ $json.slotId }}"
+              },
+              {
+                "keyName": "slot_status",
+                "keyValue": "AVAILABLE"
+              }
+            ]
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "slot_status": "BOOKED"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "slot_id",
+                "displayName": "slot_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "doctor_id",
+                "displayName": "doctor_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "slot_date",
+                "displayName": "slot_date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "start_time",
+                "displayName": "start_time",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "end_time",
+                "displayName": "end_time",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "slot_status",
+                "displayName": "slot_status",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          224,
+          16
+        ],
+        "id": "6ea0aca9-9d5f-4167-b26f-df3b172c24cf",
+        "name": "Book Slot",
+        "alwaysOutputData": true
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "dd45aaf6-ad4f-414a-9583-5a02984961e1",
+                "leftValue": "={{ $json.slot_id }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          448,
+          16
+        ],
+        "id": "e4cbb653-3488-4112-b084-c0ab2e639f6c",
+        "name": "Slot Booked?"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "81c07fef-dbda-4ef3-82eb-22c151fe4545",
+                "name": "status",
+                "value": "failed",
+                "type": "string"
+              },
+              {
+                "id": "8c9a04d6-cb14-4704-8bac-44d5b1b05d56",
+                "name": "reason",
+                "value": "SLOT_TAKEN",
+                "type": "string"
+              },
+              {
+                "id": "c3f173fa-de02-4a22-bf0c-977515755c8a",
+                "name": "message",
+                "value": "This slot was just booked by someone else. Please choose another slot.",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          672,
+          112
+        ],
+        "id": "389719a7-75aa-4775-9d9f-c98f7efbdf90",
+        "name": "Slot Taken Result"
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "value": "94iBZMUHTh4Ae320",
+            "mode": "list",
+            "cachedResultName": "patients",
+            "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/94iBZMUHTh4Ae320"
+          },
+          "matchType": "allConditions",
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "phone",
+                "keyValue": "={{ $('When Executed by Another Workflow').first().json.phone }}"
+              },
+              {
+                "keyName": "name",
+                "keyValue": "={{ $('When Executed by Another Workflow').first().json.patientName }}"
+              }
+            ]
+          },
+          "returnAll": true
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          672,
+          -32
+        ],
+        "id": "aebc102a-41f1-4696-ad6b-0935e0e27929",
+        "name": "Find Patient",
+        "alwaysOutputData": true
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "ff231ad8-5d8f-47cd-9e77-b59f615d7812",
+                "leftValue": "={{ $json.patient_id }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          896,
+          -32
+        ],
+        "id": "a20568fe-d6fe-472d-abbd-e181dc138c1d",
+        "name": "Patient Exists?"
+      },
+      {
+        "parameters": {
+          "dataTableId": {
+            "__rl": true,
+            "value": "94iBZMUHTh4Ae320",
+            "mode": "list",
+            "cachedResultName": "patients",
+            "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/94iBZMUHTh4Ae320"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "patient_id": "={{ 'PAT-' + $now.toFormat('yyyyLLddHHmmss') + '-' + Math.floor(100 + Math.random()*900) }}",
+              "name": "={{ $('When Executed by Another Workflow').first().json.patientName }}",
+              "phone": "={{ $('When Executed by Another Workflow').first().json.phone }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "patient_id",
+                "displayName": "patient_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "name",
+                "displayName": "name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "phone",
+                "displayName": "phone",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          1120,
+          64
+        ],
+        "id": "82efaf2f-3bda-4314-b764-221039b669c4",
+        "name": "Create Patient"
+      },
+      {
+        "parameters": {
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          1104,
+          -160
+        ],
+        "id": "4937d379-837c-47df-bf58-f04891e27d1f",
+        "name": "Use Existing Patient"
+      },
+      {
+        "parameters": {
+          "dataTableId": {
+            "__rl": true,
+            "value": "u4wNAjvfRwxO2iWF",
+            "mode": "list",
+            "cachedResultName": "appointments",
+            "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/u4wNAjvfRwxO2iWF"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "appointment_id": "={{ 'BK-' + $now.toFormat('yyyyLLdd') + '-' + Math.floor(1000 + Math.random()*9000) }}",
+              "patient_id": "={{ $json.patient_id }}",
+              "doctor_id": "={{ $('Book Slot').first().json.doctor_id }}",
+              "slot_id": "={{ $('Book Slot').first().json.slot_id }}",
+              "appointment_status": "CONFIRMED"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "appointment_id",
+                "displayName": "appointment_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "patient_id",
+                "displayName": "patient_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "doctor_id",
+                "displayName": "doctor_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "slot_id",
+                "displayName": "slot_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "appointment_status",
+                "displayName": "appointment_status",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          1440,
+          -48
+        ],
+        "id": "683ad895-56d2-4062-a1da-2bc86a19325d",
+        "name": "Create Appointment"
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "value": "DWpih2p1ebH6m8h1",
+            "mode": "list",
+            "cachedResultName": "doctors",
+            "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/DWpih2p1ebH6m8h1"
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "doctor_id",
+                "keyValue": "={{ $json.doctor_id }}"
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          1664,
+          -48
+        ],
+        "id": "91897ed3-6f8b-4106-bea8-9986bc041c8b",
+        "name": "Get Doctor"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "4e2999a9-f037-41f3-8df6-68c709cb6a96",
+                "name": "status",
+                "value": "success",
+                "type": "string"
+              },
+              {
+                "id": "9d87f259-5ed0-4f41-9bb2-766ff67a0e68",
+                "name": "bookingId",
+                "value": "={{ $('Create Appointment').first().json.appointment_id }}",
+                "type": "string"
+              },
+              {
+                "id": "ee137bb4-ac1e-4ced-bb33-d98ec290544b",
+                "name": "doctorName",
+                "value": "={{ $json.name }}",
+                "type": "string"
+              },
+              {
+                "id": "6d878de8-9855-4e44-8bdf-dfc5ea3173b6",
+                "name": "date",
+                "value": "={{ $('Book Slot').first().json.slot_date }}",
+                "type": "string"
+              },
+              {
+                "id": "7acc498d-cdaa-4c95-9715-ec2652e5578f",
+                "name": "time",
+                "value": "={{ $('Book Slot').first().json.start_time }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          1888,
+          -48
+        ],
+        "id": "8d25dd3a-4f20-4a77-841a-ba00d51bca47",
+        "name": "Return Success"
+      }
+    ],
+    "connections": {
+      "When Executed by Another Workflow": {
+        "main": [
+          [
+            {
+              "node": "Book Slot",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Book Slot": {
+        "main": [
+          [
+            {
+              "node": "Slot Booked?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Slot Booked?": {
+        "main": [
+          [
+            {
+              "node": "Find Patient",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Slot Taken Result",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Find Patient": {
+        "main": [
+          [
+            {
+              "node": "Patient Exists?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Patient Exists?": {
+        "main": [
+          [
+            {
+              "node": "Use Existing Patient",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create Patient",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Use Existing Patient": {
+        "main": [
+          [
+            {
+              "node": "Create Appointment",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create Patient": {
+        "main": [
+          [
+            {
+              "node": "Create Appointment",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create Appointment": {
+        "main": [
+          [
+            {
+              "node": "Get Doctor",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Doctor": {
+        "main": [
+          [
+            {
+              "node": "Return Success",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Vyshnavi Mule",
+    "name": "v1",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-09T01:42:26.710Z",
+    "updatedAt": "2026-12-09T09:50:58.000Z"
+  }
+}
