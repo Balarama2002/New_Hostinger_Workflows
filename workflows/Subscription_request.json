@@ -2,7 +2,7 @@
   "id": "DrNp5MxAopSlJJYc",
   "name": "Subscription request",
   "active": true,
-  "activeVersionId": "55d9d74b-8001-41d8-b345-99d21efb5ddb",
+  "activeVersionId": "7caa3098-e417-49ce-a116-44d14918b7e9",
   "createdAt": "2026-08-14T05:53:50.890Z",
   "updatedAt": "2026-12-09T16:12:26.377Z",
   "isArchived": false,
@@ -542,7 +542,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "55d9d74b-8001-41d8-b345-99d21efb5ddb",
+    "versionId": "7caa3098-e417-49ce-a116-44d14918b7e9",
     "workflowId": "DrNp5MxAopSlJJYc",
     "nodes": [
       {
@@ -789,7 +789,7 @@
       },
       {
         "parameters": {
-          "url": "https://graph.microsoft.com/v1.0/subscriptions/60da9b69-ff49-4122-912b-0e7a13f9e5a7",
+          "url": "https://graph.microsoft.com/v1.0/subscriptions/b352d258-b8b2-4d8f-982e-5475a8e5e3b6",
           "authentication": "predefinedCredentialType",
           "nodeCredentialType": "microsoftTeamsOAuth2Api",
           "options": {}
@@ -1026,10 +1026,10 @@
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version 55d9d74b",
+    "name": "Version 7caa3098",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-11-10T09:43:57.833Z",
-    "updatedAt": "2026-11-10T09:44:01.000Z"
+    "createdAt": "2026-12-09T16:12:26.378Z",
+    "updatedAt": "2026-12-10T10:07:08.000Z"
   }
 }
