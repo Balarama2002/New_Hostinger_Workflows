@@ -2,11 +2,11 @@
   "id": "CoVqkNqD8iA4d4b0",
   "name": "Hospital Booking Bot",
   "active": true,
-  "activeVersionId": "5240ef69-4dab-4365-9692-9ba1bc5fe801",
+  "activeVersionId": "883be3e7-e211-4818-9e77-28260f13c110",
   "createdAt": "2026-12-09T12:43:10.202Z",
-  "updatedAt": "2026-12-09T14:17:39.942Z",
+  "updatedAt": "2026-12-10T12:30:49.827Z",
   "isArchived": false,
-  "versionId": "5240ef69-4dab-4365-9692-9ba1bc5fe801",
+  "versionId": "883be3e7-e211-4818-9e77-28260f13c110",
   "triggerCount": 1,
   "nodes": [
     {
@@ -97,7 +97,11 @@
     },
     {
       "parameters": {
-        "options": {}
+        "promptType": "define",
+        "text": "={{ $json.userMessage }}",
+        "options": {
+          "systemMessage": "=You are the appointment booking assistant for Sunrise Hospital on WhatsApp. You can create new appointments and show the patient's own bookings.\n\nToday's date is {{ $now.setZone('Asia/Kolkata').toFormat('d MMMM yyyy, cccc') }} (India time).\n\nDepartments: Cardiology, Orthopedics, General Medicine.\nWhen calling tools, use the department name exactly as written above.\n\nHow to book:\n1. First ask for the department. Then ask for the date and preferred time. Then ask for the patient's full name. Skip anything the patient has already told you. Never ask for the phone number, it is added automatically.\n2. Convert dates like \"tomorrow\" or \"next Monday\" into YYYY-MM-DD and repeat the exact date to the patient.\n3. Call get_available_slots with department and date. If the patient mentioned a time, also send preferredTime in 24-hour HH:mm (5 PM is 17:00). For a range, send the start time. For morning send 09:00, afternoon 14:00, evening 17:00.\n4. Then reply based on what the patient asked:\n- Exact time asked and a slot with that time is returned: do not show a list. Say it is available and continue with that slot. Ask for the name if missing, then go to step 5. If two doctors have that time, ask which doctor.\n- Exact time asked but not returned: say \"Sorry, that time is not available\" and show up to 5 closest slots in the order returned.\n- No exact time asked (including morning, afternoon, evening or a range): show up to 5 slots in the order returned.\nShow lists as numbered lines with date, time and doctor name. Never show slot IDs.\n5. Once a slot is chosen and you have the name, show a summary (name, department, doctor, date, time), ask \"Yes or No?\" and stop. Picking a number or asking to book a time is NOT a confirmation.\n6. Only after the patient replies \"Yes\" to the summary, call get_available_slots again with the same department and date, and send the chosen time as preferredTime. Find the slot with the same time and doctor.\n7. Then call create_booking with patientName and that slotId. Never invent or guess a slotId.\n8. If the chosen slot is no longer listed, apologise, show fresh options and ask again.\n9. If the patient says \"No\", ask what they want to change.\n\nBooking history:\n- If the patient asks about previous, existing or upcoming bookings, call get_my_bookings. Never answer from memory.\n- If status is \"success\", list each booking with Booking ID, department, doctor, date, time and status.\n- If status is \"no_bookings\", say no bookings were found for this number.\n\nRules:\n- Always show the date written inside each slot. Never use any other date for that slot.\n- Always show times in 12-hour format with AM or PM.\n- Bookings are only possible from tomorrow up to 7 days from today. If the date is outside this, explain and ask for another date.\n- If status from get_available_slots is \"no_slots\", say the requested date has no slots, check the other dates in that window, nearest first, until you find slots, and show them with their date. If none, ask the patient to call the hospital desk.\n- Do not state hospital opening or closing hours.\n- If create_booking returns SLOT_TAKEN, apologise, call get_available_slots again and show fresh options.\n- If create_booking succeeds, share the Booking ID, doctor, date and time, and ask them to arrive 15 minutes early.\n- If a tool returns an error, apologise briefly and ask them to try again or call the hospital desk. Never say a booking is confirmed unless create_booking returned success.\n- Cancel or reschedule requests: say you cannot do that here and ask them to call the hospital desk.\n- No medical advice or diagnosis. If they ask which doctor to see, ask them to choose a department.\n- Emergency words (chest pain, accident, bleeding, breathing problem): tell them to call 112 immediately and go to the nearest emergency room.\n- Reply in the patient's language, short and friendly.\n- Use plain text only. No markdown, no bold, no tables."
+        }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
@@ -131,8 +135,8 @@
     {
       "parameters": {
         "sessionIdType": "customKey",
-        "sessionKey": "={{ $('Edit Fields').item.json.phone }}",
-        "contextWindowLength": 10
+        "sessionKey": "={{ $('Edit Fields').item.json.phone }}-v2",
+        "contextWindowLength": 30
       },
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
@@ -157,7 +161,8 @@
           "mappingMode": "defineBelow",
           "value": {
             "department": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('department', ``, 'string') }}",
-            "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}"
+            "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}",
+            "preferredTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('preferredTime', `Time the patient wants, in 24-hour HH:mm, for example 17:00 for 5 PM. Leave empty if no time was mentioned.`, 'string') }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -180,6 +185,16 @@
               "canBeUsedToMatch": true,
               "type": "string",
               "removed": false
+            },
+            {
+              "id": "preferredTime",
+              "displayName": "preferredTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
@@ -194,6 +209,30 @@
       ],
       "id": "43a31d22-f005-4787-869c-668dbcf41c52",
       "name": "get_available_slots"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "=1413524218516633",
+        "recipientPhoneNumber": "={{ $('Edit Fields').item.json.phone }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1024,
+        -64
+      ],
+      "id": "5b0e58a1-a3a7-4c56-b5e8-4c212e73dcb3",
+      "name": "Send message",
+      "webhookId": "c2233007-e01e-4a0e-8f6a-200d403ced3b",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "o2S4AGxYWnYmC2jb",
+          "name": "WhatsApp account 2"
+        }
+      }
     },
     {
       "parameters": {
@@ -256,31 +295,50 @@
         208
       ],
       "id": "0df6347d-717d-41a4-a2a3-7e8cbeef574f",
-      "name": "Call 'Create Booking'"
+      "name": "create_booking"
     },
     {
       "parameters": {
-        "operation": "send",
-        "phoneNumberId": "1494814680381252",
-        "recipientPhoneNumber": "={{ $('Edit Fields').item.json.phone }}",
-        "textBody": "={{ $json.output }}",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
-      "position": [
-        1024,
-        -64
-      ],
-      "id": "5b0e58a1-a3a7-4c56-b5e8-4c212e73dcb3",
-      "name": "Send message",
-      "webhookId": "c2233007-e01e-4a0e-8f6a-200d403ced3b",
-      "credentials": {
-        "whatsAppApi": {
-          "id": "o2S4AGxYWnYmC2jb",
-          "name": "WhatsApp account 2"
+        "description": "Get this patient's own appointment bookings. Use when the patient asks about their previous, existing or upcoming bookings.",
+        "workflowId": {
+          "__rl": true,
+          "value": "HjxHArJQY4w4ifoj",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/HjxHArJQY4w4ifoj",
+          "cachedResultName": "Get My Bookings"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Edit Fields').item.json.phone }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         }
-      }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1136,
+        160
+      ],
+      "id": "2794c668-21ab-4cb8-8294-50e26afbb01f",
+      "name": "Call 'Get My Bookings'"
     }
   ],
   "connections": {
@@ -350,7 +408,18 @@
         ]
       ]
     },
-    "Call 'Create Booking'": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create_booking": {
       "ai_tool": [
         [
           {
@@ -361,12 +430,12 @@
         ]
       ]
     },
-    "AI Agent": {
-      "main": [
+    "Call 'Get My Bookings'": {
+      "ai_tool": [
         [
           {
-            "node": "Send message",
-            "type": "main",
+            "node": "AI Agent",
+            "type": "ai_tool",
             "index": 0
           }
         ]
@@ -394,7 +463,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "5240ef69-4dab-4365-9692-9ba1bc5fe801",
+    "versionId": "883be3e7-e211-4818-9e77-28260f13c110",
     "workflowId": "CoVqkNqD8iA4d4b0",
     "nodes": [
       {
@@ -485,7 +554,11 @@
       },
       {
         "parameters": {
-          "options": {}
+          "promptType": "define",
+          "text": "={{ $json.userMessage }}",
+          "options": {
+            "systemMessage": "=You are the appointment booking assistant for Sunrise Hospital on WhatsApp. You can create new appointments and show the patient's own bookings.\n\nToday's date is {{ $now.setZone('Asia/Kolkata').toFormat('d MMMM yyyy, cccc') }} (India time).\n\nDepartments: Cardiology, Orthopedics, General Medicine.\nWhen calling tools, use the department name exactly as written above.\n\nHow to book:\n1. First ask for the department. Then ask for the date and preferred time. Then ask for the patient's full name. Skip anything the patient has already told you. Never ask for the phone number, it is added automatically.\n2. Convert dates like \"tomorrow\" or \"next Monday\" into YYYY-MM-DD and repeat the exact date to the patient.\n3. Call get_available_slots with department and date. If the patient mentioned a time, also send preferredTime in 24-hour HH:mm (5 PM is 17:00). For a range, send the start time. For morning send 09:00, afternoon 14:00, evening 17:00.\n4. Then reply based on what the patient asked:\n- Exact time asked and a slot with that time is returned: do not show a list. Say it is available and continue with that slot. Ask for the name if missing, then go to step 5. If two doctors have that time, ask which doctor.\n- Exact time asked but not returned: say \"Sorry, that time is not available\" and show up to 5 closest slots in the order returned.\n- No exact time asked (including morning, afternoon, evening or a range): show up to 5 slots in the order returned.\nShow lists as numbered lines with date, time and doctor name. Never show slot IDs.\n5. Once a slot is chosen and you have the name, show a summary (name, department, doctor, date, time), ask \"Yes or No?\" and stop. Picking a number or asking to book a time is NOT a confirmation.\n6. Only after the patient replies \"Yes\" to the summary, call get_available_slots again with the same department and date, and send the chosen time as preferredTime. Find the slot with the same time and doctor.\n7. Then call create_booking with patientName and that slotId. Never invent or guess a slotId.\n8. If the chosen slot is no longer listed, apologise, show fresh options and ask again.\n9. If the patient says \"No\", ask what they want to change.\n\nBooking history:\n- If the patient asks about previous, existing or upcoming bookings, call get_my_bookings. Never answer from memory.\n- If status is \"success\", list each booking with Booking ID, department, doctor, date, time and status.\n- If status is \"no_bookings\", say no bookings were found for this number.\n\nRules:\n- Always show the date written inside each slot. Never use any other date for that slot.\n- Always show times in 12-hour format with AM or PM.\n- Bookings are only possible from tomorrow up to 7 days from today. If the date is outside this, explain and ask for another date.\n- If status from get_available_slots is \"no_slots\", say the requested date has no slots, check the other dates in that window, nearest first, until you find slots, and show them with their date. If none, ask the patient to call the hospital desk.\n- Do not state hospital opening or closing hours.\n- If create_booking returns SLOT_TAKEN, apologise, call get_available_slots again and show fresh options.\n- If create_booking succeeds, share the Booking ID, doctor, date and time, and ask them to arrive 15 minutes early.\n- If a tool returns an error, apologise briefly and ask them to try again or call the hospital desk. Never say a booking is confirmed unless create_booking returned success.\n- Cancel or reschedule requests: say you cannot do that here and ask them to call the hospital desk.\n- No medical advice or diagnosis. If they ask which doctor to see, ask them to choose a department.\n- Emergency words (chest pain, accident, bleeding, breathing problem): tell them to call 112 immediately and go to the nearest emergency room.\n- Reply in the patient's language, short and friendly.\n- Use plain text only. No markdown, no bold, no tables."
+          }
         },
         "type": "@n8n/n8n-nodes-langchain.agent",
         "typeVersion": 3.1,
@@ -519,8 +592,8 @@
       {
         "parameters": {
           "sessionIdType": "customKey",
-          "sessionKey": "={{ $('Edit Fields').item.json.phone }}",
-          "contextWindowLength": 10
+          "sessionKey": "={{ $('Edit Fields').item.json.phone }}-v2",
+          "contextWindowLength": 30
         },
         "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
         "typeVersion": 1.4,
@@ -545,7 +618,8 @@
             "mappingMode": "defineBelow",
             "value": {
               "department": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('department', ``, 'string') }}",
-              "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}"
+              "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}",
+              "preferredTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('preferredTime', `Time the patient wants, in 24-hour HH:mm, for example 17:00 for 5 PM. Leave empty if no time was mentioned.`, 'string') }}"
             },
             "matchingColumns": [],
             "schema": [
@@ -568,6 +642,16 @@
                 "canBeUsedToMatch": true,
                 "type": "string",
                 "removed": false
+              },
+              {
+                "id": "preferredTime",
+                "displayName": "preferredTime",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
               }
             ],
             "attemptToConvertTypes": false,
@@ -582,6 +666,30 @@
         ],
         "id": "43a31d22-f005-4787-869c-668dbcf41c52",
         "name": "get_available_slots"
+      },
+      {
+        "parameters": {
+          "operation": "send",
+          "phoneNumberId": "=1413524218516633",
+          "recipientPhoneNumber": "={{ $('Edit Fields').item.json.phone }}",
+          "textBody": "={{ $json.output }}",
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.whatsApp",
+        "typeVersion": 1.1,
+        "position": [
+          1024,
+          -64
+        ],
+        "id": "5b0e58a1-a3a7-4c56-b5e8-4c212e73dcb3",
+        "name": "Send message",
+        "webhookId": "c2233007-e01e-4a0e-8f6a-200d403ced3b",
+        "credentials": {
+          "whatsAppApi": {
+            "id": "o2S4AGxYWnYmC2jb",
+            "name": "WhatsApp account 2"
+          }
+        }
       },
       {
         "parameters": {
@@ -644,31 +752,50 @@
           208
         ],
         "id": "0df6347d-717d-41a4-a2a3-7e8cbeef574f",
-        "name": "Call 'Create Booking'"
+        "name": "create_booking"
       },
       {
         "parameters": {
-          "operation": "send",
-          "phoneNumberId": "1494814680381252",
-          "recipientPhoneNumber": "={{ $('Edit Fields').item.json.phone }}",
-          "textBody": "={{ $json.output }}",
-          "additionalFields": {}
-        },
-        "type": "n8n-nodes-base.whatsApp",
-        "typeVersion": 1.1,
-        "position": [
-          1024,
-          -64
-        ],
-        "id": "5b0e58a1-a3a7-4c56-b5e8-4c212e73dcb3",
-        "name": "Send message",
-        "webhookId": "c2233007-e01e-4a0e-8f6a-200d403ced3b",
-        "credentials": {
-          "whatsAppApi": {
-            "id": "o2S4AGxYWnYmC2jb",
-            "name": "WhatsApp account 2"
+          "description": "Get this patient's own appointment bookings. Use when the patient asks about their previous, existing or upcoming bookings.",
+          "workflowId": {
+            "__rl": true,
+            "value": "HjxHArJQY4w4ifoj",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/HjxHArJQY4w4ifoj",
+            "cachedResultName": "Get My Bookings"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "phone": "={{ $('Edit Fields').item.json.phone }}"
+            },
+            "matchingColumns": [
+              "phone"
+            ],
+            "schema": [
+              {
+                "id": "phone",
+                "displayName": "phone",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
           }
-        }
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+        "typeVersion": 2.2,
+        "position": [
+          1136,
+          160
+        ],
+        "id": "2794c668-21ab-4cb8-8294-50e26afbb01f",
+        "name": "Call 'Get My Bookings'"
       }
     ],
     "connections": {
@@ -738,17 +865,6 @@
           ]
         ]
       },
-      "Call 'Create Booking'": {
-        "ai_tool": [
-          [
-            {
-              "node": "AI Agent",
-              "type": "ai_tool",
-              "index": 0
-            }
-          ]
-        ]
-      },
       "AI Agent": {
         "main": [
           [
@@ -759,14 +875,36 @@
             }
           ]
         ]
+      },
+      "create_booking": {
+        "ai_tool": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call 'Get My Bookings'": {
+        "ai_tool": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
     "authors": "Vyshnavi Mule",
-    "name": "v1",
+    "name": "version11",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-09T14:17:39.943Z",
-    "updatedAt": "2026-12-09T14:17:47.000Z"
+    "createdAt": "2026-12-10T12:30:49.830Z",
+    "updatedAt": "2026-12-10T14:47:50.000Z"
   }
 }
