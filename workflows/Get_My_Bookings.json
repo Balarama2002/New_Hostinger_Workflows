@@ -1,0 +1,920 @@
+{
+  "id": "HjxHArJQY4w4ifoj",
+  "name": "Get My Bookings",
+  "active": true,
+  "activeVersionId": "d75b4ec8-aa54-49b7-bdc7-57dc7d675b48",
+  "createdAt": "2026-12-10T10:15:12.565Z",
+  "updatedAt": "2026-12-10T10:49:49.388Z",
+  "isArchived": false,
+  "versionId": "d75b4ec8-aa54-49b7-bdc7-57dc7d675b48",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "phone"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ad6c3425-72bd-4af0-a081-5dfc80ff1286",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "94iBZMUHTh4Ae320",
+          "mode": "list",
+          "cachedResultName": "patients",
+          "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/94iBZMUHTh4Ae320"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone",
+              "keyValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f87d431c-2d8e-488c-9cad-9b0f4936e0c0",
+      "name": "Get Patients",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "u4wNAjvfRwxO2iWF",
+          "mode": "list",
+          "cachedResultName": "appointments",
+          "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/u4wNAjvfRwxO2iWF"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "patient_id",
+              "keyValue": "={{ $json.patient_id || 'NONE' }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "c0fb7c9a-7e1b-4f94-9249-7eb5b789c9ce",
+      "name": "Get Appointments",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "DWpih2p1ebH6m8h1",
+          "mode": "list",
+          "cachedResultName": "doctors",
+          "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/DWpih2p1ebH6m8h1"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        832,
+        -80
+      ],
+      "id": "b259bd3a-860f-4b2b-8b7d-507133b4a86c",
+      "name": "Get Doctors",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a32c5a2d-401b-4b58-9e95-de6beff696d2",
+              "leftValue": "={{ $json.appointment_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "6ea2a4e0-f979-4b4e-9943-969c944baba7",
+      "name": "Bookings Found?"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "doctor_id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1120,
+        -48
+      ],
+      "id": "53bc0979-8759-4089-b40b-940b8e5aee5a",
+      "name": "Join Doctor Names"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "863f5a06-e039-49ee-b8d7-21ccb9bf3194",
+              "name": "bookingId",
+              "value": "={{ $json.appointment_id }}",
+              "type": "string"
+            },
+            {
+              "id": "0e5dd727-b0e3-4413-a7c0-ece801bfd481",
+              "name": "doctorName",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "c0181125-5cf3-4580-ae70-4f94a4050ff1",
+              "name": "department",
+              "value": "={{ $json.department }}",
+              "type": "string"
+            },
+            {
+              "id": "30a59287-afe6-43fb-84b2-8f2688270e11",
+              "name": "date",
+              "value": "={{ DateTime.fromFormat($json.slot_id.slice(-15), 'yyyy-MM-dd-HHmm').toFormat('d MMMM yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "fb2c4f82-d26c-4193-be83-bcb8e209c15e",
+              "name": "time",
+              "value": "={{ DateTime.fromFormat($json.slot_id.slice(-15), 'yyyy-MM-dd-HHmm').toFormat('hh:mm a') }}",
+              "type": "string"
+            },
+            {
+              "id": "ab000023-485a-4641-99d5-11a96b9df37f",
+              "name": "status",
+              "value": "={{ $json.appointment_status }}",
+              "type": "string"
+            },
+            {
+              "id": "0f195851-608d-4f85-bdb6-2d1e4ca498f3",
+              "name": "sortKey",
+              "value": "={{ $json.slot_id.slice(-15) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1344,
+        -48
+      ],
+      "id": "09579a60-8e65-44a9-8002-4510efa47cf2",
+      "name": "Prepare Booking Output"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "sortKey",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        -48
+      ],
+      "id": "6537ff69-8821-472e-9ed5-5ef9227f175d",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        -48
+      ],
+      "id": "f6525a51-1f6e-4bcc-966e-bd402ee63f80",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "bookings",
+        "include": "allFieldsExcept",
+        "fieldsToExclude": "sortKey",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        -48
+      ],
+      "id": "838654b1-5871-4469-a40a-97d03c9e7d0a",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d80b1990-842c-4901-a680-3adf7de51ecd",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2144,
+        -48
+      ],
+      "id": "31426cb8-cfa4-4071-b594-f881b30a9232",
+      "name": "Final Result",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa8b3164-7b30-4bf7-b825-3fc146735600",
+              "name": "status",
+              "value": "no_bookings",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        96
+      ],
+      "id": "8339e362-e850-441a-89ba-97cbcb9cbdbf",
+      "name": "No Bookings"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get Patients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Patients": {
+      "main": [
+        [
+          {
+            "node": "Get Appointments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Appointments": {
+      "main": [
+        [
+          {
+            "node": "Bookings Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bookings Found?": {
+      "main": [
+        [
+          {
+            "node": "Get Doctors",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Join Doctor Names",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Bookings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Doctors": {
+      "main": [
+        [
+          {
+            "node": "Join Doctor Names",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Join Doctor Names": {
+      "main": [
+        [
+          {
+            "node": "Prepare Booking Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Booking Output": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Final Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "phone": "919080770099"
+        }
+      }
+    ]
+  },
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "HjxHArJQY4w4ifoj",
+      "projectId": "JsvwmzNWOafa3NcM",
+      "createdAt": "2026-12-10T10:15:12.569Z",
+      "updatedAt": "2026-12-10T10:15:12.569Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "d75b4ec8-aa54-49b7-bdc7-57dc7d675b48",
+    "workflowId": "HjxHArJQY4w4ifoj",
+    "nodes": [
+      {
+        "parameters": {
+          "workflowInputs": {
+            "values": [
+              {
+                "name": "phone"
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.3,
+        "position": [
+          0,
+          0
+        ],
+        "id": "ad6c3425-72bd-4af0-a081-5dfc80ff1286",
+        "name": "When Executed by Another Workflow"
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "value": "94iBZMUHTh4Ae320",
+            "mode": "list",
+            "cachedResultName": "patients",
+            "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/94iBZMUHTh4Ae320"
+          },
+          "matchType": "allConditions",
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "phone",
+                "keyValue": "={{ $json.phone }}"
+              }
+            ]
+          },
+          "returnAll": true
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          224,
+          0
+        ],
+        "id": "f87d431c-2d8e-488c-9cad-9b0f4936e0c0",
+        "name": "Get Patients",
+        "alwaysOutputData": true
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "value": "u4wNAjvfRwxO2iWF",
+            "mode": "list",
+            "cachedResultName": "appointments",
+            "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/u4wNAjvfRwxO2iWF"
+          },
+          "matchType": "allConditions",
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "patient_id",
+                "keyValue": "={{ $json.patient_id || 'NONE' }}"
+              }
+            ]
+          },
+          "returnAll": true
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          448,
+          0
+        ],
+        "id": "c0fb7c9a-7e1b-4f94-9249-7eb5b789c9ce",
+        "name": "Get Appointments",
+        "alwaysOutputData": true
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "value": "DWpih2p1ebH6m8h1",
+            "mode": "list",
+            "cachedResultName": "doctors",
+            "cachedResultUrl": "/projects/JsvwmzNWOafa3NcM/datatables/DWpih2p1ebH6m8h1"
+          },
+          "returnAll": true
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          832,
+          -80
+        ],
+        "id": "b259bd3a-860f-4b2b-8b7d-507133b4a86c",
+        "name": "Get Doctors",
+        "executeOnce": true
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "a32c5a2d-401b-4b58-9e95-de6beff696d2",
+                "leftValue": "={{ $json.appointment_id }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          672,
+          0
+        ],
+        "id": "6ea2a4e0-f979-4b4e-9943-969c944baba7",
+        "name": "Bookings Found?"
+      },
+      {
+        "parameters": {
+          "mode": "combine",
+          "fieldsToMatchString": "doctor_id",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.merge",
+        "typeVersion": 3.3,
+        "position": [
+          1120,
+          -48
+        ],
+        "id": "53bc0979-8759-4089-b40b-940b8e5aee5a",
+        "name": "Join Doctor Names"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "863f5a06-e039-49ee-b8d7-21ccb9bf3194",
+                "name": "bookingId",
+                "value": "={{ $json.appointment_id }}",
+                "type": "string"
+              },
+              {
+                "id": "0e5dd727-b0e3-4413-a7c0-ece801bfd481",
+                "name": "doctorName",
+                "value": "={{ $json.name }}",
+                "type": "string"
+              },
+              {
+                "id": "c0181125-5cf3-4580-ae70-4f94a4050ff1",
+                "name": "department",
+                "value": "={{ $json.department }}",
+                "type": "string"
+              },
+              {
+                "id": "30a59287-afe6-43fb-84b2-8f2688270e11",
+                "name": "date",
+                "value": "={{ DateTime.fromFormat($json.slot_id.slice(-15), 'yyyy-MM-dd-HHmm').toFormat('d MMMM yyyy') }}",
+                "type": "string"
+              },
+              {
+                "id": "fb2c4f82-d26c-4193-be83-bcb8e209c15e",
+                "name": "time",
+                "value": "={{ DateTime.fromFormat($json.slot_id.slice(-15), 'yyyy-MM-dd-HHmm').toFormat('hh:mm a') }}",
+                "type": "string"
+              },
+              {
+                "id": "ab000023-485a-4641-99d5-11a96b9df37f",
+                "name": "status",
+                "value": "={{ $json.appointment_status }}",
+                "type": "string"
+              },
+              {
+                "id": "0f195851-608d-4f85-bdb6-2d1e4ca498f3",
+                "name": "sortKey",
+                "value": "={{ $json.slot_id.slice(-15) }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          1344,
+          -48
+        ],
+        "id": "09579a60-8e65-44a9-8002-4510efa47cf2",
+        "name": "Prepare Booking Output"
+      },
+      {
+        "parameters": {
+          "sortFieldsUi": {
+            "sortField": [
+              {
+                "fieldName": "sortKey",
+                "order": "descending"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.sort",
+        "typeVersion": 1,
+        "position": [
+          1568,
+          -48
+        ],
+        "id": "6537ff69-8821-472e-9ed5-5ef9227f175d",
+        "name": "Sort"
+      },
+      {
+        "parameters": {
+          "maxItems": 5
+        },
+        "type": "n8n-nodes-base.limit",
+        "typeVersion": 1,
+        "position": [
+          1696,
+          -48
+        ],
+        "id": "f6525a51-1f6e-4bcc-966e-bd402ee63f80",
+        "name": "Limit"
+      },
+      {
+        "parameters": {
+          "aggregate": "aggregateAllItemData",
+          "destinationFieldName": "bookings",
+          "include": "allFieldsExcept",
+          "fieldsToExclude": "sortKey",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.aggregate",
+        "typeVersion": 1,
+        "position": [
+          1920,
+          -48
+        ],
+        "id": "838654b1-5871-4469-a40a-97d03c9e7d0a",
+        "name": "Aggregate"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "d80b1990-842c-4901-a680-3adf7de51ecd",
+                "name": "status",
+                "value": "success",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          2144,
+          -48
+        ],
+        "id": "31426cb8-cfa4-4071-b594-f881b30a9232",
+        "name": "Final Result",
+        "executeOnce": false
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "aa8b3164-7b30-4bf7-b825-3fc146735600",
+                "name": "status",
+                "value": "no_bookings",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          896,
+          96
+        ],
+        "id": "8339e362-e850-441a-89ba-97cbcb9cbdbf",
+        "name": "No Bookings"
+      }
+    ],
+    "connections": {
+      "When Executed by Another Workflow": {
+        "main": [
+          [
+            {
+              "node": "Get Patients",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Patients": {
+        "main": [
+          [
+            {
+              "node": "Get Appointments",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Appointments": {
+        "main": [
+          [
+            {
+              "node": "Bookings Found?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Bookings Found?": {
+        "main": [
+          [
+            {
+              "node": "Get Doctors",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Join Doctor Names",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "No Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Doctors": {
+        "main": [
+          [
+            {
+              "node": "Join Doctor Names",
+              "type": "main",
+              "index": 1
+            }
+          ]
+        ]
+      },
+      "Join Doctor Names": {
+        "main": [
+          [
+            {
+              "node": "Prepare Booking Output",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Prepare Booking Output": {
+        "main": [
+          [
+            {
+              "node": "Sort",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Sort": {
+        "main": [
+          [
+            {
+              "node": "Limit",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Limit": {
+        "main": [
+          [
+            {
+              "node": "Aggregate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Aggregate": {
+        "main": [
+          [
+            {
+              "node": "Final Result",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Vyshnavi Mule",
+    "name": "version1",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-10T10:45:41.714Z",
+    "updatedAt": "2026-12-10T10:52:04.000Z"
+  }
+}
