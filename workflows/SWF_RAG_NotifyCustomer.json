@@ -2,11 +2,11 @@
   "id": "9NtwBk4tc8mpAhUe",
   "name": "SWF_RAG_NotifyCustomer",
   "active": true,
-  "activeVersionId": "ca971c32-b677-4608-9ba2-20ef61d06c03",
+  "activeVersionId": "90a64747-8044-45af-8658-c7ea5eff2095",
   "createdAt": "2026-08-20T11:19:57.531Z",
-  "updatedAt": "2026-11-29T07:23:41.134Z",
+  "updatedAt": "2026-12-10T10:01:34.626Z",
   "isArchived": false,
-  "versionId": "0ba6e52d-5946-4553-8299-291f9cfac621",
+  "versionId": "90a64747-8044-45af-8658-c7ea5eff2095",
   "triggerCount": 1,
   "nodes": [
     {
@@ -113,9 +113,9 @@
           "mode": "list",
           "cachedResultName": "Service Request"
         },
-        "summary": "={{ JSON.parse($json.output.replace(/```json/gi, '').replace(/```/g, '').trim()).summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
+        "summary": "={{ $json.output.summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
         "additionalFields": {
-          "description": "={{ JSON.parse($json.output).description }} ",
+          "description": "={{ $json.output.description }} ",
           "priority": {
             "__rl": true,
             "value": "3",
@@ -182,6 +182,7 @@
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.output_includes }}",
+        "hasOutputParser": true,
         "needsFallback": true,
         "options": {
           "systemMessage": "You are an IT Helpdesk assistant. Based on the following support interaction, generate:\n1. \"summary\": A concise, professional ticket title (max 10-12 words, e.g., \"Clarification request: Cab facility policy in HR knowledge base\").\n2. \"description\": A structured description with the issue details, removing unnecessary HTML tags.\n\nInteraction Data:\n{{ $json.teamsHtml }}\n{{ $('Teams Trigger').item.json.question || '' }}\n\nReturn ONLY valid JSON in this format:\n{\n  \"summary\": \"...\",\n  \"description\": \"...\"\n}"
@@ -529,7 +530,7 @@
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "Description": "={{ JSON.parse($('AI Agent').item.json.output).description }}",
+            "Description": "={{ $('AI Agent').item.json.output.description }}",
             "Teams UserName": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
             "Key": "={{ $('Create an issue').item.json.key }}",
             "Teams Chat Id": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.chat_id : $('Start').item.json[\"Chat Id\"] }}",
@@ -644,6 +645,19 @@
           "name": "OpenRouter account"
         }
       }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"summary\": \"...\",\n  \"description\": \"...\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        832,
+        192
+      ],
+      "id": "026b9a43-197d-4942-9dd6-3b5d0beea680",
+      "name": "Structured Output Parser"
     }
   ],
   "connections": {
@@ -833,6 +847,17 @@
           }
         ]
       ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "nodeGroups": [],
@@ -942,10 +967,10 @@
     "Start": [
       {
         "json": {
-          "output_includes": "Status: Insufficient Data<br><br>Answer: <br>I couldn't find specific information in the current TGH HR knowledge base regarding whether you can take 20 leaves in a single month. Please contact the HR team or refer to the latest Leave Policy documentation for clarification.<br><br>Additional Details: ℹ️ <br>The available documentation does not contain enough information regarding single-month leave limits. <br><br>Source:<br>Leave Policy<br><br>You may also ask:<br>• What is the maximum number of consecutive leaves allowed?<br>• How many paid leaves am I entitled to per quarter or year?<br>• What is the approval process for extended leave requests?",
+          "output_includes": "Status: Insufficient Data<br><br>Answer:<br>I understand you are facing issues accessing Form 1A and Form 1B from the portal. The current knowledge base does not contain specific information regarding the retrieval or troubleshooting of Form 1A and Form 1B. Please reach out directly to the HR or IT support team for assistance with your portal access.<br><br>Additional Details:<br>If you are encountering technical difficulties with portal downloads or documents, our support team can verify your access permissions and assist you further.<br><br>❓ You may also ask:<br>• Where can I find other tax-related documents or payslips in the portal?<br>• Who should I contact for portal login or technical issues?",
           "from_user_displayName": "Cherukuri Bala Rama Krishna",
           "Chat Id": "19:4103cf02-cdbf-482b-ac9a-8d12c05ea963_b78da932-2796-4818-80d2-fdd6496dc824@unq.gbl.spaces",
-          "Message ID": "1795629263079"
+          "Message ID": "1796896305378"
         },
         "pairedItem": {
           "item": 0
@@ -969,7 +994,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "ca971c32-b677-4608-9ba2-20ef61d06c03",
+    "versionId": "90a64747-8044-45af-8658-c7ea5eff2095",
     "workflowId": "9NtwBk4tc8mpAhUe",
     "nodes": [
       {
@@ -1010,7 +1035,7 @@
       },
       {
         "parameters": {
-          "modelName": "models/gemini-3.1-flash-lite",
+          "modelName": "models/gemini-3.5-flash-lite",
           "options": {}
         },
         "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
@@ -1025,25 +1050,6 @@
           "googlePalmApi": {
             "id": "KQBQgkPqPhjQnbPh",
             "name": "Google Gemini(PaLM) Api account"
-          }
-        }
-      },
-      {
-        "parameters": {
-          "options": {}
-        },
-        "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
-        "typeVersion": 1,
-        "position": [
-          672,
-          160
-        ],
-        "id": "29312926-20fb-482f-8c19-4db31621b147",
-        "name": "Mistral Cloud Chat Model1",
-        "credentials": {
-          "mistralCloudApi": {
-            "id": "mcrRnfTlEh6KCXvh",
-            "name": "Mistral Cloud account 2"
           }
         }
       },
@@ -1095,9 +1101,9 @@
             "mode": "list",
             "cachedResultName": "Service Request"
           },
-          "summary": "={{ JSON.parse($json.output).summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
+          "summary": "={{ $json.output.summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
           "additionalFields": {
-            "description": "={{ JSON.parse($json.output).description }} ",
+            "description": "={{ $json.output.description }} ",
             "priority": {
               "__rl": true,
               "value": "3",
@@ -1164,6 +1170,7 @@
         "parameters": {
           "promptType": "define",
           "text": "={{ $json.output_includes }}",
+          "hasOutputParser": true,
           "needsFallback": true,
           "options": {
             "systemMessage": "You are an IT Helpdesk assistant. Based on the following support interaction, generate:\n1. \"summary\": A concise, professional ticket title (max 10-12 words, e.g., \"Clarification request: Cab facility policy in HR knowledge base\").\n2. \"description\": A structured description with the issue details, removing unnecessary HTML tags.\n\nInteraction Data:\n{{ $json.teamsHtml }}\n{{ $('Teams Trigger').item.json.question || '' }}\n\nReturn ONLY valid JSON in this format:\n{\n  \"summary\": \"...\",\n  \"description\": \"...\"\n}"
@@ -1511,7 +1518,7 @@
           "workflowInputs": {
             "mappingMode": "defineBelow",
             "value": {
-              "Description": "={{ JSON.parse($('AI Agent').item.json.output).description }}",
+              "Description": "={{ $('AI Agent').item.json.output.description }}",
               "Teams UserName": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
               "Key": "={{ $('Create an issue').item.json.key }}",
               "Teams Chat Id": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.chat_id : $('Start').item.json[\"Chat Id\"] }}",
@@ -1606,6 +1613,39 @@
         ],
         "id": "a45032d4-e476-484d-b312-ff55cb7d023e",
         "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          656,
+          160
+        ],
+        "id": "d9990d15-1cf1-4e16-ae5d-afa3897db29b",
+        "name": "OpenRouter Chat Model",
+        "credentials": {
+          "openRouterApi": {
+            "id": "QBYmsFldgsugA9Tf",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsonSchemaExample": "{\n  \"summary\": \"...\",\n  \"description\": \"...\"\n}"
+        },
+        "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+        "typeVersion": 1.3,
+        "position": [
+          832,
+          192
+        ],
+        "id": "026b9a43-197d-4942-9dd6-3b5d0beea680",
+        "name": "Structured Output Parser"
       }
     ],
     "connections": {
@@ -1639,17 +1679,6 @@
               "node": "AI Agent",
               "type": "ai_languageModel",
               "index": 0
-            }
-          ]
-        ]
-      },
-      "Mistral Cloud Chat Model1": {
-        "ai_languageModel": [
-          [
-            {
-              "node": "AI Agent",
-              "type": "ai_languageModel",
-              "index": 1
             }
           ]
         ]
@@ -1795,14 +1824,36 @@
             }
           ]
         ]
+      },
+      "OpenRouter Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 1
+            }
+          ]
+        ]
+      },
+      "Structured Output Parser": {
+        "ai_outputParser": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_outputParser",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version ca971c32",
+    "name": "Version 90a64747",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-11-03T17:43:02.833Z",
-    "updatedAt": "2026-11-04T07:01:16.000Z"
+    "createdAt": "2026-12-10T10:01:34.633Z",
+    "updatedAt": "2026-12-10T10:01:51.000Z"
   }
 }
