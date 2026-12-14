@@ -1,0 +1,224 @@
+{
+  "id": "8ZiQl3ftm5bmu4AP",
+  "name": "SWF_DataSource_Browser",
+  "active": true,
+  "activeVersionId": "2da4b244-5297-4ee1-9599-a8fde2e61a23",
+  "createdAt": "2026-12-14T14:34:10.302Z",
+  "updatedAt": "2026-12-14T14:37:22.832Z",
+  "isArchived": false,
+  "versionId": "2da4b244-5297-4ee1-9599-a8fde2e61a23",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "id": "wh_trigger",
+      "name": "Webhook",
+      "webhookId": "tgh-datasource-browser-wh",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tgh-datasource-browser",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      }
+    },
+    {
+      "id": "list_source_node",
+      "name": "List Drive Items",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "alwaysOutputData": true,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.body.folderId ? 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(\"'\" + $json.body.folderId + \"' in parents and trashed = false\") + '&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true' : 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent('trashed = false') + '&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "options": {}
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "nthvx8mqNqwCKUEQ",
+          "name": "VyomAnalytics_GOOGLE_DRIVE"
+        }
+      }
+    },
+    {
+      "id": "wh_respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "List Drive Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Drive Items": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "8ZiQl3ftm5bmu4AP",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-14T14:34:10.310Z",
+      "updatedAt": "2026-12-14T14:34:10.310Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "2da4b244-5297-4ee1-9599-a8fde2e61a23",
+    "workflowId": "8ZiQl3ftm5bmu4AP",
+    "nodes": [
+      {
+        "id": "wh_trigger",
+        "name": "Webhook",
+        "webhookId": "tgh-datasource-browser-wh",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "tgh-datasource-browser",
+          "responseMode": "responseNode",
+          "options": {
+            "allowedOrigins": "*"
+          }
+        }
+      },
+      {
+        "id": "list_source_node",
+        "name": "List Drive Items",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "alwaysOutputData": true,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "GET",
+          "url": "={{ $json.body.folderId ? 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(\"'\" + $json.body.folderId + \"' in parents and trashed = false\") + '&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true' : 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent('trashed = false') + '&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true' }}",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "googleDriveOAuth2Api",
+          "options": {}
+        },
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "nthvx8mqNqwCKUEQ",
+            "name": "VyomAnalytics_GOOGLE_DRIVE"
+          }
+        }
+      },
+      {
+        "id": "wh_respond",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          520,
+          0
+        ],
+        "parameters": {
+          "respondWith": "allIncomingItems",
+          "options": {
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "List Drive Items",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "List Drive Items": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Bala Rama Krishna Cherukuri",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "createdAt": "2026-12-14T14:35:48.703Z",
+    "updatedAt": "2026-12-14T14:35:48.703Z"
+  }
+}
