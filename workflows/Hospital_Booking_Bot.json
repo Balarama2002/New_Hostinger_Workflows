@@ -4,9 +4,9 @@
   "active": true,
   "activeVersionId": "883be3e7-e211-4818-9e77-28260f13c110",
   "createdAt": "2026-12-09T12:43:10.202Z",
-  "updatedAt": "2026-12-10T12:30:49.827Z",
+  "updatedAt": "2026-12-14T02:10:41.519Z",
   "isArchived": false,
-  "versionId": "883be3e7-e211-4818-9e77-28260f13c110",
+  "versionId": "d85a5ab7-5f7d-46f0-9e56-6b50466d5619",
   "triggerCount": 1,
   "nodes": [
     {
@@ -30,7 +30,8 @@
           "id": "pKMCPI8DsGOc5OOM",
           "name": "WhatsApp OAuth account"
         }
-      }
+      },
+      "disabled": true
     },
     {
       "parameters": {
