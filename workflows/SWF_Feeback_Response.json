@@ -2,11 +2,11 @@
   "id": "NbbRU9WvSBhIWODZ",
   "name": "SWF_Feeback_Response",
   "active": true,
-  "activeVersionId": "c3e82079-4957-4b52-a047-f6d145c7ce6a",
+  "activeVersionId": "ea542427-a32a-436b-ab6a-cfcab35ff90e",
   "createdAt": "2026-09-02T07:31:18.998Z",
-  "updatedAt": "2026-11-29T07:13:29.584Z",
+  "updatedAt": "2026-12-14T12:20:53.780Z",
   "isArchived": false,
-  "versionId": "c3e82079-4957-4b52-a047-f6d145c7ce6a",
+  "versionId": "ea542427-a32a-436b-ab6a-cfcab35ff90e",
   "triggerCount": 1,
   "nodes": [
     {
@@ -476,7 +476,10 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "vtN1JQvH45zQjAiD",
+    "callerPolicy": "workflowsFromSameOwner"
   },
   "staticData": null,
   "pinData": {
@@ -525,7 +528,8 @@
   },
   "meta": {
     "aiBuilderAssisted": true,
-    "builderVariant": "mcp"
+    "builderVariant": "mcp",
+    "templateCredsSetupCompleted": true
   },
   "tags": [],
   "shared": [
@@ -538,7 +542,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "c3e82079-4957-4b52-a047-f6d145c7ce6a",
+    "versionId": "ea542427-a32a-436b-ab6a-cfcab35ff90e",
     "workflowId": "NbbRU9WvSBhIWODZ",
     "nodes": [
       {
@@ -1006,10 +1010,10 @@
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version c3e82079",
+    "name": "Version ea542427",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-09-06T06:13:19.927Z",
-    "updatedAt": "2026-09-06T06:13:25.000Z"
+    "createdAt": "2026-12-14T12:20:53.783Z",
+    "updatedAt": "2026-12-14T12:20:56.000Z"
   }
 }
