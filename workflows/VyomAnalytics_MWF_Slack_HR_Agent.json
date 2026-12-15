@@ -1,0 +1,823 @@
+{
+  "id": "0cp5inOEeczMwihP",
+  "name": "VyomAnalytics_MWF_Slack_HR_Agent",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-15T15:10:24.526Z",
+  "updatedAt": "2026-12-15T15:15:47.000Z",
+  "isArchived": true,
+  "versionId": "ea5115e2-04f0-4ae4-a8ab-5fae1d494e7a",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "id": "77f6c1f3-0eef-46a4-a29a-b5343f73934e",
+      "name": "Slack Trigger",
+      "webhookId": "f4b34555-d9c4-4122-91d5-b9328f652aa5",
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -336
+      ],
+      "parameters": {
+        "trigger": [
+          "any_event",
+          "reaction_added"
+        ],
+        "channelId": {
+          "__rl": true,
+          "value": "C0BNJ4X18KC",
+          "mode": "list",
+          "cachedResultName": "all-tgh-software-solutions"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "tVj8PKrricG5oViQ",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "id": "56d58f21-c29b-4db6-a6a9-c7bd8cfba2e4",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        832
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "55d0ce8a-3da8-4dc0-aa2b-755fa5ba84c5",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -240,
+        832
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.greythr.com/oauth2/v2/client-token",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-greythr-domain",
+              "value": "tghsoftwaresolutions.greythr.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "Onuogum1Z8H3XypH",
+          "name": "GreytHR Cred"
+        }
+      }
+    },
+    {
+      "id": "220d49b8-ea3d-4ba9-b78d-ff3b64a34444",
+      "name": "HTTP Request1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -16,
+        832
+      ],
+      "parameters": {
+        "url": "https://api.greythr.com/employee/v2/employees?page=1&size=25",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ACCESS-TOKEN",
+              "value": "={{ $json.access_token }}"
+            },
+            {
+              "name": "x-greythr-domain",
+              "value": "tgsoftware-solutions.greythr.com"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1e2177b-5563-4902-b67c-1e5bde2e95b0",
+      "name": "Webhook",
+      "webhookId": "85935c35-ff3d-41e2-8d94-836dfeda3392",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -464,
+        384
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "85935c35-ff3d-41e2-8d94-836dfeda3392",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "1bb07595-a88c-4155-a0c0-c15229bdfd26",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -240,
+        384
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d35d3fb9-c93a-4279-86e1-b93e4198f477",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "url_verification",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aeec215b-c5a2-4e69-a216-cfcb80f41314",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -16,
+        384
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"challenge\": \"{{ $json.body.challenge }}\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "c610adcc-1caa-4fe6-9c3a-dc88f01099c1",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -16,
+        -336
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c29020f8-acee-40c0-a1ac-fb42d99cd791",
+              "name": "body_content",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0dbfdd5f-5f51-41f8-8595-39c380df2dc5",
+      "name": "Call 'SWF_RAG_VectorSearch'",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        -336
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "FKVPZYmpLq7w1NVW",
+          "mode": "id",
+          "cachedResultName": "VyomAnalytics_SWF_RAG_VectorSearch"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "7282eaa0-7928-4698-958b-c6585dffadf6",
+      "name": "Structuring the Data Accoring to Teams format",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        432,
+        -432
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9dcbfed4-f270-4771-8859-ed68e4760122",
+              "name": "output",
+              "value": "={{ $json.output.replace(/^Status:[\\s\\S]*?Answer:\\s*/i, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "36e6a6b0-5be1-40be-861c-deab7f7ca469",
+      "name": "Send a message",
+      "webhookId": "8f7357a5-317b-472e-8761-63aacd0007a8",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1104,
+        -432
+      ],
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "all-tgh-software-solutions"
+        },
+        "text": "={{ $json.data }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "zNJlLhg8ptuuJPHX",
+          "name": "VyomAnalytics_SLACK"
+        }
+      }
+    },
+    {
+      "id": "43a5ff19-3fab-43e5-ac63-3a3ff48a3042",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -240,
+        -336
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2950ed9c-6e69-464d-a3e4-081764303ad4",
+              "leftValue": "={{ $json.bot_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e05b0e43-b58e-4623-a398-8867ec71500c",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -456,
+        184
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "bbfd9765-3aee-4275-8296-7d271d72ef82",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        608
+      ],
+      "parameters": {
+        "jsCode": "// Get the AI Agent response\nconst rawText = $json.text;\n\n// Convert JSON string into an actual object\nlet data;\n\ntry {\n  data = typeof rawText === 'string'\n    ? JSON.parse(rawText)\n    : rawText;\n} catch (error) {\n  throw new Error(`Unable to parse Agent JSON: ${error.message}`);\n}\n\n// Create Slack blocks\nconst blocks = [];\n\n// Header\nif (data.title) {\n  blocks.push({\n    type: \"header\",\n    text: {\n      type: \"plain_text\",\n      text: `📌 ${data.title}`\n    }\n  });\n}\n\n// Summary\nif (data.summary) {\n  blocks.push({\n    type: \"section\",\n    text: {\n      type: \"mrkdwn\",\n      text: data.summary\n    }\n  });\n}\n\n// Divider\nblocks.push({\n  type: \"divider\"\n});\n\n// Sections\nfor (const section of data.sections || []) {\n\n  let sectionText = `*📌 ${section.title}*\\n\\n`;\n\n  for (const item of section.items || []) {\n    sectionText += `• ${item}\\n`;\n  }\n\n  blocks.push({\n    type: \"section\",\n    text: {\n      type: \"mrkdwn\",\n      text: sectionText.trim()\n    }\n  });\n}\n\n// Source\nif (data.source) {\n  blocks.push({\n    type: \"context\",\n    elements: [\n      {\n        type: \"mrkdwn\",\n        text: `📄 *Source:* ${data.source}`\n      }\n    ]\n  });\n}\n\n// Suggested questions\nif (data.suggested_questions?.length) {\n\n  let questions = \"*❓ You may also ask:*\\n\\n\";\n\n  for (const question of data.suggested_questions) {\n    questions += `• ${question}\\n`;\n  }\n\n  blocks.push({\n    type: \"section\",\n    text: {\n      type: \"mrkdwn\",\n      text: questions.trim()\n    }\n  });\n}\n\nreturn {\n  json: {\n    blocks\n  }\n};"
+      }
+    },
+    {
+      "id": "512e3c62-82bd-417e-8c93-f8a2284389a9",
+      "name": "Markdown",
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -432
+      ],
+      "parameters": {
+        "html": "={{ $json.output }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f954782b-7321-4757-9b76-146df3659a5f",
+      "name": "Audit Log",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        432,
+        -624
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/0Xa3cI3xvJp6UKV4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NAME": "={{ $('Slack Trigger').item.json.user }}",
+            "QUESTION": "={{ $('Slack Trigger').item.json.text }}",
+            "RESPONSE": "={{ $json.output }}",
+            "MESSAGE_ID": "={{ $('Slack Trigger').item.json.client_msg_id }}",
+            "ExecutionID": "={{ $json[\"execution ID\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_NUMBER",
+              "displayName": "JIRA_NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_URL",
+              "displayName": "JIRA_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "QUESTION",
+              "displayName": "QUESTION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RESPONSE",
+              "displayName": "RESPONSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MESSAGE_ID",
+              "displayName": "MESSAGE_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "PROMPT_TOKENS",
+              "displayName": "PROMPT_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "COMPLETION_TOKENS",
+              "displayName": "COMPLETION_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "TOTAL_TOKENS",
+              "displayName": "TOTAL_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ExecutionID",
+              "displayName": "ExecutionID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "optimizeBulk": true
+        }
+      }
+    },
+    {
+      "id": "95626093-51cc-4a0b-aba8-ef026f2e573e",
+      "name": "Call Notify-Customers",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        -240
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "9NtwBk4tc8mpAhUe",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/9NtwBk4tc8mpAhUe",
+          "cachedResultName": "SWF_RAG_NotifyCustomer"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "output_includes": "={{ $json.output }}",
+            "Chat Id": "={{ $('Slack Trigger').item.json.channel }}",
+            "Message ID": "={{ $('Slack Trigger').item.json.client_msg_id }}",
+            "from_user_displayName": "={{ $('Slack Trigger').item.json.user }}"
+          },
+          "matchingColumns": [
+            "output_includes",
+            "from_user_displayName"
+          ],
+          "schema": [
+            {
+              "id": "output_includes",
+              "displayName": "output_includes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "from_user_displayName",
+              "displayName": "from_user_displayName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Chat Id",
+              "displayName": "Chat Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "f8999a78-65f1-4a48-8594-5a43cbe9e645",
+      "name": "Call 'SWF_AI_Token_Consumption'",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        432,
+        -48
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ZJIZAiPJUcDp9vkH",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ZJIZAiPJUcDp9vkH",
+          "cachedResultName": "SWF_AI_Token_Consumption"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Execution-Id": "={{ $json[\"execution ID\"] }}"
+          },
+          "matchingColumns": [
+            "Execution-Id"
+          ],
+          "schema": [
+            {
+              "id": "Execution-Id",
+              "displayName": "Execution-Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6d5b3baa-c693-4f56-8383-93ed08bdf73d",
+      "name": "Edit Fields1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        656,
+        -432
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d28cd288-b43d-4185-a8e6-3a73b0ba6a9b",
+              "name": "output",
+              "value": "={{ $json.output.replace(/<br><br>Status: Sufficient Data/g, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Slack Trigger": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Call 'SWF_RAG_VectorSearch'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'SWF_RAG_VectorSearch'": {
+      "main": [
+        [
+          {
+            "node": "Structuring the Data Accoring to Teams format",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Audit Log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call Notify-Customers",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'SWF_AI_Token_Consumption'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structuring the Data Accoring to Teams format": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        []
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        []
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Notify-Customers": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "0cp5inOEeczMwihP",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-15T15:10:24.528Z",
+      "updatedAt": "2026-12-15T15:10:24.528Z"
+    }
+  ],
+  "activeVersion": null
+}
