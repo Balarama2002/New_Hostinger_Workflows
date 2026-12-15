@@ -1,12 +1,12 @@
 {
-  "id": "RypOCaxeQ3VjLPMr",
+  "id": "3RaIh5GxmjDMLj3S",
   "name": "VyomAnalytics_MWF_RAG-Ingestion",
   "active": false,
   "activeVersionId": null,
-  "createdAt": "2026-12-03T10:51:42.458Z",
-  "updatedAt": "2026-12-03T12:05:47.000Z",
+  "createdAt": "2026-12-15T15:25:10.776Z",
+  "updatedAt": "2026-12-15T15:31:13.000Z",
   "isArchived": true,
-  "versionId": "d758a4e7-ea48-4c64-b7af-028eb38e296a",
+  "versionId": "20302445-18d6-48a4-a98a-b617d774a883",
   "triggerCount": 0,
   "nodes": [
     {
@@ -33,9 +33,9 @@
         "mode": "insert",
         "pineconeIndex": {
           "__rl": true,
-          "value": "Vyomanalytics_Hr_Policydetails",
+          "value": "documents",
           "mode": "list",
-          "cachedResultName": "Vyomanalytics_Hr_Policydetails"
+          "cachedResultName": "documents"
         },
         "options": {
           "pineconeNamespace": "tenant_vyomanalytics"
@@ -43,8 +43,8 @@
       },
       "credentials": {
         "pineconeApi": {
-          "id": "Dou0BR033JrNVKjA",
-          "name": "VyomAnalytics_PINECONE"
+          "id": "RG3ctc90tqxaKUPj",
+          "name": "VyomAnalytics_SUPABASE"
         }
       }
     },
@@ -85,8 +85,8 @@
       },
       "credentials": {
         "googleDriveOAuth2Api": {
-          "id": "nthvx8mqNqwCKUEQ",
-          "name": "VyomAnalytics_GOOGLE_DRIVE"
+          "id": "DYhsSchTA1afdzus",
+          "name": "Bala Ram Google Drive account"
         }
       }
     },
@@ -123,8 +123,8 @@
       },
       "credentials": {
         "googleDriveOAuth2Api": {
-          "id": "nthvx8mqNqwCKUEQ",
-          "name": "VyomAnalytics_GOOGLE_DRIVE"
+          "id": "DYhsSchTA1afdzus",
+          "name": "Bala Ram Google Drive account"
         }
       }
     },
@@ -155,9 +155,9 @@
         "mode": "insert",
         "pineconeIndex": {
           "__rl": true,
-          "value": "Vyomanalytics_Hr_Policydetails",
+          "value": "documents",
           "mode": "list",
-          "cachedResultName": "Vyomanalytics_Hr_Policydetails"
+          "cachedResultName": "documents"
         },
         "options": {
           "pineconeNamespace": "tenant_vyomanalytics"
@@ -165,8 +165,8 @@
       },
       "credentials": {
         "pineconeApi": {
-          "id": "Dou0BR033JrNVKjA",
-          "name": "VyomAnalytics_PINECONE"
+          "id": "RG3ctc90tqxaKUPj",
+          "name": "VyomAnalytics_SUPABASE"
         }
       }
     },
@@ -203,19 +203,18 @@
     {
       "id": "d863b5c7-2480-48eb-9097-ddc13807c55d",
       "name": "Embeddings Mistral Cloud",
-      "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
       "typeVersion": 1,
       "position": [
         -3856,
         1136
       ],
       "parameters": {
-        "options": {},
         "modelName": "models/gemini-embedding-001"
       },
       "credentials": {
         "googlePalmApi": {
-          "id": "YyWOj8o8IuYpUduo",
+          "id": "8xti5LX6EMyDocZs",
           "name": "VyomAnalytics_GEMINI_EMBED"
         }
       }
@@ -223,19 +222,18 @@
     {
       "id": "730545f9-a19b-4106-986f-75a7a47eecd5",
       "name": "Embeddings Mistral Cloud2",
-      "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
       "typeVersion": 1,
       "position": [
         -4080,
         64
       ],
       "parameters": {
-        "options": {},
         "modelName": "models/gemini-embedding-001"
       },
       "credentials": {
         "googlePalmApi": {
-          "id": "YyWOj8o8IuYpUduo",
+          "id": "8xti5LX6EMyDocZs",
           "name": "VyomAnalytics_GEMINI_EMBED"
         }
       }
@@ -250,15 +248,15 @@
         464
       ],
       "parameters": {
-        "url": "=https://graph.microsoft.com/v1.0/sites/netorgft15042087.sharepoint.com,c96b94bf-501b-4761-9542-e730b3fc143a,29d64e9e-d3e3-4a07-9eac-518e04ebad4e/drive/items/01SKB62CIAABBZLAXEE5H3VWDSX47YXGNZ/children",
+        "url": "https://netorgft15042087.sharepoint.com/_api/v2.0/drive/root/children",
         "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "microsoftTeamsOAuth2Api",
+        "nodeCredentialType": "microsoftSharePointOAuth2Api",
         "options": {}
       },
       "credentials": {
-        "microsoftTeamsOAuth2Api": {
-          "id": "KjjefLZD1tSPusdO",
-          "name": "Microsoft Teams account"
+        "microsoftSharePointOAuth2Api": {
+          "id": "QL7mXubaZ5omAfTz",
+          "name": "VyomAnalytics_SHAREPOINT"
         }
       }
     },
@@ -293,9 +291,8 @@
         },
         "folder": {
           "__rl": true,
-          "value": "01SKB62CIAABBZLAXEE5H3VWDSX47YXGNZ",
-          "mode": "list",
-          "cachedResultName": "TGH-Policies"
+          "mode": "id",
+          "value": "root"
         },
         "file": {
           "__rl": true,
@@ -306,8 +303,8 @@
       },
       "credentials": {
         "microsoftSharePointOAuth2Api": {
-          "id": "LoK2RN3JmAXwashl",
-          "name": "TGH AI Sharepoint Cred"
+          "id": "QL7mXubaZ5omAfTz",
+          "name": "VyomAnalytics_SHAREPOINT"
         }
       }
     },
@@ -324,9 +321,9 @@
         "mode": "insert",
         "pineconeIndex": {
           "__rl": true,
-          "value": "Vyomanalytics_Hr_Policydetails",
+          "value": "documents",
           "mode": "list",
-          "cachedResultName": "Vyomanalytics_Hr_Policydetails"
+          "cachedResultName": "documents"
         },
         "options": {
           "pineconeNamespace": "tenant_vyomanalytics"
@@ -334,8 +331,8 @@
       },
       "credentials": {
         "pineconeApi": {
-          "id": "Dou0BR033JrNVKjA",
-          "name": "VyomAnalytics_PINECONE"
+          "id": "RG3ctc90tqxaKUPj",
+          "name": "VyomAnalytics_SUPABASE"
         }
       }
     },
@@ -405,7 +402,7 @@
       },
       "credentials": {
         "googlePalmApi": {
-          "id": "YyWOj8o8IuYpUduo",
+          "id": "8xti5LX6EMyDocZs",
           "name": "VyomAnalytics_GEMINI_EMBED"
         }
       }
@@ -705,10 +702,10 @@
   "shared": [
     {
       "role": "workflow:owner",
-      "workflowId": "RypOCaxeQ3VjLPMr",
+      "workflowId": "3RaIh5GxmjDMLj3S",
       "projectId": "2qHCdIvoXHur7xyh",
-      "createdAt": "2026-12-03T10:51:42.461Z",
-      "updatedAt": "2026-12-03T10:51:42.461Z"
+      "createdAt": "2026-12-15T15:25:10.778Z",
+      "updatedAt": "2026-12-15T15:25:10.778Z"
     }
   ],
   "activeVersion": null
