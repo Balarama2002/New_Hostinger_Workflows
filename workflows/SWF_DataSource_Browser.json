@@ -2,11 +2,11 @@
   "id": "8ZiQl3ftm5bmu4AP",
   "name": "SWF_DataSource_Browser",
   "active": true,
-  "activeVersionId": "2da4b244-5297-4ee1-9599-a8fde2e61a23",
+  "activeVersionId": "6368b1b9-b2f5-4813-a29d-75a2cfdb6c63",
   "createdAt": "2026-12-14T14:34:10.302Z",
-  "updatedAt": "2026-12-14T14:37:22.832Z",
+  "updatedAt": "2026-12-15T19:11:25.611Z",
   "isArchived": false,
-  "versionId": "2da4b244-5297-4ee1-9599-a8fde2e61a23",
+  "versionId": "6368b1b9-b2f5-4813-a29d-75a2cfdb6c63",
   "triggerCount": 1,
   "nodes": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "id": "list_source_node",
-      "name": "List Drive Items",
+      "name": "List SharePoint Items",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "alwaysOutputData": true,
@@ -40,15 +40,15 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "={{ $json.body.folderId ? 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(\"'\" + $json.body.folderId + \"' in parents and trashed = false\") + '&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true' : 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent('trashed = false') + '&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true' }}",
+        "url": "={{ $json.body.folderId ? 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/' + encodeURIComponent($json.body.folderId) + '/children' : 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/root/children' }}",
         "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "googleDriveOAuth2Api",
+        "nodeCredentialType": "microsoftSharePointOAuth2Api",
         "options": {}
       },
       "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "nthvx8mqNqwCKUEQ",
-          "name": "VyomAnalytics_GOOGLE_DRIVE"
+        "microsoftSharePointOAuth2Api": {
+          "id": "QL7mXubaZ5omAfTz",
+          "name": "VyomAnalytics_SHAREPOINT"
         }
       }
     },
@@ -81,14 +81,14 @@
       "main": [
         [
           {
-            "node": "List Drive Items",
+            "node": "List SharePoint Items",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "List Drive Items": {
+    "List SharePoint Items": {
       "main": [
         [
           {
@@ -103,10 +103,44 @@
   "nodeGroups": [],
   "settings": {
     "executionOrder": "v1",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "binaryMode": "separate"
   },
   "staticData": null,
-  "pinData": null,
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n.srv1901759.hstgr.cloud",
+            "user-agent": "node",
+            "content-length": "15",
+            "accept": "*/*",
+            "accept-encoding": "br, gzip, deflate",
+            "accept-language": "*",
+            "content-type": "application/json",
+            "sec-fetch-mode": "cors",
+            "x-forwarded-for": "172.16.1.1",
+            "x-forwarded-host": "n8n.srv1901759.hstgr.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "1309ca47724c",
+            "x-real-ip": "172.16.1.1"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "folderId": ""
+          },
+          "webhookUrl": "https://n8n.srv1901759.hstgr.cloud/webhook/tgh-datasource-browser",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
   "meta": null,
   "tags": [],
   "shared": [
@@ -119,7 +153,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "2da4b244-5297-4ee1-9599-a8fde2e61a23",
+    "versionId": "6368b1b9-b2f5-4813-a29d-75a2cfdb6c63",
     "workflowId": "8ZiQl3ftm5bmu4AP",
     "nodes": [
       {
@@ -143,7 +177,7 @@
       },
       {
         "id": "list_source_node",
-        "name": "List Drive Items",
+        "name": "List SharePoint Items",
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.2,
         "alwaysOutputData": true,
@@ -153,15 +187,15 @@
         ],
         "parameters": {
           "method": "GET",
-          "url": "={{ $json.body.folderId ? 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(\"'\" + $json.body.folderId + \"' in parents and trashed = false\") + '&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true' : 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent('trashed = false') + '&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true' }}",
+          "url": "={{ $json.body.folderId ? 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/' + encodeURIComponent($json.body.folderId) + '/children' : 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/root/children' }}",
           "authentication": "predefinedCredentialType",
-          "nodeCredentialType": "googleDriveOAuth2Api",
+          "nodeCredentialType": "microsoftSharePointOAuth2Api",
           "options": {}
         },
         "credentials": {
-          "googleDriveOAuth2Api": {
-            "id": "nthvx8mqNqwCKUEQ",
-            "name": "VyomAnalytics_GOOGLE_DRIVE"
+          "microsoftSharePointOAuth2Api": {
+            "id": "QL7mXubaZ5omAfTz",
+            "name": "VyomAnalytics_SHAREPOINT"
           }
         }
       },
@@ -194,14 +228,14 @@
         "main": [
           [
             {
-              "node": "List Drive Items",
+              "node": "List SharePoint Items",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "List Drive Items": {
+      "List SharePoint Items": {
         "main": [
           [
             {
@@ -218,7 +252,7 @@
     "name": null,
     "description": null,
     "autosaved": false,
-    "createdAt": "2026-12-14T14:35:48.703Z",
-    "updatedAt": "2026-12-14T14:35:48.703Z"
+    "createdAt": "2026-12-15T15:50:48.555Z",
+    "updatedAt": "2026-12-15T15:50:48.555Z"
   }
 }
