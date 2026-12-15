@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-02T13:45:09.657Z",
-  "updatedAt": "2026-12-03T10:45:25.190Z",
+  "updatedAt": "2026-12-15T14:32:47.778Z",
   "isArchived": false,
-  "versionId": "f0d65545-6e77-4081-87a1-9d0ce47dcb68",
+  "versionId": "c34b5d7f-fead-4dde-b828-c6a705c20e67",
   "triggerCount": 0,
   "nodes": [
     {
@@ -238,7 +238,7 @@
       "parameters": {
         "url": "=https://graph.microsoft.com/v1.0/sites/netorgft15042087.sharepoint.com,c96b94bf-501b-4761-9542-e730b3fc143a,29d64e9e-d3e3-4a07-9eac-518e04ebad4e/drive/items/01SKB62CIAABBZLAXEE5H3VWDSX47YXGNZ/children",
         "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "microsoftTeamsOAuth2Api",
+        "nodeCredentialType": "microsoftOAuth2Api",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -250,9 +250,9 @@
       "id": "672d587e-b6d5-414b-9f4a-e31790933604",
       "name": "Fetching File Data from Folder ID",
       "credentials": {
-        "microsoftTeamsOAuth2Api": {
-          "id": "KjjefLZD1tSPusdO",
-          "name": "Microsoft Teams account"
+        "microsoftOAuth2Api": {
+          "id": "wds2Knq16u3pd4Yg",
+          "name": "TGHAI Sharepoint"
         }
       }
     },
