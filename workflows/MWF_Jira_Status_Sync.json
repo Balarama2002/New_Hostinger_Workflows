@@ -1,0 +1,718 @@
+{
+  "id": "OIX0iZGvUCP4C1ii",
+  "name": "MWF_Jira_Status_Sync",
+  "active": true,
+  "activeVersionId": "97ab5d60-4bfb-4f4b-9c63-5c096c58ff9e",
+  "createdAt": "2026-12-16T07:36:19.657Z",
+  "updatedAt": "2026-12-16T09:52:37.790Z",
+  "isArchived": false,
+  "versionId": "97ab5d60-4bfb-4f4b-9c63-5c096c58ff9e",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "8c9c4362-a42f-47a5-9789-293bf880ec4b",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "JIRA_NUMBER",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "a0db8c2b-c460-4746-bb49-8c8b24cc3cbd",
+      "name": "Get Audit Rows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "={{ $json.JIRA_NUMBER }}",
+        "additionalFields": {}
+      },
+      "id": "d928d1b0-a018-4d03-9d56-6b0a98644bf5",
+      "name": "Get Jira Issue",
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "6niYeoA8FKoTDP95",
+          "name": "Jira SW Cloud account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "JIRA_NUMBER",
+              "keyValue": "={{ $json.key }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "JIRA_COMMENTS": "={{ $json.fields.comment.comments.map(comment =>\n  `Author: ${comment.author.displayName}\nDate: ${comment.created}\nComment: ${comment.body}`\n).join('\\n\\n-------------------\\n\\n') }}",
+            "JIRA_Closed_User": "={{ $json.fields.comment.comments[0].updateAuthor.displayName }}",
+            "JIRA_Comment_Added_Date": "={{ $json.fields.comment.comments[0].created }}",
+            "JIRA_Comment_Updated_Date": "={{ $json.fields.comment.comments[0].updated }}",
+            "JIRA_STATUS": "={{ $json.fields.status.statusCategory.name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_NUMBER",
+              "displayName": "JIRA_NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_URL",
+              "displayName": "JIRA_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "QUESTION",
+              "displayName": "QUESTION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RESPONSE",
+              "displayName": "RESPONSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MESSAGE_ID",
+              "displayName": "MESSAGE_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "PROMPT_TOKENS",
+              "displayName": "PROMPT_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "COMPLETION_TOKENS",
+              "displayName": "COMPLETION_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "TOTAL_TOKENS",
+              "displayName": "TOTAL_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ExecutionID",
+              "displayName": "ExecutionID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Tenant_ID",
+              "displayName": "Tenant_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_STATUS",
+              "displayName": "JIRA_STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_COMMENTS",
+              "displayName": "JIRA_COMMENTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_Comment_Added_Date",
+              "displayName": "JIRA_Comment_Added_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_Comment_Updated_Date",
+              "displayName": "JIRA_Comment_Updated_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_Closed_User",
+              "displayName": "JIRA_Closed_User",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "7fbc9657-d6e2-4af6-b64e-34c6bb3c32f0",
+      "name": "Update Audit Log",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        -16
+      ]
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Get Audit Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Audit Rows": {
+      "main": [
+        [
+          {
+            "node": "Get Jira Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Jira Issue": {
+      "main": [
+        [
+          {
+            "node": "Update Audit Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "vtN1JQvH45zQjAiD",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": {
+    "node:Every 15 Minutes": {
+      "recurrenceRules": [
+        null
+      ],
+      "recurrenceRuleSignatures": [
+        null
+      ]
+    }
+  },
+  "pinData": {
+    "Every 15 Minutes": [
+      {
+        "json": {
+          "timestamp": "2026-12-16T13:08:53.364+05:30",
+          "Readable date": "December 16th 2026, 1:08:53 pm",
+          "Readable time": "1:08:53 pm",
+          "Day of week": "Wednesday",
+          "Year": "2026",
+          "Month": "December",
+          "Day of month": "16",
+          "Hour": "13",
+          "Minute": "08",
+          "Second": "53",
+          "Timezone": "Asia/Kolkata (UTC+05:30)"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "OIX0iZGvUCP4C1ii",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-16T07:36:19.682Z",
+      "updatedAt": "2026-12-16T07:36:19.682Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "97ab5d60-4bfb-4f4b-9c63-5c096c58ff9e",
+    "workflowId": "OIX0iZGvUCP4C1ii",
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 15
+              }
+            ]
+          }
+        },
+        "id": "8c9c4362-a42f-47a5-9789-293bf880ec4b",
+        "name": "Every 15 Minutes",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "value": "0Xa3cI3xvJp6UKV4",
+            "mode": "list",
+            "cachedResultName": "HR_AGENT_AUDIT_LOG"
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "JIRA_NUMBER",
+                "condition": "isNotEmpty"
+              }
+            ]
+          },
+          "returnAll": true
+        },
+        "id": "a0db8c2b-c460-4746-bb49-8c8b24cc3cbd",
+        "name": "Get Audit Rows",
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          224,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "issueKey": "={{ $json.JIRA_NUMBER }}",
+          "additionalFields": {}
+        },
+        "id": "d928d1b0-a018-4d03-9d56-6b0a98644bf5",
+        "name": "Get Jira Issue",
+        "type": "n8n-nodes-base.jira",
+        "typeVersion": 1,
+        "position": [
+          448,
+          0
+        ],
+        "credentials": {
+          "jiraSoftwareCloudApi": {
+            "id": "6niYeoA8FKoTDP95",
+            "name": "Jira SW Cloud account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "value": "0Xa3cI3xvJp6UKV4",
+            "mode": "list",
+            "cachedResultName": "HR_AGENT_AUDIT_LOG"
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "JIRA_NUMBER",
+                "keyValue": "={{ $json.key }}"
+              }
+            ]
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "JIRA_COMMENTS": "={{ $json.fields.comment.comments.map(comment =>\n  `Author: ${comment.author.displayName}\nDate: ${comment.created}\nComment: ${comment.body}`\n).join('\\n\\n-------------------\\n\\n') }}",
+              "JIRA_Closed_User": "={{ $json.fields.comment.comments[0].updateAuthor.displayName }}",
+              "JIRA_Comment_Added_Date": "={{ $json.fields.comment.comments[0].created }}",
+              "JIRA_Comment_Updated_Date": "={{ $json.fields.comment.comments[0].updated }}",
+              "JIRA_STATUS": "={{ $json.fields.status.statusCategory.name }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "NAME",
+                "displayName": "NAME",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_NUMBER",
+                "displayName": "JIRA_NUMBER",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_URL",
+                "displayName": "JIRA_URL",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "QUESTION",
+                "displayName": "QUESTION",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "RESPONSE",
+                "displayName": "RESPONSE",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "MESSAGE_ID",
+                "displayName": "MESSAGE_ID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Feedback",
+                "displayName": "Feedback",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "PROMPT_TOKENS",
+                "displayName": "PROMPT_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "COMPLETION_TOKENS",
+                "displayName": "COMPLETION_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "TOTAL_TOKENS",
+                "displayName": "TOTAL_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "ExecutionID",
+                "displayName": "ExecutionID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Tenant_ID",
+                "displayName": "Tenant_ID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_STATUS",
+                "displayName": "JIRA_STATUS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "JIRA_COMMENTS",
+                "displayName": "JIRA_COMMENTS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "JIRA_Comment_Added_Date",
+                "displayName": "JIRA_Comment_Added_Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "JIRA_Comment_Updated_Date",
+                "displayName": "JIRA_Comment_Updated_Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "JIRA_Closed_User",
+                "displayName": "JIRA_Closed_User",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "id": "7fbc9657-d6e2-4af6-b64e-34c6bb3c32f0",
+        "name": "Update Audit Log",
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          704,
+          -16
+        ]
+      }
+    ],
+    "connections": {
+      "Every 15 Minutes": {
+        "main": [
+          [
+            {
+              "node": "Get Audit Rows",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Audit Rows": {
+        "main": [
+          [
+            {
+              "node": "Get Jira Issue",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Jira Issue": {
+        "main": [
+          [
+            {
+              "node": "Update Audit Log",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Bala Rama Krishna Cherukuri",
+    "name": "Version 97ab5d60",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-16T09:52:37.792Z",
+    "updatedAt": "2026-12-16T10:00:32.000Z"
+  }
+}
