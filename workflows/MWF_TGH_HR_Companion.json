@@ -1,0 +1,2228 @@
+{
+  "id": "6sY1Na6ykSwff8BY",
+  "name": "MWF_TGH HR_Companion",
+  "active": true,
+  "activeVersionId": "e5ab1696-5757-4b4d-8f39-f9c8a8f36a08",
+  "createdAt": "2026-12-16T13:18:23.956Z",
+  "updatedAt": "2026-12-16T13:32:33.546Z",
+  "isArchived": false,
+  "versionId": "bf89c921-d0fc-4624-ace2-2d845c2aa499",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "chatMessage",
+        "chatId": {
+          "__rl": true,
+          "value": "={{ $('Trigger for Chat Messages').item.json[\"@odata.id\"].split(\"'\")[1] }}",
+          "mode": "id"
+        },
+        "contentType": "html",
+        "message": "={{ $json.output }}",
+        "mentions": {
+          "mention": [
+            {
+              "userId": {
+                "__rl": true,
+                "value": "={{ $('Fetch Message Posted').item.json.from.user.id }}",
+                "mode": "id"
+              }
+            }
+          ]
+        },
+        "options": {
+          "includeLinkToWorkflow": false,
+          "mentionPlacement": "end"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        -64
+      ],
+      "id": "4b6b7759-3143-4e07-881e-9aa85fcb4ef3",
+      "name": "Create chat message6",
+      "webhookId": "5cc3450a-6b90-46a4-9100-343c67f9e886",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "KjjefLZD1tSPusdO",
+          "name": "Microsoft Teams account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "lH0zvCgoFjbiDhdB",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/lH0zvCgoFjbiDhdB",
+          "cachedResultName": "SWF_RAG_VectorSearch"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        -48
+      ],
+      "name": "Call RAG-Agent1",
+      "id": "37086d5b-9d78-48f3-9f1d-fee48e80b791",
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4902e26f-43df-4264-ae3d-26a978a59d75",
+              "name": "body_content",
+              "value": "={{ $('Fetch Message Posted').item.json.body.content }}",
+              "type": "string"
+            },
+            {
+              "id": "3d5ad997-dbb1-46e0-ac2f-c6f0d593a992",
+              "name": "Username",
+              "value": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}",
+              "type": "string"
+            },
+            {
+              "id": "9c877090-e135-4287-90db-a34d5210b2aa",
+              "name": "Email",
+              "value": "={{ $('HTTP Request2').item.json.mail }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        304,
+        -48
+      ],
+      "id": "b8949b13-1642-4a7c-878d-c808badb38d6",
+      "name": "Request Format Sub Flow2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "9NtwBk4tc8mpAhUe",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/9NtwBk4tc8mpAhUe",
+          "cachedResultName": "SWF_RAG_NotifyCustomer"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "output_includes": "={{ $json.output }}",
+            "Chat Id": "={{ $('Fetch Message Posted').item.json.chatId }}",
+            "Message ID": "={{ $('Fetch Message Posted').item.json.id }}",
+            "from_user_displayName": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}"
+          },
+          "matchingColumns": [
+            "output_includes",
+            "from_user_displayName"
+          ],
+          "schema": [
+            {
+              "id": "output_includes",
+              "displayName": "output_includes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "from_user_displayName",
+              "displayName": "from_user_displayName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Chat Id",
+              "displayName": "Chat Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        784,
+        32
+      ],
+      "name": "Call Notify-Customers1",
+      "id": "c6433a7b-6500-4d2f-88a0-dfcc1eb09ab9"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG",
+          "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/0Xa3cI3xvJp6UKV4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NAME": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}",
+            "QUESTION": "={{ $('Request Format Sub Flow2').item.json.body_content }}",
+            "RESPONSE": "={{ $('Call RAG-Agent1').item.json.output }}",
+            "MESSAGE_ID": "={{ $('Fetch Message Posted').item.json.id }}",
+            "ExecutionID": "={{ $json[\"execution ID\"] }}",
+            "Tenant_ID": "TGH Software Solutions"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_NUMBER",
+              "displayName": "JIRA_NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_URL",
+              "displayName": "JIRA_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "QUESTION",
+              "displayName": "QUESTION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RESPONSE",
+              "displayName": "RESPONSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MESSAGE_ID",
+              "displayName": "MESSAGE_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "PROMPT_TOKENS",
+              "displayName": "PROMPT_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "COMPLETION_TOKENS",
+              "displayName": "COMPLETION_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "TOTAL_TOKENS",
+              "displayName": "TOTAL_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ExecutionID",
+              "displayName": "ExecutionID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tenant_ID",
+              "displayName": "Tenant_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_STATUS",
+              "displayName": "JIRA_STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_COMMENTS",
+              "displayName": "JIRA_COMMENTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_Comment_Added_Date",
+              "displayName": "JIRA_Comment_Added_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_Comment_Updated_Date",
+              "displayName": "JIRA_Comment_Updated_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_Closed_User",
+              "displayName": "JIRA_Closed_User",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "optimizeBulk": true
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        -432
+      ],
+      "id": "81f02126-5324-42f7-b499-606c2eb14707",
+      "name": "Audit Log1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9dcbfed4-f270-4771-8859-ed68e4760122",
+              "name": "output",
+              "value": "={{ $json.output.replace(/^Status:[\\s\\S]*?Answer:\\s*/i, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        752,
+        -240
+      ],
+      "id": "db4ad2de-5b51-48ac-bd18-20dc9fcd45a0",
+      "name": "Structuring the Data Accoring to Teams format1"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://graph.microsoft.com/v1.0/chats/{{ $('Fetch Message Posted').item.json.chatId }}/messages/{{ $('Create chat message8').item.json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftTeamsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": []
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"body\": {\n    \"contentType\": \"html\",\n    \"content\": \"{{ $json.Output.replace(/\\r?\\n/g, '<br/>') }}<br/><attachment id=\\\"hrFeedbackCard\\\"></attachment>\"\n  },\n  \"attachments\": [\n    {\n      \"id\": \"hrFeedbackCard\",\n      \"contentType\": \"application/vnd.microsoft.card.adaptive\",\n      \"contentUrl\": null,\n      \"content\": \"{\\\"$schema\\\":\\\"http://adaptivecards.io/schemas/adaptive-card.json\\\",\\\"type\\\":\\\"AdaptiveCard\\\",\\\"version\\\":\\\"1.2\\\",\\\"body\\\":[{\\\"type\\\":\\\"TextBlock\\\",\\\"text\\\":\\\"Was this response helpful?\\\",\\\"weight\\\":\\\"Bolder\\\",\\\"spacing\\\":\\\"Medium\\\",\\\"wrap\\\":true}],\\\"actions\\\":[{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"👍 Helpful\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=helpful&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"},{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"👎 Not Helpful\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=not_helpful&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"},{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"🎟️ Raise a ticket\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=raise_ticket&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"}]}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        528,
+        432
+      ],
+      "id": "4541f2c0-619c-46c5-a185-d9160a5c063e",
+      "name": "HTTP Request6",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "tbh9djEgmE1zgko6",
+          "name": "TGH HR Companion Teams Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ZJIZAiPJUcDp9vkH",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ZJIZAiPJUcDp9vkH",
+          "cachedResultName": "SWF_AI_Token_Consumption"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Execution-Id": "={{ $json[\"execution ID\"] }}"
+          },
+          "matchingColumns": [
+            "Execution-Id"
+          ],
+          "schema": [
+            {
+              "id": "Execution-Id",
+              "displayName": "Execution-Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        752,
+        240
+      ],
+      "id": "941f834b-98c0-4de9-8825-3937d28f6191",
+      "name": "Call 'SWF_AI_Token_Consumption'1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9d3bff09-0042-40c4-86e0-b3ba234522fb",
+              "name": "output",
+              "value": "={{ $json.output.replace(/<br><br>Status: Sufficient Data/g, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        976,
+        -240
+      ],
+      "id": "3f6c3287-3830-4a15-9c2b-a2b0b119c677",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "mpE2hkHb4ipjUZ7p",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/mpE2hkHb4ipjUZ7p",
+          "cachedResultName": "SWF_Check_Tokens"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -144,
+        192
+      ],
+      "id": "13e72fd6-c456-4d14-a37f-cf4e6972b7c8",
+      "name": "Call 'SWF_Check_Tokens'1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "4f196097-d8b1-47ff-9064-99beded2c049",
+              "leftValue": "={{ $json.Output }}",
+              "rightValue": "True",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        80,
+        192
+      ],
+      "id": "c11c1602-02f6-4b17-b968-9986cddb98ad",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "11d536d0-d67e-4117-90c9-8098c2fd79b8",
+              "name": "Output",
+              "value": "={{ $json.Output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        304,
+        432
+      ],
+      "id": "760af13d-e118-42f2-afcf-a7b42f0bb5c6",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "resource": "chatMessage",
+        "chatId": {
+          "__rl": true,
+          "value": "={{ $('Trigger for Chat Messages').item.json[\"@odata.id\"].split(\"'\")[1] }}",
+          "mode": "id"
+        },
+        "contentType": "html",
+        "message": "={{ $json.Output }}",
+        "mentions": {
+          "mention": [
+            {
+              "userId": {
+                "__rl": true,
+                "value": "={{ $('Fetch Message Posted').item.json.from.user.id }}",
+                "mode": "id"
+              }
+            }
+          ]
+        },
+        "options": {
+          "includeLinkToWorkflow": false,
+          "mentionPlacement": "start"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        752,
+        432
+      ],
+      "id": "d5a50ac7-c514-493c-9e89-055d3638ae05",
+      "name": "Create chat message7",
+      "webhookId": "acc535aa-de24-4411-8f5a-5abf58fd7658",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "KjjefLZD1tSPusdO",
+          "name": "Microsoft Teams account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4902e26f-43df-4264-ae3d-26a978a59d75",
+              "name": "body_content",
+              "value": "={{ $('Fetch Message Posted').item.json.body.content }}",
+              "type": "string"
+            },
+            {
+              "id": "3d5ad997-dbb1-46e0-ac2f-c6f0d593a992",
+              "name": "Username",
+              "value": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}",
+              "type": "string"
+            },
+            {
+              "id": "4afdc7a5-99fe-4562-8564-e55530e47e3c",
+              "name": "Email",
+              "value": "={{ $('HTTP Request2').item.json.mail }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -368,
+        192
+      ],
+      "id": "6e0e3aff-dc12-46f8-8694-e80c2e147f98",
+      "name": "Request Format Sub Flow3"
+    },
+    {
+      "parameters": {
+        "resource": "chatMessage",
+        "chatId": {
+          "__rl": true,
+          "value": "={{ $('Trigger for Chat Messages').item.json[\"@odata.id\"].split(\"'\")[1] }}",
+          "mode": "id"
+        },
+        "contentType": "html",
+        "message": "={{ [\"🔍 Looking into our HR policies for you, please hold on...\", \"⏳ Checking the HR knowledge base, just a moment...\", \"📚 Pulling up the latest policy details for you...\", \"🤖 On it! Reviewing HR guidelines now...\"][Math.floor(Math.random() * 4)] }}",
+        "options": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        -592,
+        192
+      ],
+      "id": "7cc8c111-3b69-41ce-aff7-f6b3712067ae",
+      "name": "Create chat message8",
+      "webhookId": "1257df34-2134-4de5-afc4-b6c2ca7722fe",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "tbh9djEgmE1zgko6",
+          "name": "TGH HR Companion Teams Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://graph.microsoft.com/v1.0/chats/{{ $('Fetch Message Posted').item.json.chatId }}/messages/{{ $('Create chat message8').item.json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftTeamsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"body\": {\n    \"contentType\": \"html\",\n    \"content\": \"{{ $json.output }}<br/><attachment id=\\\"hrFeedbackCard\\\"></attachment>\"\n  },\n  \"attachments\": [\n    {\n      \"id\": \"hrFeedbackCard\",\n      \"contentType\": \"application/vnd.microsoft.card.adaptive\",\n      \"contentUrl\": null,\n      \"content\": \"{\\\"$schema\\\":\\\"http://adaptivecards.io/schemas/adaptive-card.json\\\",\\\"type\\\":\\\"AdaptiveCard\\\",\\\"version\\\":\\\"1.2\\\",\\\"body\\\":[{\\\"type\\\":\\\"TextBlock\\\",\\\"text\\\":\\\"Was this response helpful?\\\",\\\"weight\\\":\\\"Bolder\\\",\\\"spacing\\\":\\\"Medium\\\",\\\"wrap\\\":true}],\\\"actions\\\":[{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"👍 Helpful\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=helpful&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"},{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"👎 Not Helpful\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=not_helpful&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"},{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"🎟️ Raise a ticket\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=raise_ticket&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"}]}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1200,
+        -64
+      ],
+      "id": "ed03b2bb-a6f0-46ba-8ca1-44ef4bb92cef",
+      "name": "HTTP Request8",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "tbh9djEgmE1zgko6",
+          "name": "TGH HR Companion Teams Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c11c5e6b-dbc5-4815-b4ff-a27501a64cc8",
+              "name": "output",
+              "value": "🔧 We're experiencing a temporary service interruption. Please try again shortly.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        960,
+        -64
+      ],
+      "id": "df6f2283-9d82-4360-9862-44b154984fd1",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "resource": "chatMessage",
+        "operation": "get",
+        "chatId": {
+          "__rl": true,
+          "value": "={{ $('Trigger for Chat Messages').item.json[\"@odata.id\"].split(\"'\")[1] }} ",
+          "mode": "id"
+        },
+        "messageId": "={{ $('Trigger for Chat Messages').item.json.id }}"
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        -1472,
+        192
+      ],
+      "id": "e3e57f91-c86c-402b-bee5-37cf950e56b6",
+      "name": "Fetch Message Posted",
+      "webhookId": "a259552e-630c-44c3-91f0-90d49386127a",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "tbh9djEgmE1zgko6",
+          "name": "TGH HR Companion Teams Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "906b8752-714d-444a-841c-4b38bec57ff4",
+              "leftValue": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}",
+              "rightValue": "TGH AI",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "5727ffab-2018-49b5-ab21-15b313da0385",
+              "leftValue": "={{ $('Fetch Message Posted').item.json.eventDetail }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "8b351279-9e9a-4ba1-964a-6a2d19765bd6",
+              "leftValue": "={{ $('Fetch Message Posted').item.json.messageType }}",
+              "rightValue": "message",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cc5c6958-54b6-49e3-a80d-5063c04a6ba9",
+              "leftValue": "={{ $('HTTP Request1').item.json.chatType }}",
+              "rightValue": "oneOnOne",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -816,
+        192
+      ],
+      "id": "5ddcd81e-d128-4da7-b322-7665564049a6",
+      "name": "Check User Message/AI Message"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.microsoft.com/v1.0/users/{{ $('Fetch Message Posted').item.json.from.user.id }}?$select=id,displayName,mail,userPrincipalName,officeLocation,city,state,country ",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftTeamsOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -1040,
+        192
+      ],
+      "id": "9e42947e-ed1c-44ae-8cba-c4281ba14b30",
+      "name": "HTTP Request2",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "tbh9djEgmE1zgko6",
+          "name": "TGH HR Companion Teams Account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "event": "newChatMessage",
+        "watchAllChats": true,
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.microsoftTeamsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1744,
+        192
+      ],
+      "id": "06e8f18a-b5c3-4671-8152-d855db1ef841",
+      "name": "Trigger for Chat Messages",
+      "webhookId": "d343744e-9c9a-4100-80bb-1ddc0fcb01d9",
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "tbh9djEgmE1zgko6",
+          "name": "TGH HR Companion Teams Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.microsoft.com/v1.0/chats/{{ $json.chatId }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftTeamsOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -1264,
+        192
+      ],
+      "id": "690050f8-60b7-4be7-9522-3ca430189380",
+      "name": "HTTP Request1",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "tbh9djEgmE1zgko6",
+          "name": "TGH HR Companion Teams Account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "connections": {
+    "Call RAG-Agent1": {
+      "main": [
+        [
+          {
+            "node": "Structuring the Data Accoring to Teams format1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call Notify-Customers1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Audit Log1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'SWF_AI_Token_Consumption'1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Format Sub Flow2": {
+      "main": [
+        [
+          {
+            "node": "Call RAG-Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structuring the Data Accoring to Teams format1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'SWF_Check_Tokens'1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Request Format Sub Flow2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Format Sub Flow3": {
+      "main": [
+        [
+          {
+            "node": "Call 'SWF_Check_Tokens'1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create chat message8": {
+      "main": [
+        [
+          {
+            "node": "Request Format Sub Flow3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Message Posted": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check User Message/AI Message": {
+      "main": [
+        [
+          {
+            "node": "Create chat message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Check User Message/AI Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger for Chat Messages": {
+      "main": [
+        [
+          {
+            "node": "Fetch Message Posted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": {
+    "node:Microsoft Teams Trigger": {},
+    "node:Trigger for Chat Messages1": {
+      "subscriptionIds": [
+        "7c224e61-b8cb-49a0-aebb-2fd2f5445da0"
+      ],
+      "webhookSecret": "fd7db7df5fbe9c6e1720b60520e7713d61107eb016b33b1fddb830f1e7f83b50"
+    }
+  },
+  "pinData": {
+    "Trigger for Chat Messages": [
+      {
+        "json": {
+          "changeType": "created",
+          "resource": "chats('19:9252806c-cfdc-4615-8df2-84585e1f5a9e_b78da932-2796-4818-80d2-fdd6496dc824@unq.gbl.spaces')/messages('1797427197941')",
+          "chatId": "19:9252806c-cfdc-4615-8df2-84585e1f5a9e_b78da932-2796-4818-80d2-fdd6496dc824@unq.gbl.spaces",
+          "messageId": "1797427197941",
+          "id": "1797427197941",
+          "@odata.type": "#Microsoft.Graph.chatMessage",
+          "@odata.id": "chats('19:9252806c-cfdc-4615-8df2-84585e1f5a9e_b78da932-2796-4818-80d2-fdd6496dc824@unq.gbl.spaces')/messages('1797427197941')"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "6sY1Na6ykSwff8BY",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-16T13:18:23.959Z",
+      "updatedAt": "2026-12-16T13:18:23.959Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "e5ab1696-5757-4b4d-8f39-f9c8a8f36a08",
+    "workflowId": "6sY1Na6ykSwff8BY",
+    "nodes": [
+      {
+        "parameters": {
+          "resource": "chatMessage",
+          "operation": "get",
+          "chatId": {
+            "__rl": true,
+            "value": "={{ $('Trigger for Chat Messages1').item.json[\"@odata.id\"].split(\"'\")[1] }} ",
+            "mode": "id"
+          },
+          "messageId": "={{ $('Trigger for Chat Messages1').item.json.id }}"
+        },
+        "type": "n8n-nodes-base.microsoftTeams",
+        "typeVersion": 2,
+        "position": [
+          -1472,
+          192
+        ],
+        "id": "e3e57f91-c86c-402b-bee5-37cf950e56b6",
+        "name": "Fetch Message Posted1",
+        "webhookId": "a259552e-630c-44c3-91f0-90d49386127a",
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "tbh9djEgmE1zgko6",
+            "name": "TGH HR Companion Teams Account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "chatMessage",
+          "chatId": {
+            "__rl": true,
+            "value": "={{ $('Trigger for Chat Messages').item.json[\"@odata.id\"].split(\"'\")[1] }}",
+            "mode": "id"
+          },
+          "contentType": "html",
+          "message": "={{ $json.output }}",
+          "mentions": {
+            "mention": [
+              {
+                "userId": {
+                  "__rl": true,
+                  "value": "={{ $('Fetch Message Posted').item.json.from.user.id }}",
+                  "mode": "id"
+                }
+              }
+            ]
+          },
+          "options": {
+            "includeLinkToWorkflow": false,
+            "mentionPlacement": "end"
+          }
+        },
+        "type": "n8n-nodes-base.microsoftTeams",
+        "typeVersion": 2,
+        "position": [
+          1424,
+          -64
+        ],
+        "id": "4b6b7759-3143-4e07-881e-9aa85fcb4ef3",
+        "name": "Create chat message6",
+        "webhookId": "5cc3450a-6b90-46a4-9100-343c67f9e886",
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "KjjefLZD1tSPusdO",
+            "name": "Microsoft Teams account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 3
+            },
+            "conditions": [
+              {
+                "id": "906b8752-714d-444a-841c-4b38bec57ff4",
+                "leftValue": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}",
+                "rightValue": "TGH AI",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEquals"
+                }
+              },
+              {
+                "id": "5727ffab-2018-49b5-ab21-15b313da0385",
+                "leftValue": "={{ $('Fetch Message Posted').item.json.eventDetail }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "object",
+                  "operation": "notExists",
+                  "singleValue": true
+                }
+              },
+              {
+                "id": "8b351279-9e9a-4ba1-964a-6a2d19765bd6",
+                "leftValue": "={{ $('Fetch Message Posted').item.json.messageType }}",
+                "rightValue": "message",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                }
+              },
+              {
+                "id": "cc5c6958-54b6-49e3-a80d-5063c04a6ba9",
+                "leftValue": "={{ $('HTTP Request5').item.json.chatType }}",
+                "rightValue": "oneOnOne",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "looseTypeValidation": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.3,
+        "position": [
+          -816,
+          192
+        ],
+        "id": "5ddcd81e-d128-4da7-b322-7665564049a6",
+        "name": "Check User Message/AI Message1"
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "lH0zvCgoFjbiDhdB",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/lH0zvCgoFjbiDhdB",
+            "cachedResultName": "SWF_RAG_VectorSearch"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {},
+            "matchingColumns": [],
+            "schema": [],
+            "attemptToConvertTypes": true,
+            "convertFieldsToString": true
+          },
+          "options": {
+            "waitForSubWorkflow": true
+          }
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.2,
+        "position": [
+          528,
+          -48
+        ],
+        "name": "Call RAG-Agent1",
+        "id": "37086d5b-9d78-48f3-9f1d-fee48e80b791",
+        "alwaysOutputData": true,
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "url": "=https://graph.microsoft.com/v1.0/chats/{{ $json.chatId }}",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "microsoftTeamsOAuth2Api",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -1264,
+          192
+        ],
+        "id": "690050f8-60b7-4be7-9522-3ca430189380",
+        "name": "HTTP Request5",
+        "retryOnFail": true,
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "tbh9djEgmE1zgko6",
+            "name": "TGH HR Companion Teams Account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "4902e26f-43df-4264-ae3d-26a978a59d75",
+                "name": "body_content",
+                "value": "={{ $('Fetch Message Posted').item.json.body.content }}",
+                "type": "string"
+              },
+              {
+                "id": "3d5ad997-dbb1-46e0-ac2f-c6f0d593a992",
+                "name": "Username",
+                "value": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}",
+                "type": "string"
+              },
+              {
+                "id": "9c877090-e135-4287-90db-a34d5210b2aa",
+                "name": "Email",
+                "value": "={{ $('HTTP Request7').item.json.mail }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          304,
+          -48
+        ],
+        "id": "b8949b13-1642-4a7c-878d-c808badb38d6",
+        "name": "Request Format Sub Flow2"
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "9NtwBk4tc8mpAhUe",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/9NtwBk4tc8mpAhUe",
+            "cachedResultName": "SWF_RAG_NotifyCustomer"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "output_includes": "={{ $json.output }}",
+              "Chat Id": "={{ $('Fetch Message Posted').item.json.chatId }}",
+              "Message ID": "={{ $('Fetch Message Posted').item.json.id }}",
+              "from_user_displayName": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}"
+            },
+            "matchingColumns": [
+              "output_includes",
+              "from_user_displayName"
+            ],
+            "schema": [
+              {
+                "id": "output_includes",
+                "displayName": "output_includes",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "from_user_displayName",
+                "displayName": "from_user_displayName",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Chat Id",
+                "displayName": "Chat Id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "Message ID",
+                "displayName": "Message ID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": true,
+            "convertFieldsToString": true
+          },
+          "options": {
+            "waitForSubWorkflow": true
+          }
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.2,
+        "position": [
+          784,
+          32
+        ],
+        "name": "Call Notify-Customers1",
+        "id": "c6433a7b-6500-4d2f-88a0-dfcc1eb09ab9"
+      },
+      {
+        "parameters": {
+          "dataTableId": {
+            "__rl": true,
+            "value": "0Xa3cI3xvJp6UKV4",
+            "mode": "list",
+            "cachedResultName": "HR_AGENT_AUDIT_LOG",
+            "cachedResultUrl": "/projects/2qHCdIvoXHur7xyh/datatables/0Xa3cI3xvJp6UKV4"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "NAME": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}",
+              "QUESTION": "={{ $('Request Format Sub Flow2').item.json.body_content }}",
+              "RESPONSE": "={{ $('Call RAG-Agent1').item.json.output }}",
+              "MESSAGE_ID": "={{ $('Fetch Message Posted').item.json.id }}",
+              "ExecutionID": "={{ $json[\"execution ID\"] }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "NAME",
+                "displayName": "NAME",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "JIRA_NUMBER",
+                "displayName": "JIRA_NUMBER",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_URL",
+                "displayName": "JIRA_URL",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "QUESTION",
+                "displayName": "QUESTION",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "RESPONSE",
+                "displayName": "RESPONSE",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "MESSAGE_ID",
+                "displayName": "MESSAGE_ID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Feedback",
+                "displayName": "Feedback",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "PROMPT_TOKENS",
+                "displayName": "PROMPT_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "COMPLETION_TOKENS",
+                "displayName": "COMPLETION_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "TOTAL_TOKENS",
+                "displayName": "TOTAL_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "ExecutionID",
+                "displayName": "ExecutionID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {
+            "optimizeBulk": true
+          }
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          752,
+          -432
+        ],
+        "id": "81f02126-5324-42f7-b499-606c2eb14707",
+        "name": "Audit Log1"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "9dcbfed4-f270-4771-8859-ed68e4760122",
+                "name": "output",
+                "value": "={{ $json.output.replace(/^Status:[\\s\\S]*?Answer:\\s*/i, '').trim() }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          752,
+          -240
+        ],
+        "id": "db4ad2de-5b51-48ac-bd18-20dc9fcd45a0",
+        "name": "Structuring the Data Accoring to Teams format1"
+      },
+      {
+        "parameters": {
+          "method": "PATCH",
+          "url": "=https://graph.microsoft.com/v1.0/chats/{{ $('Fetch Message Posted').item.json.chatId }}/messages/{{ $('Create chat message8').item.json.id }}",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "microsoftTeamsOAuth2Api",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": []
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={\n  \"body\": {\n    \"contentType\": \"html\",\n    \"content\": \"{{ $json.Output.replace(/\\r?\\n/g, '<br/>') }}<br/><attachment id=\\\"hrFeedbackCard\\\"></attachment>\"\n  },\n  \"attachments\": [\n    {\n      \"id\": \"hrFeedbackCard\",\n      \"contentType\": \"application/vnd.microsoft.card.adaptive\",\n      \"contentUrl\": null,\n      \"content\": \"{\\\"$schema\\\":\\\"http://adaptivecards.io/schemas/adaptive-card.json\\\",\\\"type\\\":\\\"AdaptiveCard\\\",\\\"version\\\":\\\"1.2\\\",\\\"body\\\":[{\\\"type\\\":\\\"TextBlock\\\",\\\"text\\\":\\\"Was this response helpful?\\\",\\\"weight\\\":\\\"Bolder\\\",\\\"spacing\\\":\\\"Medium\\\",\\\"wrap\\\":true}],\\\"actions\\\":[{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"👍 Helpful\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=helpful&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"},{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"👎 Not Helpful\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=not_helpful&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"},{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"🎟️ Raise a ticket\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=raise_ticket&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"}]}\"\n    }\n  ]\n}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          528,
+          432
+        ],
+        "id": "4541f2c0-619c-46c5-a185-d9160a5c063e",
+        "name": "HTTP Request6",
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "tbh9djEgmE1zgko6",
+            "name": "TGH HR Companion Teams Account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "url": "=https://graph.microsoft.com/v1.0/users/{{ $('Fetch Message Posted').item.json.from.user.id }}?$select=id,displayName,mail,userPrincipalName,officeLocation,city,state,country ",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "microsoftTeamsOAuth2Api",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -1040,
+          192
+        ],
+        "id": "9e42947e-ed1c-44ae-8cba-c4281ba14b30",
+        "name": "HTTP Request7",
+        "retryOnFail": true,
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "tbh9djEgmE1zgko6",
+            "name": "TGH HR Companion Teams Account"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "ZJIZAiPJUcDp9vkH",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/ZJIZAiPJUcDp9vkH",
+            "cachedResultName": "SWF_AI_Token_Consumption"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Execution-Id": "={{ $json[\"execution ID\"] }}"
+            },
+            "matchingColumns": [
+              "Execution-Id"
+            ],
+            "schema": [
+              {
+                "id": "Execution-Id",
+                "displayName": "Execution-Id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": true
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.4,
+        "position": [
+          752,
+          240
+        ],
+        "id": "941f834b-98c0-4de9-8825-3937d28f6191",
+        "name": "Call 'SWF_AI_Token_Consumption'1"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "9d3bff09-0042-40c4-86e0-b3ba234522fb",
+                "name": "output",
+                "value": "={{ $json.output.replace(/<br><br>Status: Sufficient Data/g, '').trim() }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          976,
+          -240
+        ],
+        "id": "3f6c3287-3830-4a15-9c2b-a2b0b119c677",
+        "name": "Edit Fields3"
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "mpE2hkHb4ipjUZ7p",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/mpE2hkHb4ipjUZ7p",
+            "cachedResultName": "SWF_Check_Tokens"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {},
+            "matchingColumns": [],
+            "schema": [],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": true
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.4,
+        "position": [
+          -144,
+          192
+        ],
+        "id": "13e72fd6-c456-4d14-a37f-cf4e6972b7c8",
+        "name": "Call 'SWF_Check_Tokens'1"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "4f196097-d8b1-47ff-9064-99beded2c049",
+                "leftValue": "={{ $json.Output }}",
+                "rightValue": "True",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals",
+                  "name": "filter.operator.equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          80,
+          192
+        ],
+        "id": "c11c1602-02f6-4b17-b968-9986cddb98ad",
+        "name": "If1"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "11d536d0-d67e-4117-90c9-8098c2fd79b8",
+                "name": "Output",
+                "value": "={{ $json.Output }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          304,
+          432
+        ],
+        "id": "760af13d-e118-42f2-afcf-a7b42f0bb5c6",
+        "name": "Edit Fields4"
+      },
+      {
+        "parameters": {
+          "resource": "chatMessage",
+          "chatId": {
+            "__rl": true,
+            "value": "={{ $('Trigger for Chat Messages').item.json[\"@odata.id\"].split(\"'\")[1] }}",
+            "mode": "id"
+          },
+          "contentType": "html",
+          "message": "={{ $json.Output }}",
+          "mentions": {
+            "mention": [
+              {
+                "userId": {
+                  "__rl": true,
+                  "value": "={{ $('Fetch Message Posted').item.json.from.user.id }}",
+                  "mode": "id"
+                }
+              }
+            ]
+          },
+          "options": {
+            "includeLinkToWorkflow": false,
+            "mentionPlacement": "start"
+          }
+        },
+        "type": "n8n-nodes-base.microsoftTeams",
+        "typeVersion": 2,
+        "position": [
+          752,
+          432
+        ],
+        "id": "d5a50ac7-c514-493c-9e89-055d3638ae05",
+        "name": "Create chat message7",
+        "webhookId": "acc535aa-de24-4411-8f5a-5abf58fd7658",
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "KjjefLZD1tSPusdO",
+            "name": "Microsoft Teams account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "4902e26f-43df-4264-ae3d-26a978a59d75",
+                "name": "body_content",
+                "value": "={{ $('Fetch Message Posted').item.json.body.content }}",
+                "type": "string"
+              },
+              {
+                "id": "3d5ad997-dbb1-46e0-ac2f-c6f0d593a992",
+                "name": "Username",
+                "value": "={{ $('Fetch Message Posted').item.json.from.user.displayName }}",
+                "type": "string"
+              },
+              {
+                "id": "4afdc7a5-99fe-4562-8564-e55530e47e3c",
+                "name": "Email",
+                "value": "={{ $('HTTP Request7').item.json.mail }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          -368,
+          192
+        ],
+        "id": "6e0e3aff-dc12-46f8-8694-e80c2e147f98",
+        "name": "Request Format Sub Flow3"
+      },
+      {
+        "parameters": {
+          "resource": "chatMessage",
+          "chatId": {
+            "__rl": true,
+            "value": "={{ $('Trigger for Chat Messages').item.json[\"@odata.id\"].split(\"'\")[1] }}",
+            "mode": "id"
+          },
+          "contentType": "html",
+          "message": "={{ [\"🔍 Looking into our HR policies for you, please hold on...\", \"⏳ Checking the HR knowledge base, just a moment...\", \"📚 Pulling up the latest policy details for you...\", \"🤖 On it! Reviewing HR guidelines now...\"][Math.floor(Math.random() * 4)] }}",
+          "options": {
+            "includeLinkToWorkflow": false
+          }
+        },
+        "type": "n8n-nodes-base.microsoftTeams",
+        "typeVersion": 2,
+        "position": [
+          -592,
+          192
+        ],
+        "id": "7cc8c111-3b69-41ce-aff7-f6b3712067ae",
+        "name": "Create chat message8",
+        "webhookId": "1257df34-2134-4de5-afc4-b6c2ca7722fe",
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "tbh9djEgmE1zgko6",
+            "name": "TGH HR Companion Teams Account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "PATCH",
+          "url": "=https://graph.microsoft.com/v1.0/chats/{{ $('Fetch Message Posted').item.json.chatId }}/messages/{{ $('Create chat message8').item.json.id }}",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "microsoftTeamsOAuth2Api",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={\n  \"body\": {\n    \"contentType\": \"html\",\n    \"content\": \"{{ $json.output }}<br/><attachment id=\\\"hrFeedbackCard\\\"></attachment>\"\n  },\n  \"attachments\": [\n    {\n      \"id\": \"hrFeedbackCard\",\n      \"contentType\": \"application/vnd.microsoft.card.adaptive\",\n      \"contentUrl\": null,\n      \"content\": \"{\\\"$schema\\\":\\\"http://adaptivecards.io/schemas/adaptive-card.json\\\",\\\"type\\\":\\\"AdaptiveCard\\\",\\\"version\\\":\\\"1.2\\\",\\\"body\\\":[{\\\"type\\\":\\\"TextBlock\\\",\\\"text\\\":\\\"Was this response helpful?\\\",\\\"weight\\\":\\\"Bolder\\\",\\\"spacing\\\":\\\"Medium\\\",\\\"wrap\\\":true}],\\\"actions\\\":[{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"👍 Helpful\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=helpful&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"},{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"👎 Not Helpful\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=not_helpful&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"},{\\\"type\\\":\\\"Action.OpenUrl\\\",\\\"title\\\":\\\"🎟️ Raise a ticket\\\",\\\"url\\\":\\\"https://n8n.srv1901759.hstgr.cloud/webhook/853f79ed-914c-45ea-8748-34b7917c4141?action=raise_ticket&messageId= {{ $('Fetch Message Posted').item.json.id }}&userName={{ $('Fetch Message Posted').item.json.from.user.displayName }}&chat_id={{ $('Trigger for Chat Messages').item.json['@odata.id'].split(\"'\")[1] }}\\\"}]}\"\n    }\n  ]\n}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1200,
+          -64
+        ],
+        "id": "ed03b2bb-a6f0-46ba-8ca1-44ef4bb92cef",
+        "name": "HTTP Request8",
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "tbh9djEgmE1zgko6",
+            "name": "TGH HR Companion Teams Account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "c11c5e6b-dbc5-4815-b4ff-a27501a64cc8",
+                "name": "output",
+                "value": "🔧 We're experiencing a temporary service interruption. Please try again shortly.",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          960,
+          -64
+        ],
+        "id": "df6f2283-9d82-4360-9862-44b154984fd1",
+        "name": "Edit Fields5"
+      },
+      {
+        "parameters": {
+          "event": "newChatMessage",
+          "watchAllChats": true,
+          "filters": {}
+        },
+        "type": "n8n-nodes-base.microsoftTeamsTrigger",
+        "typeVersion": 1,
+        "position": [
+          -1744,
+          192
+        ],
+        "id": "06e8f18a-b5c3-4671-8152-d855db1ef841",
+        "name": "Trigger for Chat Messages1",
+        "webhookId": "d343744e-9c9a-4100-80bb-1ddc0fcb01d9",
+        "credentials": {
+          "microsoftTeamsOAuth2Api": {
+            "id": "tbh9djEgmE1zgko6",
+            "name": "TGH HR Companion Teams Account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Fetch Message Posted1": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request5",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check User Message/AI Message1": {
+        "main": [
+          [
+            {
+              "node": "Create chat message8",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call RAG-Agent1": {
+        "main": [
+          [
+            {
+              "node": "Structuring the Data Accoring to Teams format1",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Call Notify-Customers1",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Audit Log1",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Call 'SWF_AI_Token_Consumption'1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Edit Fields5",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP Request5": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request7",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Request Format Sub Flow2": {
+        "main": [
+          [
+            {
+              "node": "Call RAG-Agent1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Structuring the Data Accoring to Teams format1": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP Request7": {
+        "main": [
+          [
+            {
+              "node": "Check User Message/AI Message1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields3": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request8",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call 'SWF_Check_Tokens'1": {
+        "main": [
+          [
+            {
+              "node": "If1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If1": {
+        "main": [
+          [
+            {
+              "node": "Request Format Sub Flow2",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Edit Fields4",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields4": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request6",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Request Format Sub Flow3": {
+        "main": [
+          [
+            {
+              "node": "Call 'SWF_Check_Tokens'1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create chat message8": {
+        "main": [
+          [
+            {
+              "node": "Request Format Sub Flow3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields5": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request8",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Trigger for Chat Messages1": {
+        "main": [
+          [
+            {
+              "node": "Fetch Message Posted1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Bala Rama Krishna Cherukuri",
+    "name": "Version e5ab1696",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-16T13:20:36.259Z",
+    "updatedAt": "2026-12-16T13:20:42.000Z"
+  }
+}
