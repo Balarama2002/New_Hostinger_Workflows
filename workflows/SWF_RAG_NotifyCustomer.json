@@ -2,11 +2,11 @@
   "id": "9NtwBk4tc8mpAhUe",
   "name": "SWF_RAG_NotifyCustomer",
   "active": true,
-  "activeVersionId": "0e50dec6-04ae-43c9-af11-3c2abc8d0ce1",
+  "activeVersionId": "efb58d13-92fb-47e3-a88d-14d11e44afde",
   "createdAt": "2026-08-20T11:19:57.531Z",
-  "updatedAt": "2026-12-16T13:35:33.041Z",
+  "updatedAt": "2026-12-17T11:07:09.478Z",
   "isArchived": false,
-  "versionId": "0e50dec6-04ae-43c9-af11-3c2abc8d0ce1",
+  "versionId": "efb58d13-92fb-47e3-a88d-14d11e44afde",
   "triggerCount": 1,
   "nodes": [
     {
@@ -133,8 +133,8 @@
       "type": "n8n-nodes-base.jira",
       "typeVersion": 1,
       "position": [
-        880,
-        32
+        1616,
+        656
       ],
       "id": "d6802513-902c-4a51-ad63-cad62c38774c",
       "name": "Create an issue",
@@ -212,8 +212,8 @@
       "name": "Fetch Message Details",
       "credentials": {
         "microsoftTeamsOAuth2Api": {
-          "id": "tbh9djEgmE1zgko6",
-          "name": "TGH HR Companion Teams Account"
+          "id": "KjjefLZD1tSPusdO",
+          "name": "Microsoft Teams account"
         }
       }
     },
@@ -424,8 +424,8 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        1104,
-        32
+        1840,
+        656
       ],
       "id": "c58cbb3f-ac95-4b10-b1d9-944a5777ecbe",
       "name": "Call 'My workflow'"
@@ -485,6 +485,359 @@
       ],
       "id": "026b9a43-197d-4942-9dd6-3b5d0beea680",
       "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Dclz992GKaYRs00l",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/Dclz992GKaYRs00l",
+          "cachedResultName": "Template_SWF_Duplicate_Ticket_Check"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mode": "check",
+            "query_text": "={{ $json.output.summary }} {{ $json.output.description }}",
+            "similarity_threshold": 0.85
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "query_text",
+              "displayName": "query_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "ticket_key",
+              "displayName": "ticket_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            },
+            {
+              "id": "ticket_url",
+              "displayName": "ticket_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            },
+            {
+              "id": "tenant_id",
+              "displayName": "tenant_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            },
+            {
+              "id": "similarity_threshold",
+              "displayName": "similarity_threshold",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        896,
+        -80
+      ],
+      "id": "ea23c49e-6844-4610-b766-e6ab75d99a4f",
+      "name": "Call 'Template_SWF_Duplicate_Ticket_Check'"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1472b323-e7a1-41c3-b962-2563a546c7cf",
+              "leftValue": "={{ $json.isDuplicate }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1120,
+        -80
+      ],
+      "id": "92707613-2ab6-4497-8915-67d581932407",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Dclz992GKaYRs00l",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/Dclz992GKaYRs00l",
+          "cachedResultName": "Template_SWF_Duplicate_Ticket_Check"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mode": "save",
+            "query_text": "={{ $('AI Agent').item.json.output.summary }} {{ $('AI Agent').item.json.output.description }}",
+            "ticket_key": "={{ $json.key }}",
+            "ticket_url": "=https://ram25tgh.atlassian.net/browse/{{ $json.key }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "query_text",
+              "displayName": "query_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "ticket_key",
+              "displayName": "ticket_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "ticket_url",
+              "displayName": "ticket_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "tenant_id",
+              "displayName": "tenant_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            },
+            {
+              "id": "similarity_threshold",
+              "displayName": "similarity_threshold",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1568,
+        -16
+      ],
+      "id": "1a687a33-4c67-4842-8bb9-dcb0232a7116",
+      "name": "Call 'Template_SWF_Duplicate_Ticket_Check'2"
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10001",
+          "mode": "list",
+          "cachedResultName": "IT Helpdesk"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10011",
+          "mode": "list",
+          "cachedResultName": "Service Request"
+        },
+        "summary": "={{ $('AI Agent').item.json.output.summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
+        "additionalFields": {
+          "description": "={{ $('AI Agent').item.json.output.description }}",
+          "priority": {
+            "__rl": true,
+            "value": "3",
+            "mode": "list",
+            "cachedResultName": "Medium"
+          },
+          "reporter": {
+            "__rl": true,
+            "value": "60e5a86a471e61006a4c51fd",
+            "mode": "list",
+            "cachedResultName": "Microsoft Teams for Jira Cloud"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        -16
+      ],
+      "id": "dab1b73a-bf00-4ec4-b4f5-60ff0f00d81c",
+      "name": "Create an issue1",
+      "alwaysOutputData": false,
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "6niYeoA8FKoTDP95",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "kOiCUxOhf0VMVoan",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/kOiCUxOhf0VMVoan",
+          "cachedResultName": "SWF_Return-Notify_Customer"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Description": "={{ $('AI Agent').item.json.output.description }}",
+            "Teams UserName": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
+            "Key": "={{ $('Call \\'Template_SWF_Duplicate_Ticket_Check\\'').item.json.isDuplicate ? $('Call \\'Template_SWF_Duplicate_Ticket_Check\\'').item.json.existingKey : $('Create an issue1').item.json.key }}",
+            "Teams Chat Id": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.chat_id : $('Start').item.json[\"Chat Id\"] }}",
+            "Message ID": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.message_id : $('Start').item.json[\"Message ID\"]}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Teams UserName",
+              "displayName": "Teams UserName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Key",
+              "displayName": "Key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Teams Chat Id",
+              "displayName": "Teams Chat Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1792,
+        -128
+      ],
+      "id": "7ba9f68d-1e0c-4745-8233-4c0c726599de",
+      "name": "Call 'SWF_Return-Notify_Customer'"
     }
   ],
   "connections": {
@@ -504,7 +857,7 @@
       "main": [
         [
           {
-            "node": "Create an issue",
+            "node": "Call 'Template_SWF_Duplicate_Ticket_Check'",
             "type": "main",
             "index": 0
           }
@@ -538,11 +891,6 @@
         [
           {
             "node": "Call 'My workflow'",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Merge",
             "type": "main",
             "index": 0
           }
@@ -663,6 +1011,57 @@
           }
         ]
       ]
+    },
+    "Call 'Template_SWF_Duplicate_Ticket_Check'": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Call 'SWF_Return-Notify_Customer'",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create an issue1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Template_SWF_Duplicate_Ticket_Check'2": {
+      "main": [
+        [
+          {
+            "node": "Call 'SWF_Return-Notify_Customer'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an issue1": {
+      "main": [
+        [
+          {
+            "node": "Call 'Template_SWF_Duplicate_Ticket_Check'2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "nodeGroups": [],
@@ -727,10 +1126,10 @@
     "Start": [
       {
         "json": {
-          "output_includes": "Status: Sufficient Data<br><br>👋 Hello! I am the TGH Internal HR Bot. I'm here to help you with questions regarding company policies, leaves, benefits, attendance, and other HR-related topics. <br><br>How can I help you today?<br><br>❓ You may want to ask about:<br>• Our annual leave or WFH policies<br>• Insurance and benefits details<br>• Attendance and shift guidelines",
+          "output_includes": "Status: Insufficient Data<br><br>Answer:<br>I couldn't find phone number contact information for Ajith in the current TGH HR knowledge base. <br><br>Additional Details:<br>Employee personal contact details and directory phone numbers are not stored in the HR knowledge base. Please check the company internal directory or contact the HR team for assistance.<br><br>📄 Source:<br>TGH HR Knowledge Base<br><br>❓ You may also ask:<br>• How can I access the internal company directory?<br>• Who should I contact for IT or administrative support?",
           "from_user_displayName": "Cherukuri Bala Rama Krishna",
-          "Chat Id": "19:9252806c-cfdc-4615-8df2-84585e1f5a9e_b78da932-2796-4818-80d2-fdd6496dc824@unq.gbl.spaces",
-          "Message ID": "1797427197941"
+          "Chat Id": "19:4103cf02-cdbf-482b-ac9a-8d12c05ea963_b78da932-2796-4818-80d2-fdd6496dc824@unq.gbl.spaces",
+          "Message ID": "1797445202010"
         },
         "pairedItem": {
           "item": 0
@@ -754,7 +1153,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "0e50dec6-04ae-43c9-af11-3c2abc8d0ce1",
+    "versionId": "efb58d13-92fb-47e3-a88d-14d11e44afde",
     "workflowId": "9NtwBk4tc8mpAhUe",
     "nodes": [
       {
@@ -881,8 +1280,8 @@
         "type": "n8n-nodes-base.jira",
         "typeVersion": 1,
         "position": [
-          880,
-          32
+          1616,
+          656
         ],
         "id": "d6802513-902c-4a51-ad63-cad62c38774c",
         "name": "Create an issue",
@@ -960,8 +1359,8 @@
         "name": "Fetch Message Details",
         "credentials": {
           "microsoftTeamsOAuth2Api": {
-            "id": "tbh9djEgmE1zgko6",
-            "name": "TGH HR Companion Teams Account"
+            "id": "KjjefLZD1tSPusdO",
+            "name": "Microsoft Teams account"
           }
         }
       },
@@ -1172,8 +1571,8 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.4,
         "position": [
-          1104,
-          32
+          1840,
+          656
         ],
         "id": "c58cbb3f-ac95-4b10-b1d9-944a5777ecbe",
         "name": "Call 'My workflow'"
@@ -1233,6 +1632,359 @@
         ],
         "id": "026b9a43-197d-4942-9dd6-3b5d0beea680",
         "name": "Structured Output Parser"
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "Dclz992GKaYRs00l",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/Dclz992GKaYRs00l",
+            "cachedResultName": "Template_SWF_Duplicate_Ticket_Check"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "mode": "check",
+              "query_text": "={{ $json.output.summary }} {{ $json.output.description }}",
+              "similarity_threshold": 0.85
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "mode",
+                "displayName": "mode",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "query_text",
+                "displayName": "query_text",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "ticket_key",
+                "displayName": "ticket_key",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": true
+              },
+              {
+                "id": "ticket_url",
+                "displayName": "ticket_url",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": true
+              },
+              {
+                "id": "tenant_id",
+                "displayName": "tenant_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": true
+              },
+              {
+                "id": "similarity_threshold",
+                "displayName": "similarity_threshold",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "number",
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": true,
+            "convertFieldsToString": true
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.4,
+        "position": [
+          896,
+          -80
+        ],
+        "id": "ea23c49e-6844-4610-b766-e6ab75d99a4f",
+        "name": "Call 'Template_SWF_Duplicate_Ticket_Check'"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "1472b323-e7a1-41c3-b962-2563a546c7cf",
+                "leftValue": "={{ $json.isDuplicate }}",
+                "rightValue": "true",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          1120,
+          -80
+        ],
+        "id": "92707613-2ab6-4497-8915-67d581932407",
+        "name": "If2"
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "Dclz992GKaYRs00l",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/Dclz992GKaYRs00l",
+            "cachedResultName": "Template_SWF_Duplicate_Ticket_Check"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "mode": "save",
+              "query_text": "={{ $('AI Agent').item.json.output.summary }} {{ $('AI Agent').item.json.output.description }}",
+              "ticket_key": "={{ $json.key }}",
+              "ticket_url": "=https://ram25tgh.atlassian.net/browse/{{ $json.key }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "mode",
+                "displayName": "mode",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "query_text",
+                "displayName": "query_text",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "ticket_key",
+                "displayName": "ticket_key",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "ticket_url",
+                "displayName": "ticket_url",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "tenant_id",
+                "displayName": "tenant_id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": true
+              },
+              {
+                "id": "similarity_threshold",
+                "displayName": "similarity_threshold",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "number",
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": true
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.4,
+        "position": [
+          1568,
+          -16
+        ],
+        "id": "1a687a33-4c67-4842-8bb9-dcb0232a7116",
+        "name": "Call 'Template_SWF_Duplicate_Ticket_Check'2"
+      },
+      {
+        "parameters": {
+          "project": {
+            "__rl": true,
+            "value": "10001",
+            "mode": "list",
+            "cachedResultName": "IT Helpdesk"
+          },
+          "issueType": {
+            "__rl": true,
+            "value": "10011",
+            "mode": "list",
+            "cachedResultName": "Service Request"
+          },
+          "summary": "={{ $('AI Agent').item.json.output.summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
+          "additionalFields": {
+            "description": "={{ $('AI Agent').item.json.output.description }}",
+            "priority": {
+              "__rl": true,
+              "value": "3",
+              "mode": "list",
+              "cachedResultName": "Medium"
+            },
+            "reporter": {
+              "__rl": true,
+              "value": "60e5a86a471e61006a4c51fd",
+              "mode": "list",
+              "cachedResultName": "Microsoft Teams for Jira Cloud"
+            }
+          }
+        },
+        "type": "n8n-nodes-base.jira",
+        "typeVersion": 1,
+        "position": [
+          1344,
+          -16
+        ],
+        "id": "dab1b73a-bf00-4ec4-b4f5-60ff0f00d81c",
+        "name": "Create an issue1",
+        "alwaysOutputData": false,
+        "credentials": {
+          "jiraSoftwareCloudApi": {
+            "id": "6niYeoA8FKoTDP95",
+            "name": "Jira SW Cloud account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "kOiCUxOhf0VMVoan",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/kOiCUxOhf0VMVoan",
+            "cachedResultName": "SWF_Return-Notify_Customer"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Description": "={{ $('AI Agent').item.json.output.description }}",
+              "Teams UserName": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
+              "Key": "={{ $('Call \\'Template_SWF_Duplicate_Ticket_Check\\'').item.json.isDuplicate ? $('Call \\'Template_SWF_Duplicate_Ticket_Check\\'').item.json.existingKey : $('Create an issue1').item.json.key }}",
+              "Teams Chat Id": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.chat_id : $('Start').item.json[\"Chat Id\"] }}",
+              "Message ID": "={{ $('Webhook').isExecuted ? $('Webhook').item.json.query.message_id : $('Start').item.json[\"Message ID\"]}}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Description",
+                "displayName": "Description",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "Teams UserName",
+                "displayName": "Teams UserName",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "Key",
+                "displayName": "Key",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "Teams Chat Id",
+                "displayName": "Teams Chat Id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              },
+              {
+                "id": "Message ID",
+                "displayName": "Message ID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": true
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.4,
+        "position": [
+          1792,
+          -128
+        ],
+        "id": "7ba9f68d-1e0c-4745-8233-4c0c726599de",
+        "name": "Call 'SWF_Return-Notify_Customer'"
       }
     ],
     "connections": {
@@ -1252,7 +2004,7 @@
         "main": [
           [
             {
-              "node": "Create an issue",
+              "node": "Call 'Template_SWF_Duplicate_Ticket_Check'",
               "type": "main",
               "index": 0
             }
@@ -1286,11 +2038,6 @@
           [
             {
               "node": "Call 'My workflow'",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "Merge",
               "type": "main",
               "index": 0
             }
@@ -1411,14 +2158,65 @@
             }
           ]
         ]
+      },
+      "Call 'Template_SWF_Duplicate_Ticket_Check'": {
+        "main": [
+          [
+            {
+              "node": "If2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If2": {
+        "main": [
+          [
+            {
+              "node": "Call 'SWF_Return-Notify_Customer'",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create an issue1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call 'Template_SWF_Duplicate_Ticket_Check'2": {
+        "main": [
+          [
+            {
+              "node": "Call 'SWF_Return-Notify_Customer'",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create an issue1": {
+        "main": [
+          [
+            {
+              "node": "Call 'Template_SWF_Duplicate_Ticket_Check'2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version 0e50dec6",
+    "name": "Version efb58d13",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-16T13:35:33.044Z",
-    "updatedAt": "2026-12-16T13:35:37.000Z"
+    "createdAt": "2026-12-17T11:07:09.480Z",
+    "updatedAt": "2026-12-17T11:07:21.000Z"
   }
 }
