@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-02T13:45:09.657Z",
-  "updatedAt": "2026-12-15T14:32:47.778Z",
-  "isArchived": false,
-  "versionId": "c34b5d7f-fead-4dde-b828-c6a705c20e67",
+  "updatedAt": "2026-12-17T09:32:19.000Z",
+  "isArchived": true,
+  "versionId": "d524d837-6c6c-4193-99f8-3e907aa115f9",
   "triggerCount": 0,
   "nodes": [
     {
