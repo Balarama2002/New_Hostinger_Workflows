@@ -1,0 +1,1350 @@
+{
+  "id": "Dclz992GKaYRs00l",
+  "name": "Template_SWF_Duplicate_Ticket_Check",
+  "active": true,
+  "activeVersionId": "12590d7e-4d2f-4199-b062-693bf59fc0e5",
+  "createdAt": "2026-12-17T10:26:22.076Z",
+  "updatedAt": "2026-12-17T10:30:56.999Z",
+  "isArchived": false,
+  "versionId": "12590d7e-4d2f-4199-b062-693bf59fc0e5",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mode"
+            },
+            {
+              "name": "query_text"
+            },
+            {
+              "name": "ticket_key"
+            },
+            {
+              "name": "ticket_url"
+            },
+            {
+              "name": "tenant_id"
+            },
+            {
+              "name": "similarity_threshold",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "24d9e6ec-c69a-4178-9577-dec5ea4952e1",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-save-mode",
+              "leftValue": "={{ $json.mode }}",
+              "rightValue": "save",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "67c6b0f0-8f16-4e62-b85d-30f5c86446d6",
+      "name": "Is Save Mode?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "doc-text",
+              "name": "text",
+              "value": "={{ $json.query_text }}",
+              "type": "string"
+            },
+            {
+              "id": "doc-key",
+              "name": "ticket_key",
+              "value": "={{ $json.ticket_key }}",
+              "type": "string"
+            },
+            {
+              "id": "doc-url",
+              "name": "ticket_url",
+              "value": "={{ $json.ticket_url || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "doc-tenant",
+              "name": "tenant_id",
+              "value": "={{ $json.tenant_id || \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1c4b26fb-d3f6-4876-9f07-557766e5b011",
+      "name": "Prepare Ticket Document",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "allhrpolicydetails",
+          "mode": "list",
+          "cachedResultName": "allhrpolicydetails"
+        },
+        "options": {
+          "pineconeNamespace": "tickets_cache"
+        }
+      },
+      "id": "3d54353d-e8e0-438d-84ee-cbca4931d778",
+      "name": "Save Ticket Vector",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        832,
+        0
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "13d2d491-0229-450e-b425-ed9a34cbd1cf",
+      "name": "Embeddings Google Gemini (Save)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        800,
+        224
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KQBQgkPqPhjQnbPh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "ticket_key",
+                "value": "={{ $json.ticket_key }}"
+              },
+              {
+                "name": "ticket_url",
+                "value": "={{ $json.ticket_url }}"
+              },
+              {
+                "name": "tenant_id",
+                "value": "={{ $json.tenant_id }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "90a7a74b-77b8-443b-ab10-fc6e809c6f8b",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        928,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 50,
+        "options": {}
+      },
+      "id": "a51a8144-8bdd-42da-83b1-4a4fcf50a241",
+      "name": "Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "saved-flag",
+              "name": "saved",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "saved-key",
+              "name": "ticket_key",
+              "value": "={{ $(\"When Executed by Another Workflow\").item.json.ticket_key }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d062e35c-20f5-4066-8e96-cfdf4b9257b8",
+      "name": "Return Saved",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1296,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "allhrpolicydetails",
+          "mode": "list",
+          "cachedResultName": "allhrpolicydetails"
+        },
+        "prompt": "={{ $json.query_text }}",
+        "topK": 1,
+        "options": {
+          "pineconeNamespace": "tickets_cache"
+        }
+      },
+      "id": "49e2b7c8-0bce-494c-921b-594c38026df4",
+      "name": "Search Similar Tickets",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        608
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "pineconeApi": {
+          "id": "ubFhaw4xfNfUylOC",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "433864cd-030b-42c9-89cf-32ff99e0e284",
+      "name": "Embeddings Google Gemini (Search)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        528,
+        832
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KQBQgkPqPhjQnbPh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-score",
+              "leftValue": "={{ $json.score || 0 }}",
+              "rightValue": "={{ $(\"When Executed by Another Workflow\").item.json.similarity_threshold || 0.85 }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "cond-key",
+              "leftValue": "={{ $json.document?.metadata?.ticket_key || \"\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cce90fd6-9a56-40cb-91e7-3fb3a89a920c",
+      "name": "Similar Match Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        944,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "={{ $json.document.metadata.ticket_key }}",
+        "additionalFields": {}
+      },
+      "id": "9fc9afc9-a87a-4aea-b0df-8b00254e4fa3",
+      "name": "Get Jira Issue",
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        512
+      ],
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "6niYeoA8FKoTDP95",
+          "name": "Jira SW Cloud account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-not-done",
+              "leftValue": "={{ $json.fields?.status?.statusCategory?.name || \"\" }}",
+              "rightValue": "Done",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "cond-has-key",
+              "leftValue": "={{ $json.key || \"\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "74c5b79a-62fe-42c0-9548-ab0f3f322fb1",
+      "name": "Is Ticket Still Open?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dup-true",
+              "name": "isDuplicate",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "dup-key",
+              "name": "existingKey",
+              "value": "={{ $json.key }}",
+              "type": "string"
+            },
+            {
+              "id": "dup-status",
+              "name": "existingStatus",
+              "value": "={{ $json.fields?.status?.name || \"Open\" }}",
+              "type": "string"
+            },
+            {
+              "id": "dup-summary",
+              "name": "existingSummary",
+              "value": "={{ $json.fields?.summary || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "dup-score",
+              "name": "similarityScore",
+              "value": "={{ $(\"Search Similar Tickets\").item.json.score || 0 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ff60d82b-042c-4ecc-8e29-e388536ec345",
+      "name": "Return Duplicate Found",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "nd-false-1",
+              "name": "isDuplicate",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "nd-key-1",
+              "name": "existingKey",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "19b835c6-19aa-4f09-b9ec-ff9400da5517",
+      "name": "Return No Duplicate (Closed)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "nd-false-2",
+              "name": "isDuplicate",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "nd-key-2",
+              "name": "existingKey",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "55af16b1-e6b7-4a04-bb8e-88baca96ae58",
+      "name": "Return No Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1296,
+        704
+      ]
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Is Save Mode?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Save Mode?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Ticket Document",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search Similar Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Ticket Document": {
+      "main": [
+        [
+          {
+            "node": "Save Ticket Vector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Ticket Vector": {
+      "main": [
+        [
+          {
+            "node": "Return Saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini (Save)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Save Ticket Vector",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Save Ticket Vector",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Similar Tickets": {
+      "main": [
+        [
+          {
+            "node": "Similar Match Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini (Search)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Search Similar Tickets",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Similar Match Found?": {
+      "main": [
+        [
+          {
+            "node": "Get Jira Issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return No Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Jira Issue": {
+      "main": [
+        [
+          {
+            "node": "Is Ticket Still Open?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return No Duplicate (Closed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Ticket Still Open?": {
+      "main": [
+        [
+          {
+            "node": "Return Duplicate Found",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return No Duplicate (Closed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "Dclz992GKaYRs00l",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-17T10:26:22.081Z",
+      "updatedAt": "2026-12-17T10:26:22.081Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "12590d7e-4d2f-4199-b062-693bf59fc0e5",
+    "workflowId": "Dclz992GKaYRs00l",
+    "nodes": [
+      {
+        "parameters": {
+          "workflowInputs": {
+            "values": [
+              {
+                "name": "mode"
+              },
+              {
+                "name": "query_text"
+              },
+              {
+                "name": "ticket_key"
+              },
+              {
+                "name": "ticket_url"
+              },
+              {
+                "name": "tenant_id"
+              },
+              {
+                "name": "similarity_threshold",
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "id": "24d9e6ec-c69a-4178-9577-dec5ea4952e1",
+        "name": "When Executed by Another Workflow",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.1,
+        "position": [
+          0,
+          416
+        ]
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "cond-save-mode",
+                "leftValue": "={{ $json.mode }}",
+                "rightValue": "save",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "67c6b0f0-8f16-4e62-b85d-30f5c86446d6",
+        "name": "Is Save Mode?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          224,
+          416
+        ]
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "doc-text",
+                "name": "text",
+                "value": "={{ $json.query_text }}",
+                "type": "string"
+              },
+              {
+                "id": "doc-key",
+                "name": "ticket_key",
+                "value": "={{ $json.ticket_key }}",
+                "type": "string"
+              },
+              {
+                "id": "doc-url",
+                "name": "ticket_url",
+                "value": "={{ $json.ticket_url || \"\" }}",
+                "type": "string"
+              },
+              {
+                "id": "doc-tenant",
+                "name": "tenant_id",
+                "value": "={{ $json.tenant_id || \"\" }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "1c4b26fb-d3f6-4876-9f07-557766e5b011",
+        "name": "Prepare Ticket Document",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          512,
+          208
+        ]
+      },
+      {
+        "parameters": {
+          "mode": "insert",
+          "pineconeIndex": {
+            "__rl": true,
+            "value": "allhrpolicydetails",
+            "mode": "list",
+            "cachedResultName": "allhrpolicydetails"
+          },
+          "options": {
+            "pineconeNamespace": "tickets_cache"
+          }
+        },
+        "id": "3d54353d-e8e0-438d-84ee-cbca4931d778",
+        "name": "Save Ticket Vector",
+        "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+        "typeVersion": 1.3,
+        "position": [
+          832,
+          0
+        ],
+        "credentials": {
+          "pineconeApi": {
+            "id": "ubFhaw4xfNfUylOC",
+            "name": "Pinecone account"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "id": "13d2d491-0229-450e-b425-ed9a34cbd1cf",
+        "name": "Embeddings Google Gemini (Save)",
+        "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+        "typeVersion": 1,
+        "position": [
+          800,
+          224
+        ],
+        "credentials": {
+          "googlePalmApi": {
+            "id": "KQBQgkPqPhjQnbPh",
+            "name": "Google Gemini(PaLM) Api account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsonMode": "expressionData",
+          "jsonData": "={{ $json.text }}",
+          "textSplittingMode": "custom",
+          "options": {
+            "metadata": {
+              "metadataValues": [
+                {
+                  "name": "ticket_key",
+                  "value": "={{ $json.ticket_key }}"
+                },
+                {
+                  "name": "ticket_url",
+                  "value": "={{ $json.ticket_url }}"
+                },
+                {
+                  "name": "tenant_id",
+                  "value": "={{ $json.tenant_id }}"
+                }
+              ]
+            }
+          }
+        },
+        "id": "90a7a74b-77b8-443b-ab10-fc6e809c6f8b",
+        "name": "Default Data Loader",
+        "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+        "typeVersion": 1.1,
+        "position": [
+          928,
+          224
+        ]
+      },
+      {
+        "parameters": {
+          "chunkOverlap": 50,
+          "options": {}
+        },
+        "id": "a51a8144-8bdd-42da-83b1-4a4fcf50a241",
+        "name": "Text Splitter",
+        "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+        "typeVersion": 1,
+        "position": [
+          1008,
+          432
+        ]
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "saved-flag",
+                "name": "saved",
+                "value": true,
+                "type": "boolean"
+              },
+              {
+                "id": "saved-key",
+                "name": "ticket_key",
+                "value": "={{ $(\"When Executed by Another Workflow\").item.json.ticket_key }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "d062e35c-20f5-4066-8e96-cfdf4b9257b8",
+        "name": "Return Saved",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1296,
+          208
+        ]
+      },
+      {
+        "parameters": {
+          "mode": "load",
+          "pineconeIndex": {
+            "__rl": true,
+            "value": "allhrpolicydetails",
+            "mode": "list",
+            "cachedResultName": "allhrpolicydetails"
+          },
+          "prompt": "={{ $json.query_text }}",
+          "topK": 1,
+          "options": {
+            "pineconeNamespace": "tickets_cache"
+          }
+        },
+        "id": "49e2b7c8-0bce-494c-921b-594c38026df4",
+        "name": "Search Similar Tickets",
+        "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+        "typeVersion": 1.3,
+        "position": [
+          448,
+          608
+        ],
+        "alwaysOutputData": true,
+        "credentials": {
+          "pineconeApi": {
+            "id": "ubFhaw4xfNfUylOC",
+            "name": "Pinecone account"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "id": "433864cd-030b-42c9-89cf-32ff99e0e284",
+        "name": "Embeddings Google Gemini (Search)",
+        "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+        "typeVersion": 1,
+        "position": [
+          528,
+          832
+        ],
+        "credentials": {
+          "googlePalmApi": {
+            "id": "KQBQgkPqPhjQnbPh",
+            "name": "Google Gemini(PaLM) Api account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": false,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "cond-score",
+                "leftValue": "={{ $json.score || 0 }}",
+                "rightValue": "={{ $(\"When Executed by Another Workflow\").item.json.similarity_threshold || 0.85 }}",
+                "operator": {
+                  "type": "number",
+                  "operation": "gte"
+                }
+              },
+              {
+                "id": "cond-key",
+                "leftValue": "={{ $json.document?.metadata?.ticket_key || \"\" }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "cce90fd6-9a56-40cb-91e7-3fb3a89a920c",
+        "name": "Similar Match Found?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          944,
+          608
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "issueKey": "={{ $json.document.metadata.ticket_key }}",
+          "additionalFields": {}
+        },
+        "id": "9fc9afc9-a87a-4aea-b0df-8b00254e4fa3",
+        "name": "Get Jira Issue",
+        "type": "n8n-nodes-base.jira",
+        "typeVersion": 1,
+        "position": [
+          1296,
+          512
+        ],
+        "credentials": {
+          "jiraSoftwareCloudApi": {
+            "id": "6niYeoA8FKoTDP95",
+            "name": "Jira SW Cloud account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": false,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "cond-not-done",
+                "leftValue": "={{ $json.fields?.status?.statusCategory?.name || \"\" }}",
+                "rightValue": "Done",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEquals"
+                }
+              },
+              {
+                "id": "cond-has-key",
+                "leftValue": "={{ $json.key || \"\" }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "74c5b79a-62fe-42c0-9548-ab0f3f322fb1",
+        "name": "Is Ticket Still Open?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          1520,
+          448
+        ]
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "dup-true",
+                "name": "isDuplicate",
+                "value": true,
+                "type": "boolean"
+              },
+              {
+                "id": "dup-key",
+                "name": "existingKey",
+                "value": "={{ $json.key }}",
+                "type": "string"
+              },
+              {
+                "id": "dup-status",
+                "name": "existingStatus",
+                "value": "={{ $json.fields?.status?.name || \"Open\" }}",
+                "type": "string"
+              },
+              {
+                "id": "dup-summary",
+                "name": "existingSummary",
+                "value": "={{ $json.fields?.summary || \"\" }}",
+                "type": "string"
+              },
+              {
+                "id": "dup-score",
+                "name": "similarityScore",
+                "value": "={{ $(\"Search Similar Tickets\").item.json.score || 0 }}",
+                "type": "number"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "ff60d82b-042c-4ecc-8e29-e388536ec345",
+        "name": "Return Duplicate Found",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1744,
+          400
+        ]
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "nd-false-1",
+                "name": "isDuplicate",
+                "value": false,
+                "type": "boolean"
+              },
+              {
+                "id": "nd-key-1",
+                "name": "existingKey",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "19b835c6-19aa-4f09-b9ec-ff9400da5517",
+        "name": "Return No Duplicate (Closed)",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1744,
+          608
+        ]
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "nd-false-2",
+                "name": "isDuplicate",
+                "value": false,
+                "type": "boolean"
+              },
+              {
+                "id": "nd-key-2",
+                "name": "existingKey",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "55af16b1-e6b7-4a04-bb8e-88baca96ae58",
+        "name": "Return No Duplicate",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1296,
+          704
+        ]
+      }
+    ],
+    "connections": {
+      "When Executed by Another Workflow": {
+        "main": [
+          [
+            {
+              "node": "Is Save Mode?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Is Save Mode?": {
+        "main": [
+          [
+            {
+              "node": "Prepare Ticket Document",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Search Similar Tickets",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Prepare Ticket Document": {
+        "main": [
+          [
+            {
+              "node": "Save Ticket Vector",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Save Ticket Vector": {
+        "main": [
+          [
+            {
+              "node": "Return Saved",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Embeddings Google Gemini (Save)": {
+        "ai_embedding": [
+          [
+            {
+              "node": "Save Ticket Vector",
+              "type": "ai_embedding",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Default Data Loader": {
+        "ai_document": [
+          [
+            {
+              "node": "Save Ticket Vector",
+              "type": "ai_document",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Text Splitter": {
+        "ai_textSplitter": [
+          [
+            {
+              "node": "Default Data Loader",
+              "type": "ai_textSplitter",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Search Similar Tickets": {
+        "main": [
+          [
+            {
+              "node": "Similar Match Found?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Embeddings Google Gemini (Search)": {
+        "ai_embedding": [
+          [
+            {
+              "node": "Search Similar Tickets",
+              "type": "ai_embedding",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Similar Match Found?": {
+        "main": [
+          [
+            {
+              "node": "Get Jira Issue",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Return No Duplicate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Jira Issue": {
+        "main": [
+          [
+            {
+              "node": "Is Ticket Still Open?",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Return No Duplicate (Closed)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Is Ticket Still Open?": {
+        "main": [
+          [
+            {
+              "node": "Return Duplicate Found",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Return No Duplicate (Closed)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Bala Rama Krishna Cherukuri",
+    "name": "Version 12590d7e",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-17T10:30:57.001Z",
+    "updatedAt": "2026-12-17T11:06:25.000Z"
+  }
+}
