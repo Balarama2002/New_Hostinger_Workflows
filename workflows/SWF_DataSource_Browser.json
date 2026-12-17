@@ -2,11 +2,11 @@
   "id": "8ZiQl3ftm5bmu4AP",
   "name": "SWF_DataSource_Browser",
   "active": true,
-  "activeVersionId": "6368b1b9-b2f5-4813-a29d-75a2cfdb6c63",
+  "activeVersionId": "f213b2be-219e-4ea6-a5eb-2e343753ee5f",
   "createdAt": "2026-12-14T14:34:10.302Z",
-  "updatedAt": "2026-12-15T19:11:25.611Z",
+  "updatedAt": "2026-12-17T12:49:17.699Z",
   "isArchived": false,
-  "versionId": "6368b1b9-b2f5-4813-a29d-75a2cfdb6c63",
+  "versionId": "f213b2be-219e-4ea6-a5eb-2e343753ee5f",
   "triggerCount": 1,
   "nodes": [
     {
@@ -47,8 +47,8 @@
       },
       "credentials": {
         "microsoftSharePointOAuth2Api": {
-          "id": "QL7mXubaZ5omAfTz",
-          "name": "VyomAnalytics_SHAREPOINT"
+          "id": "nUIPPv74gLK8eN4Y",
+          "name": "TGH_Software_Solutions_SHAREPOINT"
         }
       }
     },
@@ -153,7 +153,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "6368b1b9-b2f5-4813-a29d-75a2cfdb6c63",
+    "versionId": "f213b2be-219e-4ea6-a5eb-2e343753ee5f",
     "workflowId": "8ZiQl3ftm5bmu4AP",
     "nodes": [
       {
@@ -194,8 +194,8 @@
         },
         "credentials": {
           "microsoftSharePointOAuth2Api": {
-            "id": "QL7mXubaZ5omAfTz",
-            "name": "VyomAnalytics_SHAREPOINT"
+            "id": "nUIPPv74gLK8eN4Y",
+            "name": "TGH_Software_Solutions_SHAREPOINT"
           }
         }
       },
@@ -252,7 +252,7 @@
     "name": null,
     "description": null,
     "autosaved": false,
-    "createdAt": "2026-12-15T15:50:48.555Z",
-    "updatedAt": "2026-12-15T15:50:48.555Z"
+    "createdAt": "2026-12-17T12:49:13.717Z",
+    "updatedAt": "2026-12-17T12:49:13.717Z"
   }
 }
