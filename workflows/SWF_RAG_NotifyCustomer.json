@@ -2,11 +2,11 @@
   "id": "9NtwBk4tc8mpAhUe",
   "name": "SWF_RAG_NotifyCustomer",
   "active": true,
-  "activeVersionId": "efb58d13-92fb-47e3-a88d-14d11e44afde",
+  "activeVersionId": "182738a4-9439-4d30-a7bf-462423610c4e",
   "createdAt": "2026-08-20T11:19:57.531Z",
-  "updatedAt": "2026-12-17T11:07:09.478Z",
+  "updatedAt": "2026-12-21T12:29:50.581Z",
   "isArchived": false,
-  "versionId": "efb58d13-92fb-47e3-a88d-14d11e44afde",
+  "versionId": "182738a4-9439-4d30-a7bf-462423610c4e",
   "triggerCount": 1,
   "nodes": [
     {
@@ -717,9 +717,9 @@
         },
         "issueType": {
           "__rl": true,
-          "value": "10011",
+          "value": "10009",
           "mode": "list",
-          "cachedResultName": "Service Request"
+          "cachedResultName": "Task"
         },
         "summary": "={{ $('AI Agent').item.json.output.summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
         "additionalFields": {
@@ -728,20 +728,22 @@
             "__rl": true,
             "value": "3",
             "mode": "list",
-            "cachedResultName": "Medium"
+            "cachedResultName": "Medium",
+            "cachedResultUrl": ""
           },
           "reporter": {
             "__rl": true,
-            "value": "60e5a86a471e61006a4c51fd",
+            "value": "",
             "mode": "list",
-            "cachedResultName": "Microsoft Teams for Jira Cloud"
+            "cachedResultName": "",
+            "cachedResultUrl": ""
           }
         }
       },
       "type": "n8n-nodes-base.jira",
       "typeVersion": 1,
       "position": [
-        1344,
+        1328,
         -16
       ],
       "id": "dab1b73a-bf00-4ec4-b4f5-60ff0f00d81c",
@@ -1059,6 +1061,11 @@
             "node": "Call 'Template_SWF_Duplicate_Ticket_Check'2",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -1153,7 +1160,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "efb58d13-92fb-47e3-a88d-14d11e44afde",
+    "versionId": "182738a4-9439-4d30-a7bf-462423610c4e",
     "workflowId": "9NtwBk4tc8mpAhUe",
     "nodes": [
       {
@@ -1864,9 +1871,9 @@
           },
           "issueType": {
             "__rl": true,
-            "value": "10011",
+            "value": "10009",
             "mode": "list",
-            "cachedResultName": "Service Request"
+            "cachedResultName": "Task"
           },
           "summary": "={{ $('AI Agent').item.json.output.summary }} - {{ $('Webhook').isExecuted ? $('Webhook').item.json.query.userName : $('Start').item.json.from_user_displayName }}",
           "additionalFields": {
@@ -1875,20 +1882,22 @@
               "__rl": true,
               "value": "3",
               "mode": "list",
-              "cachedResultName": "Medium"
+              "cachedResultName": "Medium",
+              "cachedResultUrl": ""
             },
             "reporter": {
               "__rl": true,
-              "value": "60e5a86a471e61006a4c51fd",
+              "value": "",
               "mode": "list",
-              "cachedResultName": "Microsoft Teams for Jira Cloud"
+              "cachedResultName": "",
+              "cachedResultUrl": ""
             }
           }
         },
         "type": "n8n-nodes-base.jira",
         "typeVersion": 1,
         "position": [
-          1344,
+          1328,
           -16
         ],
         "id": "dab1b73a-bf00-4ec4-b4f5-60ff0f00d81c",
@@ -2206,6 +2215,11 @@
               "node": "Call 'Template_SWF_Duplicate_Ticket_Check'2",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "Merge",
+              "type": "main",
+              "index": 0
             }
           ]
         ]
@@ -2213,10 +2227,10 @@
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version efb58d13",
+    "name": "Version 182738a4",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-17T11:07:09.480Z",
-    "updatedAt": "2026-12-17T11:07:21.000Z"
+    "createdAt": "2026-12-21T12:29:50.583Z",
+    "updatedAt": "2026-12-21T12:30:11.000Z"
   }
 }
