@@ -4,9 +4,9 @@
   "active": true,
   "activeVersionId": "9f40c198-accf-4c64-8778-553d6995edad",
   "createdAt": "2026-10-13T12:24:45.990Z",
-  "updatedAt": "2026-10-14T06:44:20.473Z",
+  "updatedAt": "2026-12-22T06:34:44.868Z",
   "isArchived": false,
-  "versionId": "9f40c198-accf-4c64-8778-553d6995edad",
+  "versionId": "33b526f0-3e0f-450c-a722-12ac3972f4d8",
   "triggerCount": 0,
   "nodes": [
     {
@@ -115,7 +115,7 @@
       "credentials": {
         "microsoftOAuth2Api": {
           "id": "V9ZvtnEFVyCmxDAO",
-          "name": "Microsoft account"
+          "name": "Bala Ram Microsoft account"
         }
       }
     },
@@ -303,6 +303,27 @@
       ],
       "id": "a6dcb285-2b94-4c91-875a-0b61346834c4",
       "name": "Get row(s)"
+    },
+    {
+      "parameters": {
+        "authentication": "headerAuth",
+        "path": "db16cd46-2333-46b9-8d2f-5d3f60ce8575"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        800,
+        288
+      ],
+      "id": "72a8814e-1a09-4c44-bb43-27be9400ca1f",
+      "name": "MCP Server Trigger",
+      "webhookId": "db16cd46-2333-46b9-8d2f-5d3f60ce8575",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "rJ6d9mYreU0ebZ1w",
+          "name": "UseCase-Header Auth"
+        }
+      }
     }
   ],
   "connections": {
