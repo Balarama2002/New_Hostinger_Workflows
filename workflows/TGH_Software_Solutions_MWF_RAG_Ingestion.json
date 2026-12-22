@@ -2,15 +2,14 @@
   "id": "DOAW6dTTzD7Wj9Iw",
   "name": "TGH_Software_Solutions_MWF_RAG-Ingestion",
   "active": true,
-  "activeVersionId": "cd3bdc44-c7b8-4d88-8884-1e0e3c15a5f1",
+  "activeVersionId": "41a31a4f-1b9a-4db6-8cf8-4237f75016b4",
   "createdAt": "2026-12-17T13:31:15.340Z",
-  "updatedAt": "2026-12-21T13:23:22.546Z",
+  "updatedAt": "2026-12-22T17:20:17.737Z",
   "isArchived": false,
-  "versionId": "c85bbd57-8781-4e04-a2e7-ac0400c60c1f",
+  "versionId": "41a31a4f-1b9a-4db6-8cf8-4237f75016b4",
   "triggerCount": 1,
   "nodes": [
     {
-      "parameters": {},
       "id": "75e2dcde-fe90-455d-b912-40f1daeb05ac",
       "name": "When clicking ‘Execute workflow’",
       "type": "n8n-nodes-base.manualTrigger",
@@ -18,9 +17,18 @@
       "position": [
         -4304,
         736
-      ]
+      ],
+      "parameters": {}
     },
     {
+      "id": "8f4ac3ad-4c56-48b8-9812-c48959d4c591",
+      "name": "Pinecone Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        -4048,
+        -176
+      ],
       "parameters": {
         "mode": "insert",
         "tableName": {
@@ -32,14 +40,6 @@
           "queryName": "match_documents"
         }
       },
-      "id": "8f4ac3ad-4c56-48b8-9812-c48959d4c591",
-      "name": "Pinecone Vector Store",
-      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
-      "typeVersion": 1.4,
-      "position": [
-        -4048,
-        -176
-      ],
       "credentials": {
         "supabaseApi": {
           "id": "Hjr2hd4KY5qktPOC",
@@ -48,6 +48,14 @@
       }
     },
     {
+      "id": "3e5d3033-de37-4333-9f69-4d536425437e",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -3944,
+        56
+      ],
       "parameters": {
         "dataType": "binary",
         "textSplittingMode": "custom",
@@ -61,17 +69,17 @@
             ]
           }
         }
-      },
-      "id": "3e5d3033-de37-4333-9f69-4d536425437e",
-      "name": "Default Data Loader",
-      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
-      "typeVersion": 1.1,
-      "position": [
-        -3944,
-        56
-      ]
+      }
     },
     {
+      "id": "383c2a3f-cd4f-43c8-8427-4b0cd2396e1f",
+      "name": "Download file",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -4304,
+        -176
+      ],
       "parameters": {
         "operation": "download",
         "fileId": {
@@ -83,14 +91,6 @@
         },
         "options": {}
       },
-      "id": "383c2a3f-cd4f-43c8-8427-4b0cd2396e1f",
-      "name": "Download file",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        -4304,
-        -176
-      ],
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "DYhsSchTA1afdzus",
@@ -99,9 +99,6 @@
       }
     },
     {
-      "parameters": {
-        "chunkSize": 100
-      },
       "id": "beacf600-af07-4814-90da-7854ea2ad21a",
       "name": "Token Splitter",
       "type": "@n8n/n8n-nodes-langchain.textSplitterTokenSplitter",
@@ -109,10 +106,12 @@
       "position": [
         -3864,
         264
-      ]
+      ],
+      "parameters": {
+        "chunkSize": 100
+      }
     },
     {
-      "parameters": {},
       "id": "8889f0a1-c370-49c5-bd44-e3ec3394a7bf",
       "name": "Embeddings Mistral Cloud2",
       "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
@@ -121,6 +120,7 @@
         -4072,
         56
       ],
+      "parameters": {},
       "credentials": {
         "googlePalmApi": {
           "id": "VgygjKiJSRQJZ464",
@@ -129,12 +129,6 @@
       }
     },
     {
-      "parameters": {
-        "url": "https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/01SKB62CIAABBZLAXEE5H3VWDSX47YXGNZ/children",
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "microsoftSharePointOAuth2Api",
-        "options": {}
-      },
       "id": "83a28520-83a8-4f95-bcf8-236e6414b50b",
       "name": "Fetching File Data from Folder ID",
       "type": "n8n-nodes-base.httpRequest",
@@ -143,6 +137,12 @@
         -4080,
         736
       ],
+      "parameters": {
+        "url": "https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/01SKB62CIAABBZLAXEE5H3VWDSX47YXGNZ/children",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftSharePointOAuth2Api",
+        "options": {}
+      },
       "credentials": {
         "microsoftSharePointOAuth2Api": {
           "id": "nUIPPv74gLK8eN4Y",
@@ -151,10 +151,6 @@
       }
     },
     {
-      "parameters": {
-        "fieldToSplitOut": "value",
-        "options": {}
-      },
       "id": "30e425d4-dddf-4d60-8611-65e0b52c32c0",
       "name": "Split Out",
       "type": "n8n-nodes-base.splitOut",
@@ -162,9 +158,21 @@
       "position": [
         -3856,
         736
-      ]
+      ],
+      "parameters": {
+        "fieldToSplitOut": "value",
+        "options": {}
+      }
     },
     {
+      "id": "c9809af5-40b3-4558-8646-f189e1ae4ed7",
+      "name": "Download file4",
+      "type": "n8n-nodes-base.microsoftSharePoint",
+      "typeVersion": 1,
+      "position": [
+        -3632,
+        736
+      ],
       "parameters": {
         "site": {
           "__rl": true,
@@ -183,14 +191,6 @@
         },
         "requestOptions": {}
       },
-      "id": "c9809af5-40b3-4558-8646-f189e1ae4ed7",
-      "name": "Download file4",
-      "type": "n8n-nodes-base.microsoftSharePoint",
-      "typeVersion": 1,
-      "position": [
-        -3632,
-        736
-      ],
       "credentials": {
         "microsoftSharePointOAuth2Api": {
           "id": "nUIPPv74gLK8eN4Y",
@@ -199,6 +199,14 @@
       }
     },
     {
+      "id": "1675041c-bc60-49eb-b297-517c4f7fc5cf",
+      "name": "Pinecone Vector Store3",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        -2704,
+        880
+      ],
       "parameters": {
         "mode": "insert",
         "tableName": {
@@ -210,14 +218,6 @@
           "queryName": "match_documents"
         }
       },
-      "id": "1675041c-bc60-49eb-b297-517c4f7fc5cf",
-      "name": "Pinecone Vector Store3",
-      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
-      "typeVersion": 1.4,
-      "position": [
-        -2704,
-        880
-      ],
       "credentials": {
         "supabaseApi": {
           "id": "Hjr2hd4KY5qktPOC",
@@ -226,6 +226,14 @@
       }
     },
     {
+      "id": "7cfc3c01-ddb6-497f-8c39-17b489ed8406",
+      "name": "Default Data Loader2",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -2600,
+        1112
+      ],
       "parameters": {
         "dataType": "binary",
         "textSplittingMode": "custom",
@@ -239,25 +247,17 @@
               {
                 "name": "namespace",
                 "value": "tenant_tgh_software_solutions"
+              },
+              {
+                "name": "lastModifiedDateTime",
+                "value": "={{ $('Split Out').item.json.lastModifiedDateTime || '' }}"
               }
             ]
           }
         }
-      },
-      "id": "7cfc3c01-ddb6-497f-8c39-17b489ed8406",
-      "name": "Default Data Loader2",
-      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
-      "typeVersion": 1.1,
-      "position": [
-        -2600,
-        1112
-      ]
+      }
     },
     {
-      "parameters": {
-        "chunkOverlap": 50,
-        "options": {}
-      },
       "id": "fc7f2270-4d8f-46b4-a228-99dc465063f1",
       "name": "Recursive Character Text Splitter1",
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
@@ -265,12 +265,13 @@
       "position": [
         -2520,
         1320
-      ]
+      ],
+      "parameters": {
+        "chunkOverlap": 50,
+        "options": {}
+      }
     },
     {
-      "parameters": {
-        "options": {}
-      },
       "id": "05a8973e-9332-4be0-8c31-427fc1c21b22",
       "name": "Loop Over Items",
       "type": "n8n-nodes-base.splitInBatches",
@@ -278,10 +279,12 @@
       "position": [
         -2960,
         736
-      ]
+      ],
+      "parameters": {
+        "options": {}
+      }
     },
     {
-      "parameters": {},
       "id": "6a917e9a-33e4-43a4-ac98-f1ec9d05cdfe",
       "name": "Embeddings Google Gemini",
       "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
@@ -290,6 +293,7 @@
         -2728,
         1112
       ],
+      "parameters": {},
       "credentials": {
         "googlePalmApi": {
           "id": "VgygjKiJSRQJZ464",
@@ -298,6 +302,14 @@
       }
     },
     {
+      "id": "684b35fb-dd8c-4306-b867-fb97edd6e9d4",
+      "name": "If2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3184,
+        736
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -321,17 +333,17 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "684b35fb-dd8c-4306-b867-fb97edd6e9d4",
-      "name": "If2",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        -3184,
-        736
-      ]
+      }
     },
     {
+      "id": "623fdbc7-b0ff-4540-a234-d9a44dfaf450",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -3408,
+        736
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
@@ -345,48 +357,33 @@
         },
         "includeOtherFields": true,
         "options": {}
-      },
-      "id": "623fdbc7-b0ff-4540-a234-d9a44dfaf450",
-      "name": "Edit Fields",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        -3408,
-        736
-      ]
+      }
     },
     {
+      "id": "del-existing-chunks-supa",
+      "name": "Delete Existing Chunks",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        -2592,
+        480
+      ],
       "parameters": {
         "operation": "delete",
         "tableId": "documents",
         "filterType": "string",
         "filterString": "={{ 'metadata->>Filename=eq.' + encodeURIComponent($binary.data.fileName) + '&metadata->>namespace=eq.tenant_tgh_software_solutions' }}"
       },
-      "id": "del-existing-chunks-supa",
-      "name": "Delete Existing Chunks",
-      "type": "n8n-nodes-base.supabase",
-      "typeVersion": 1,
-      "alwaysOutputData": true,
-      "position": [
-        -2592,
-        480
-      ],
       "credentials": {
         "supabaseApi": {
           "id": "Hjr2hd4KY5qktPOC",
           "name": "TGH_Software_Solutions_SUPABASE"
         }
-      },
-      "onError": "continueRegularOutput"
+      }
     },
     {
-      "parameters": {
-        "rule": {
-          "interval": [
-            {}
-          ]
-        }
-      },
       "id": "ad3ac59f-970f-4d0d-9d08-7ce4739c5127",
       "name": "Schedule Trigger",
       "type": "n8n-nodes-base.scheduleTrigger",
@@ -394,13 +391,16 @@
       "position": [
         -4304,
         1312
-      ]
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      }
     },
     {
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "return $('Loop Over Items').item;"
-      },
       "id": "code-restore-binary-supa",
       "name": "Restore File Binary",
       "type": "n8n-nodes-base.code",
@@ -408,7 +408,82 @@
       "position": [
         -4304,
         256
-      ]
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return $('Loop Over Items').item;"
+      }
+    },
+    {
+      "id": "check-file-modified-supa",
+      "name": "Check File Modified",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        -3790,
+        624
+      ],
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "documents",
+        "limit": 1,
+        "filterType": "string",
+        "filterString": "={{ 'metadata->>Filename=eq.' + encodeURIComponent($json.name) + '&metadata->>namespace=eq.tenant_tgh_software_solutions' }}"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "Hjr2hd4KY5qktPOC",
+          "name": "TGH_Software_Solutions_SUPABASE"
+        }
+      }
+    },
+    {
+      "id": "if-file-changed-supa",
+      "name": "If File Changed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3720,
+        624
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "cond-lastmod-diff",
+              "leftValue": "={{ $json.metadata?.lastModifiedDateTime || '' }}",
+              "rightValue": "={{ $('Split Out').item.json.lastModifiedDateTime || '' }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "restore-split-item-supa",
+      "name": "Restore Split Item",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3660,
+        624
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return $('Split Out').item;"
+      }
     }
   ],
   "connections": {
@@ -482,7 +557,7 @@
       "main": [
         [
           {
-            "node": "Download file4",
+            "node": "Check File Modified",
             "type": "main",
             "index": 0
           }
@@ -593,6 +668,40 @@
       "main": [
         []
       ]
+    },
+    "Check File Modified": {
+      "main": [
+        [
+          {
+            "node": "If File Changed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If File Changed": {
+      "main": [
+        [
+          {
+            "node": "Restore Split Item",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Restore Split Item": {
+      "main": [
+        [
+          {
+            "node": "Download file4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "nodeGroups": [],
@@ -627,7 +736,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "cd3bdc44-c7b8-4d88-8884-1e0e3c15a5f1",
+    "versionId": "41a31a4f-1b9a-4db6-8cf8-4237f75016b4",
     "workflowId": "DOAW6dTTzD7Wj9Iw",
     "nodes": [
       {
@@ -637,7 +746,7 @@
         "typeVersion": 1,
         "position": [
           -4304,
-          464
+          736
         ],
         "parameters": {}
       },
@@ -756,7 +865,7 @@
         "typeVersion": 4.5,
         "position": [
           -4080,
-          464
+          736
         ],
         "parameters": {
           "url": "https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/01SKB62CIAABBZLAXEE5H3VWDSX47YXGNZ/children",
@@ -778,7 +887,7 @@
         "typeVersion": 1,
         "position": [
           -3856,
-          464
+          736
         ],
         "parameters": {
           "fieldToSplitOut": "value",
@@ -792,7 +901,7 @@
         "typeVersion": 1,
         "position": [
           -3632,
-          464
+          736
         ],
         "parameters": {
           "site": {
@@ -825,8 +934,8 @@
         "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
         "typeVersion": 1.4,
         "position": [
-          -2256,
-          464
+          -2704,
+          880
         ],
         "parameters": {
           "mode": "insert",
@@ -852,8 +961,8 @@
         "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
         "typeVersion": 1.1,
         "position": [
-          -2152,
-          696
+          -2600,
+          1112
         ],
         "parameters": {
           "dataType": "binary",
@@ -868,6 +977,10 @@
                 {
                   "name": "namespace",
                   "value": "tenant_tgh_software_solutions"
+                },
+                {
+                  "name": "lastModifiedDateTime",
+                  "value": "={{ $('Split Out').item.json.lastModifiedDateTime || '' }}"
                 }
               ]
             }
@@ -880,8 +993,8 @@
         "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
         "typeVersion": 1,
         "position": [
-          -2072,
-          904
+          -2520,
+          1320
         ],
         "parameters": {
           "chunkOverlap": 50,
@@ -895,7 +1008,7 @@
         "typeVersion": 3,
         "position": [
           -2960,
-          464
+          736
         ],
         "parameters": {
           "options": {}
@@ -907,8 +1020,8 @@
         "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
         "typeVersion": 1,
         "position": [
-          -2280,
-          696
+          -2728,
+          1112
         ],
         "parameters": {},
         "credentials": {
@@ -925,7 +1038,7 @@
         "typeVersion": 2.3,
         "position": [
           -3184,
-          464
+          736
         ],
         "parameters": {
           "conditions": {
@@ -959,7 +1072,7 @@
         "typeVersion": 3.5,
         "position": [
           -3408,
-          464
+          736
         ],
         "parameters": {
           "assignments": {
@@ -984,8 +1097,8 @@
         "alwaysOutputData": true,
         "onError": "continueRegularOutput",
         "position": [
-          -2720,
-          512
+          -2592,
+          480
         ],
         "parameters": {
           "operation": "delete",
@@ -1007,7 +1120,7 @@
         "typeVersion": 1.4,
         "position": [
           -4304,
-          816
+          1312
         ],
         "parameters": {
           "rule": {
@@ -1023,12 +1136,83 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -2800,
-          464
+          -4304,
+          256
         ],
         "parameters": {
           "mode": "runOnceForEachItem",
           "jsCode": "return $('Loop Over Items').item;"
+        }
+      },
+      {
+        "id": "check-file-modified-supa",
+        "name": "Check File Modified",
+        "type": "n8n-nodes-base.supabase",
+        "typeVersion": 1,
+        "alwaysOutputData": true,
+        "onError": "continueRegularOutput",
+        "position": [
+          -3790,
+          624
+        ],
+        "parameters": {
+          "operation": "getAll",
+          "tableId": "documents",
+          "limit": 1,
+          "filterType": "string",
+          "filterString": "={{ 'metadata->>Filename=eq.' + encodeURIComponent($json.name) + '&metadata->>namespace=eq.tenant_tgh_software_solutions' }}"
+        },
+        "credentials": {
+          "supabaseApi": {
+            "id": "Hjr2hd4KY5qktPOC",
+            "name": "TGH_Software_Solutions_SUPABASE"
+          }
+        }
+      },
+      {
+        "id": "if-file-changed-supa",
+        "name": "If File Changed",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.3,
+        "position": [
+          -3720,
+          624
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 3
+            },
+            "conditions": [
+              {
+                "id": "cond-lastmod-diff",
+                "leftValue": "={{ $json.metadata?.lastModifiedDateTime || '' }}",
+                "rightValue": "={{ $('Split Out').item.json.lastModifiedDateTime || '' }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEquals"
+                }
+              }
+            ],
+            "combinator": "and"
+          }
+        }
+      },
+      {
+        "id": "restore-split-item-supa",
+        "name": "Restore Split Item",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -3660,
+          624
+        ],
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "return $('Split Out').item;"
         }
       }
     ],
@@ -1103,7 +1287,7 @@
         "main": [
           [
             {
-              "node": "Download file4",
+              "node": "Check File Modified",
               "type": "main",
               "index": 0
             }
@@ -1149,6 +1333,11 @@
           [
             {
               "node": "Delete Existing Chunks",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Pinecone Vector Store3",
               "type": "main",
               "index": 0
             }
@@ -1202,20 +1391,42 @@
       },
       "Delete Existing Chunks": {
         "main": [
+          []
+        ]
+      },
+      "Restore File Binary": {
+        "main": [
+          []
+        ]
+      },
+      "Check File Modified": {
+        "main": [
           [
             {
-              "node": "Restore File Binary",
+              "node": "If File Changed",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "Restore File Binary": {
+      "If File Changed": {
         "main": [
           [
             {
-              "node": "Pinecone Vector Store3",
+              "node": "Restore Split Item",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          []
+        ]
+      },
+      "Restore Split Item": {
+        "main": [
+          [
+            {
+              "node": "Download file4",
               "type": "main",
               "index": 0
             }
@@ -1228,7 +1439,7 @@
     "name": null,
     "description": null,
     "autosaved": false,
-    "createdAt": "2026-12-21T13:11:10.800Z",
-    "updatedAt": "2026-12-21T13:11:10.800Z"
+    "createdAt": "2026-12-22T17:20:17.742Z",
+    "updatedAt": "2026-12-22T17:20:17.742Z"
   }
 }
