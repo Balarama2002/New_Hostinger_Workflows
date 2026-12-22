@@ -1,0 +1,800 @@
+{
+  "id": "EIN3YYOlHsNYsdDO",
+  "name": "SWF_Sandbox_Proxy_tgh-software-solutions",
+  "active": true,
+  "activeVersionId": "5ba22f4f-b5e0-45b9-a7bb-bf89b002a9bb",
+  "createdAt": "2026-12-22T17:49:51.326Z",
+  "updatedAt": "2026-12-22T18:36:38.324Z",
+  "isArchived": false,
+  "versionId": "5ba22f4f-b5e0-45b9-a7bb-bf89b002a9bb",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tgh-sandbox-tgh-software-solutions",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "sandbox-wh",
+      "name": "Webhook",
+      "webhookId": "sandbox-wh-tgh-software-solutions",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NAME": "={{ $('Webhook').item.json.body.user_name.split('(')[0] || 'HR Sandbox' }}",
+            "QUESTION": "={{ $('Webhook').item.json.body.question }}",
+            "MESSAGE_ID": "={{ 'sandbox-' + $execution.id }}",
+            "ExecutionID": "={{ $json[\"execution ID\"] }}",
+            "Tenant_ID": "={{ $('Webhook').item.json.body.tenant_id || 'TGH Software Solutions' }}",
+            "RESPONSE": "={{ $('Execute VectorSearch').item.json.teamsHtml || $('Execute VectorSearch').item.json.output || $('Execute VectorSearch').item.json.response || '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_NUMBER",
+              "displayName": "JIRA_NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_URL",
+              "displayName": "JIRA_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "QUESTION",
+              "displayName": "QUESTION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RESPONSE",
+              "displayName": "RESPONSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MESSAGE_ID",
+              "displayName": "MESSAGE_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "PROMPT_TOKENS",
+              "displayName": "PROMPT_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "COMPLETION_TOKENS",
+              "displayName": "COMPLETION_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "TOTAL_TOKENS",
+              "displayName": "TOTAL_TOKENS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ExecutionID",
+              "displayName": "ExecutionID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tenant_ID",
+              "displayName": "Tenant_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "JIRA_STATUS",
+              "displayName": "JIRA_STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_COMMENTS",
+              "displayName": "JIRA_COMMENTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_Comment_Added_Date",
+              "displayName": "JIRA_Comment_Added_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_Comment_Updated_Date",
+              "displayName": "JIRA_Comment_Updated_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "JIRA_Closed_User",
+              "displayName": "JIRA_Closed_User",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "optimizeBulk": true
+        }
+      },
+      "id": "sandbox-audit-insert",
+      "name": "Insert Audit Log",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "dMrZzxQw8hWscunF",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "body_content": "={{ $('Webhook').item.json.body.question }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "sandbox-exec",
+      "name": "Execute VectorSearch",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $('Execute VectorSearch').item.json }}",
+        "options": {}
+      },
+      "id": "sandbox-resp",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        672,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ZJIZAiPJUcDp9vkH",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ZJIZAiPJUcDp9vkH",
+          "cachedResultName": "SWF_AI_Token_Consumption"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Execution-Id": "={{ $json[\"execution ID\"] }}"
+          },
+          "matchingColumns": [
+            "Execution-Id"
+          ],
+          "schema": [
+            {
+              "id": "Execution-Id",
+              "displayName": "Execution-Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        672,
+        128
+      ],
+      "id": "7c9e1fe8-ee84-49f1-8a2c-16bb590f3bd2",
+      "name": "Call 'SWF_AI_Token_Consumption'"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Execute VectorSearch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Audit Log": {
+      "main": [
+        []
+      ]
+    },
+    "Execute VectorSearch": {
+      "main": [
+        [
+          {
+            "node": "Call 'SWF_AI_Token_Consumption'",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Insert Audit Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'SWF_AI_Token_Consumption'": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n.srv1901759.hstgr.cloud",
+            "user-agent": "node",
+            "content-length": "194",
+            "accept": "*/*",
+            "accept-encoding": "br, gzip, deflate",
+            "accept-language": "*",
+            "content-type": "application/json",
+            "sec-fetch-mode": "cors",
+            "x-forwarded-for": "103.160.27.97",
+            "x-forwarded-host": "n8n.srv1901759.hstgr.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "c399f204b69c",
+            "x-real-ip": "103.160.27.97"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "question": "What is the remote work and attendance policy?",
+            "tenant_id": "TGH Software Solutions",
+            "user_name": "TGH HR (hrcompanion@techygeekhub.com)",
+            "user_email": "hrcompanion@techygeekhub.com"
+          },
+          "webhookUrl": "https://n8n.srv1901759.hstgr.cloud/webhook/tgh-sandbox-tgh-software-solutions",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "EIN3YYOlHsNYsdDO",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-22T17:49:51.329Z",
+      "updatedAt": "2026-12-22T17:49:51.329Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "5ba22f4f-b5e0-45b9-a7bb-bf89b002a9bb",
+    "workflowId": "EIN3YYOlHsNYsdDO",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "tgh-sandbox-tgh-software-solutions",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "sandbox-wh",
+        "name": "Webhook",
+        "webhookId": "sandbox-wh-tgh-software-solutions",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          0,
+          -64
+        ]
+      },
+      {
+        "parameters": {
+          "dataTableId": {
+            "__rl": true,
+            "value": "0Xa3cI3xvJp6UKV4",
+            "mode": "list",
+            "cachedResultName": "HR_AGENT_AUDIT_LOG"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "NAME": "={{ $('Webhook').item.json.body.user_name.split('(')[0] || 'HR Sandbox' }}",
+              "QUESTION": "={{ $('Webhook').item.json.body.question }}",
+              "MESSAGE_ID": "={{ 'sandbox-' + $execution.id }}",
+              "ExecutionID": "={{ $json[\"execution ID\"] }}",
+              "Tenant_ID": "={{ $('Webhook').item.json.body.tenant_id || 'TGH Software Solutions' }}",
+              "RESPONSE": "={{ $('Execute VectorSearch').item.json.teamsHtml || $('Execute VectorSearch').item.json.output || $('Execute VectorSearch').item.json.response || '' }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "NAME",
+                "displayName": "NAME",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "JIRA_NUMBER",
+                "displayName": "JIRA_NUMBER",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_URL",
+                "displayName": "JIRA_URL",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "QUESTION",
+                "displayName": "QUESTION",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "RESPONSE",
+                "displayName": "RESPONSE",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "MESSAGE_ID",
+                "displayName": "MESSAGE_ID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Feedback",
+                "displayName": "Feedback",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "PROMPT_TOKENS",
+                "displayName": "PROMPT_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "COMPLETION_TOKENS",
+                "displayName": "COMPLETION_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "TOTAL_TOKENS",
+                "displayName": "TOTAL_TOKENS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "ExecutionID",
+                "displayName": "ExecutionID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Tenant_ID",
+                "displayName": "Tenant_ID",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "JIRA_STATUS",
+                "displayName": "JIRA_STATUS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_COMMENTS",
+                "displayName": "JIRA_COMMENTS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_Comment_Added_Date",
+                "displayName": "JIRA_Comment_Added_Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_Comment_Updated_Date",
+                "displayName": "JIRA_Comment_Updated_Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "JIRA_Closed_User",
+                "displayName": "JIRA_Closed_User",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Email",
+                "displayName": "Email",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {
+            "optimizeBulk": true
+          }
+        },
+        "id": "sandbox-audit-insert",
+        "name": "Insert Audit Log",
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          688,
+          -80
+        ]
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "dMrZzxQw8hWscunF",
+            "mode": "id"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "body_content": "={{ $('Webhook').item.json.body.question }}"
+            }
+          },
+          "options": {}
+        },
+        "id": "sandbox-exec",
+        "name": "Execute VectorSearch",
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.2,
+        "position": [
+          272,
+          -64
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $('Execute VectorSearch').item.json }}",
+          "options": {}
+        },
+        "id": "sandbox-resp",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.4,
+        "position": [
+          672,
+          -256
+        ]
+      },
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "ZJIZAiPJUcDp9vkH",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/ZJIZAiPJUcDp9vkH",
+            "cachedResultName": "SWF_AI_Token_Consumption"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Execution-Id": "={{ $json[\"execution ID\"] }}"
+            },
+            "matchingColumns": [
+              "Execution-Id"
+            ],
+            "schema": [
+              {
+                "id": "Execution-Id",
+                "displayName": "Execution-Id",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "canBeUsedToMatch": true,
+                "type": "string",
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": true
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.4,
+        "position": [
+          672,
+          128
+        ],
+        "id": "7c9e1fe8-ee84-49f1-8a2c-16bb590f3bd2",
+        "name": "Call 'SWF_AI_Token_Consumption'"
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Execute VectorSearch",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Insert Audit Log": {
+        "main": [
+          []
+        ]
+      },
+      "Execute VectorSearch": {
+        "main": [
+          [
+            {
+              "node": "Call 'SWF_AI_Token_Consumption'",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Insert Audit Log",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call 'SWF_AI_Token_Consumption'": {
+        "main": [
+          []
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Bala Rama Krishna Cherukuri",
+    "name": "Version 5ba22f4f",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-22T18:36:38.325Z",
+    "updatedAt": "2026-12-22T18:36:41.000Z"
+  }
+}
