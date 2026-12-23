@@ -2,14 +2,23 @@
   "id": "8ZiQl3ftm5bmu4AP",
   "name": "SWF_DataSource_Browser",
   "active": true,
-  "activeVersionId": "f213b2be-219e-4ea6-a5eb-2e343753ee5f",
+  "activeVersionId": "5601c6b9-9213-4dbe-934b-f5417f76ce9f",
   "createdAt": "2026-12-14T14:34:10.302Z",
-  "updatedAt": "2026-12-22T14:10:10.016Z",
+  "updatedAt": "2026-12-23T18:02:26.556Z",
   "isArchived": false,
-  "versionId": "f213b2be-219e-4ea6-a5eb-2e343753ee5f",
+  "versionId": "5601c6b9-9213-4dbe-934b-f5417f76ce9f",
   "triggerCount": 1,
   "nodes": [
     {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tgh-datasource-browser",
+        "authentication": "basicAuth",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
       "id": "wh_trigger",
       "name": "Webhook",
       "webhookId": "tgh-datasource-browser-wh",
@@ -19,32 +28,29 @@
         0,
         0
       ],
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "tgh-datasource-browser",
-        "responseMode": "responseNode",
-        "options": {
-          "allowedOrigins": "*"
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "lLINlz6NYhAXOhtW",
+          "name": "HR Agent Basic Cred"
         }
       }
     },
     {
+      "parameters": {
+        "url": "={{ $json.body.folderId ? 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/' + encodeURIComponent($json.body.folderId) + '/children' : 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/root/children' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftSharePointOAuth2Api",
+        "options": {}
+      },
       "id": "list_source_node",
       "name": "List SharePoint Items",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "alwaysOutputData": true,
       "position": [
-        260,
+        256,
         0
       ],
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $json.body.folderId ? 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/' + encodeURIComponent($json.body.folderId) + '/children' : 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/root/children' }}",
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "microsoftSharePointOAuth2Api",
-        "options": {}
-      },
       "credentials": {
         "microsoftSharePointOAuth2Api": {
           "id": "nUIPPv74gLK8eN4Y",
@@ -53,14 +59,6 @@
       }
     },
     {
-      "id": "wh_respond",
-      "name": "Respond to Webhook",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        520,
-        0
-      ],
       "parameters": {
         "respondWith": "allIncomingItems",
         "options": {
@@ -73,7 +71,15 @@
             ]
           }
         }
-      }
+      },
+      "id": "wh_respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        528,
+        0
+      ]
     }
   ],
   "connections": {
@@ -141,7 +147,9 @@
       }
     ]
   },
-  "meta": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "tags": [],
   "shared": [
     {
@@ -153,10 +161,19 @@
     }
   ],
   "activeVersion": {
-    "versionId": "f213b2be-219e-4ea6-a5eb-2e343753ee5f",
+    "versionId": "5601c6b9-9213-4dbe-934b-f5417f76ce9f",
     "workflowId": "8ZiQl3ftm5bmu4AP",
     "nodes": [
       {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "tgh-datasource-browser",
+          "authentication": "basicAuth",
+          "responseMode": "responseNode",
+          "options": {
+            "allowedOrigins": "*"
+          }
+        },
         "id": "wh_trigger",
         "name": "Webhook",
         "webhookId": "tgh-datasource-browser-wh",
@@ -166,32 +183,29 @@
           0,
           0
         ],
-        "parameters": {
-          "httpMethod": "POST",
-          "path": "tgh-datasource-browser",
-          "responseMode": "responseNode",
-          "options": {
-            "allowedOrigins": "*"
+        "credentials": {
+          "httpBasicAuth": {
+            "id": "lLINlz6NYhAXOhtW",
+            "name": "HR Agent Basic Cred"
           }
         }
       },
       {
+        "parameters": {
+          "url": "={{ $json.body.folderId ? 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/' + encodeURIComponent($json.body.folderId) + '/children' : 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/root/children' }}",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "microsoftSharePointOAuth2Api",
+          "options": {}
+        },
         "id": "list_source_node",
         "name": "List SharePoint Items",
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.2,
         "alwaysOutputData": true,
         "position": [
-          260,
+          256,
           0
         ],
-        "parameters": {
-          "method": "GET",
-          "url": "={{ $json.body.folderId ? 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/items/' + encodeURIComponent($json.body.folderId) + '/children' : 'https://netorgft15042087.sharepoint.com/_api/v2.0/drive/root/children' }}",
-          "authentication": "predefinedCredentialType",
-          "nodeCredentialType": "microsoftSharePointOAuth2Api",
-          "options": {}
-        },
         "credentials": {
           "microsoftSharePointOAuth2Api": {
             "id": "nUIPPv74gLK8eN4Y",
@@ -200,14 +214,6 @@
         }
       },
       {
-        "id": "wh_respond",
-        "name": "Respond to Webhook",
-        "type": "n8n-nodes-base.respondToWebhook",
-        "typeVersion": 1.5,
-        "position": [
-          520,
-          0
-        ],
         "parameters": {
           "respondWith": "allIncomingItems",
           "options": {
@@ -220,7 +226,15 @@
               ]
             }
           }
-        }
+        },
+        "id": "wh_respond",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          528,
+          0
+        ]
       }
     ],
     "connections": {
@@ -249,10 +263,10 @@
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": null,
-    "description": null,
-    "autosaved": false,
-    "createdAt": "2026-12-17T12:49:13.717Z",
-    "updatedAt": "2026-12-17T12:49:13.717Z"
+    "name": "Version 5601c6b9",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-23T18:02:26.557Z",
+    "updatedAt": "2026-12-23T18:02:29.000Z"
   }
 }
