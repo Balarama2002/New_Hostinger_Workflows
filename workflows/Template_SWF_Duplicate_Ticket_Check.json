@@ -2,14 +2,22 @@
   "id": "Dclz992GKaYRs00l",
   "name": "Template_SWF_Duplicate_Ticket_Check",
   "active": true,
-  "activeVersionId": "12590d7e-4d2f-4199-b062-693bf59fc0e5",
+  "activeVersionId": "207892b1-6d8d-4ce5-af40-bca6579d0c34",
   "createdAt": "2026-12-17T10:26:22.076Z",
-  "updatedAt": "2026-12-17T10:30:56.999Z",
+  "updatedAt": "2026-12-23T11:23:25.101Z",
   "isArchived": false,
-  "versionId": "12590d7e-4d2f-4199-b062-693bf59fc0e5",
+  "versionId": "207892b1-6d8d-4ce5-af40-bca6579d0c34",
   "triggerCount": 0,
   "nodes": [
     {
+      "id": "24d9e6ec-c69a-4178-9577-dec5ea4952e1",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        416
+      ],
       "parameters": {
         "workflowInputs": {
           "values": [
@@ -31,20 +39,26 @@
             {
               "name": "similarity_threshold",
               "type": "number"
+            },
+            {
+              "name": "watcher_name"
+            },
+            {
+              "name": "watcher_chat_id"
             }
           ]
         }
-      },
-      "id": "24d9e6ec-c69a-4178-9577-dec5ea4952e1",
-      "name": "When Executed by Another Workflow",
-      "type": "n8n-nodes-base.executeWorkflowTrigger",
-      "typeVersion": 1.1,
-      "position": [
-        0,
-        416
-      ]
+      }
     },
     {
+      "id": "67c6b0f0-8f16-4e62-b85d-30f5c86446d6",
+      "name": "Is Save Mode?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        416
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -67,17 +81,17 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "67c6b0f0-8f16-4e62-b85d-30f5c86446d6",
-      "name": "Is Save Mode?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        224,
-        416
-      ]
+      }
     },
     {
+      "id": "1c4b26fb-d3f6-4876-9f07-557766e5b011",
+      "name": "Prepare Ticket Document",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        208
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
@@ -108,17 +122,17 @@
           ]
         },
         "options": {}
-      },
-      "id": "1c4b26fb-d3f6-4876-9f07-557766e5b011",
-      "name": "Prepare Ticket Document",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        512,
-        208
-      ]
+      }
     },
     {
+      "id": "3d54353d-e8e0-438d-84ee-cbca4931d778",
+      "name": "Save Ticket Vector",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        832,
+        0
+      ],
       "parameters": {
         "mode": "insert",
         "pineconeIndex": {
@@ -131,14 +145,6 @@
           "pineconeNamespace": "tickets_cache"
         }
       },
-      "id": "3d54353d-e8e0-438d-84ee-cbca4931d778",
-      "name": "Save Ticket Vector",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
-      "typeVersion": 1.3,
-      "position": [
-        832,
-        0
-      ],
       "credentials": {
         "pineconeApi": {
           "id": "ubFhaw4xfNfUylOC",
@@ -147,7 +153,6 @@
       }
     },
     {
-      "parameters": {},
       "id": "13d2d491-0229-450e-b425-ed9a34cbd1cf",
       "name": "Embeddings Google Gemini (Save)",
       "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
@@ -156,6 +161,7 @@
         800,
         224
       ],
+      "parameters": {},
       "credentials": {
         "googlePalmApi": {
           "id": "KQBQgkPqPhjQnbPh",
@@ -164,6 +170,14 @@
       }
     },
     {
+      "id": "90a7a74b-77b8-443b-ab10-fc6e809c6f8b",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        928,
+        224
+      ],
       "parameters": {
         "jsonMode": "expressionData",
         "jsonData": "={{ $json.text }}",
@@ -186,21 +200,9 @@
             ]
           }
         }
-      },
-      "id": "90a7a74b-77b8-443b-ab10-fc6e809c6f8b",
-      "name": "Default Data Loader",
-      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
-      "typeVersion": 1.1,
-      "position": [
-        928,
-        224
-      ]
+      }
     },
     {
-      "parameters": {
-        "chunkOverlap": 50,
-        "options": {}
-      },
       "id": "a51a8144-8bdd-42da-83b1-4a4fcf50a241",
       "name": "Text Splitter",
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
@@ -208,9 +210,21 @@
       "position": [
         1008,
         432
-      ]
+      ],
+      "parameters": {
+        "chunkOverlap": 50,
+        "options": {}
+      }
     },
     {
+      "id": "d062e35c-20f5-4066-8e96-cfdf4b9257b8",
+      "name": "Return Saved",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1296,
+        208
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
@@ -229,17 +243,18 @@
           ]
         },
         "options": {}
-      },
-      "id": "d062e35c-20f5-4066-8e96-cfdf4b9257b8",
-      "name": "Return Saved",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        1296,
-        208
-      ]
+      }
     },
     {
+      "id": "49e2b7c8-0bce-494c-921b-594c38026df4",
+      "name": "Search Similar Tickets",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "alwaysOutputData": true,
+      "position": [
+        448,
+        608
+      ],
       "parameters": {
         "mode": "load",
         "pineconeIndex": {
@@ -254,15 +269,6 @@
           "pineconeNamespace": "tickets_cache"
         }
       },
-      "id": "49e2b7c8-0bce-494c-921b-594c38026df4",
-      "name": "Search Similar Tickets",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
-      "typeVersion": 1.3,
-      "position": [
-        448,
-        608
-      ],
-      "alwaysOutputData": true,
       "credentials": {
         "pineconeApi": {
           "id": "ubFhaw4xfNfUylOC",
@@ -271,7 +277,6 @@
       }
     },
     {
-      "parameters": {},
       "id": "433864cd-030b-42c9-89cf-32ff99e0e284",
       "name": "Embeddings Google Gemini (Search)",
       "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
@@ -280,6 +285,7 @@
         528,
         832
       ],
+      "parameters": {},
       "credentials": {
         "googlePalmApi": {
           "id": "KQBQgkPqPhjQnbPh",
@@ -288,6 +294,14 @@
       }
     },
     {
+      "id": "cce90fd6-9a56-40cb-91e7-3fb3a89a920c",
+      "name": "Similar Match Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        944,
+        608
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -319,39 +333,39 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "cce90fd6-9a56-40cb-91e7-3fb3a89a920c",
-      "name": "Similar Match Found?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        944,
-        608
-      ]
+      }
     },
     {
+      "id": "9fc9afc9-a87a-4aea-b0df-8b00254e4fa3",
+      "name": "Get Jira Issue",
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "onError": "continueErrorOutput",
+      "position": [
+        1296,
+        512
+      ],
       "parameters": {
         "operation": "get",
         "issueKey": "={{ $json.document.metadata.ticket_key }}",
         "additionalFields": {}
       },
-      "id": "9fc9afc9-a87a-4aea-b0df-8b00254e4fa3",
-      "name": "Get Jira Issue",
-      "type": "n8n-nodes-base.jira",
-      "typeVersion": 1,
-      "position": [
-        1296,
-        512
-      ],
       "credentials": {
         "jiraSoftwareCloudApi": {
           "id": "6niYeoA8FKoTDP95",
           "name": "Jira SW Cloud account"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "74c5b79a-62fe-42c0-9548-ab0f3f322fb1",
+      "name": "Is Ticket Still Open?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        448
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -383,17 +397,17 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "74c5b79a-62fe-42c0-9548-ab0f3f322fb1",
-      "name": "Is Ticket Still Open?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        1520,
-        448
-      ]
+      }
     },
     {
+      "id": "ff60d82b-042c-4ecc-8e29-e388536ec345",
+      "name": "Return Duplicate Found",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        400
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
@@ -406,41 +420,41 @@
             {
               "id": "dup-key",
               "name": "existingKey",
-              "value": "={{ $json.key }}",
+              "value": "={{ $('Get Jira Issue').item.json.key }}",
               "type": "string"
             },
             {
               "id": "dup-status",
               "name": "existingStatus",
-              "value": "={{ $json.fields?.status?.name || \"Open\" }}",
+              "value": "={{ $('Get Jira Issue').item.json.fields?.status?.name || \"Open\" }}",
               "type": "string"
             },
             {
               "id": "dup-summary",
               "name": "existingSummary",
-              "value": "={{ $json.fields?.summary || \"\" }}",
+              "value": "={{ $('Get Jira Issue').item.json.fields?.summary || \"\" }}",
               "type": "string"
             },
             {
               "id": "dup-score",
               "name": "similarityScore",
-              "value": "={{ $(\"Search Similar Tickets\").item.json.score || 0 }}",
+              "value": "={{ $('Search Similar Tickets').item.json.score || 0 }}",
               "type": "number"
             }
           ]
         },
         "options": {}
-      },
-      "id": "ff60d82b-042c-4ecc-8e29-e388536ec345",
-      "name": "Return Duplicate Found",
+      }
+    },
+    {
+      "id": "19b835c6-19aa-4f09-b9ec-ff9400da5517",
+      "name": "Return No Duplicate (Closed)",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
         1744,
-        400
-      ]
-    },
-    {
+        608
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
@@ -459,17 +473,17 @@
           ]
         },
         "options": {}
-      },
-      "id": "19b835c6-19aa-4f09-b9ec-ff9400da5517",
-      "name": "Return No Duplicate (Closed)",
+      }
+    },
+    {
+      "id": "55af16b1-e6b7-4a04-bb8e-88baca96ae58",
+      "name": "Return No Duplicate",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1744,
-        608
-      ]
-    },
-    {
+        1296,
+        704
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
@@ -488,15 +502,97 @@
           ]
         },
         "options": {}
-      },
-      "id": "55af16b1-e6b7-4a04-bb8e-88baca96ae58",
-      "name": "Return No Duplicate",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      }
+    },
+    {
+      "id": "dup-get-audit",
+      "name": "Get Master Audit Row",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
       "position": [
-        1296,
-        704
-      ]
+        1740,
+        400
+      ],
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "JIRA_NUMBER",
+              "keyValue": "={{ $('Get Jira Issue').item.json.key }}"
+            }
+          ]
+        },
+        "returnAll": false
+      }
+    },
+    {
+      "id": "dup-append-watcher",
+      "name": "Append Watcher",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        400
+      ],
+      "parameters": {
+        "jsCode": "const trig = $('When Executed by Another Workflow').first().json || {};\nconst wName = String(trig.watcher_name || '').trim();\nconst wChat = String(trig.watcher_chat_id || '').trim();\nconst row = $input.first()?.json || {};\nlet list = [];\ntry {\n  const parsed = typeof row.WATCHERS === 'string' ? JSON.parse(row.WATCHERS) : row.WATCHERS;\n  if (Array.isArray(parsed)) list = parsed;\n} catch {}\nif (wChat && !list.some((w) => w.chatId === wChat) && row.CHAT_ID !== wChat) {\n  list.push({ name: wName || 'Employee', chatId: wChat, addedAt: new Date().toISOString() });\n}\nreturn [{ json: { watchersJson: JSON.stringify(list), count: list.length } }];"
+      }
+    },
+    {
+      "id": "dup-save-watchers",
+      "name": "Save Master Watchers",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2180,
+        400
+      ],
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0Xa3cI3xvJp6UKV4",
+          "mode": "list",
+          "cachedResultName": "HR_AGENT_AUDIT_LOG"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "JIRA_NUMBER",
+              "keyValue": "={{ $('Get Jira Issue').item.json.key }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "WATCHERS": "={{ $json.watchersJson }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "WATCHERS",
+              "displayName": "WATCHERS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -646,7 +742,7 @@
       "main": [
         [
           {
-            "node": "Return Duplicate Found",
+            "node": "Get Master Audit Row",
             "type": "main",
             "index": 0
           }
@@ -654,6 +750,39 @@
         [
           {
             "node": "Return No Duplicate (Closed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Master Audit Row": {
+      "main": [
+        [
+          {
+            "node": "Append Watcher",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Watcher": {
+      "main": [
+        [
+          {
+            "node": "Save Master Watchers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Master Watchers": {
+      "main": [
+        [
+          {
+            "node": "Return Duplicate Found",
             "type": "main",
             "index": 0
           }
@@ -684,10 +813,18 @@
     }
   ],
   "activeVersion": {
-    "versionId": "12590d7e-4d2f-4199-b062-693bf59fc0e5",
+    "versionId": "207892b1-6d8d-4ce5-af40-bca6579d0c34",
     "workflowId": "Dclz992GKaYRs00l",
     "nodes": [
       {
+        "id": "24d9e6ec-c69a-4178-9577-dec5ea4952e1",
+        "name": "When Executed by Another Workflow",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.1,
+        "position": [
+          0,
+          416
+        ],
         "parameters": {
           "workflowInputs": {
             "values": [
@@ -709,20 +846,26 @@
               {
                 "name": "similarity_threshold",
                 "type": "number"
+              },
+              {
+                "name": "watcher_name"
+              },
+              {
+                "name": "watcher_chat_id"
               }
             ]
           }
-        },
-        "id": "24d9e6ec-c69a-4178-9577-dec5ea4952e1",
-        "name": "When Executed by Another Workflow",
-        "type": "n8n-nodes-base.executeWorkflowTrigger",
-        "typeVersion": 1.1,
-        "position": [
-          0,
-          416
-        ]
+        }
       },
       {
+        "id": "67c6b0f0-8f16-4e62-b85d-30f5c86446d6",
+        "name": "Is Save Mode?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          224,
+          416
+        ],
         "parameters": {
           "conditions": {
             "options": {
@@ -745,17 +888,17 @@
             "combinator": "and"
           },
           "options": {}
-        },
-        "id": "67c6b0f0-8f16-4e62-b85d-30f5c86446d6",
-        "name": "Is Save Mode?",
-        "type": "n8n-nodes-base.if",
-        "typeVersion": 2.2,
-        "position": [
-          224,
-          416
-        ]
+        }
       },
       {
+        "id": "1c4b26fb-d3f6-4876-9f07-557766e5b011",
+        "name": "Prepare Ticket Document",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          512,
+          208
+        ],
         "parameters": {
           "assignments": {
             "assignments": [
@@ -786,17 +929,17 @@
             ]
           },
           "options": {}
-        },
-        "id": "1c4b26fb-d3f6-4876-9f07-557766e5b011",
-        "name": "Prepare Ticket Document",
-        "type": "n8n-nodes-base.set",
-        "typeVersion": 3.4,
-        "position": [
-          512,
-          208
-        ]
+        }
       },
       {
+        "id": "3d54353d-e8e0-438d-84ee-cbca4931d778",
+        "name": "Save Ticket Vector",
+        "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+        "typeVersion": 1.3,
+        "position": [
+          832,
+          0
+        ],
         "parameters": {
           "mode": "insert",
           "pineconeIndex": {
@@ -809,14 +952,6 @@
             "pineconeNamespace": "tickets_cache"
           }
         },
-        "id": "3d54353d-e8e0-438d-84ee-cbca4931d778",
-        "name": "Save Ticket Vector",
-        "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
-        "typeVersion": 1.3,
-        "position": [
-          832,
-          0
-        ],
         "credentials": {
           "pineconeApi": {
             "id": "ubFhaw4xfNfUylOC",
@@ -825,7 +960,6 @@
         }
       },
       {
-        "parameters": {},
         "id": "13d2d491-0229-450e-b425-ed9a34cbd1cf",
         "name": "Embeddings Google Gemini (Save)",
         "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
@@ -834,6 +968,7 @@
           800,
           224
         ],
+        "parameters": {},
         "credentials": {
           "googlePalmApi": {
             "id": "KQBQgkPqPhjQnbPh",
@@ -842,6 +977,14 @@
         }
       },
       {
+        "id": "90a7a74b-77b8-443b-ab10-fc6e809c6f8b",
+        "name": "Default Data Loader",
+        "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+        "typeVersion": 1.1,
+        "position": [
+          928,
+          224
+        ],
         "parameters": {
           "jsonMode": "expressionData",
           "jsonData": "={{ $json.text }}",
@@ -864,21 +1007,9 @@
               ]
             }
           }
-        },
-        "id": "90a7a74b-77b8-443b-ab10-fc6e809c6f8b",
-        "name": "Default Data Loader",
-        "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
-        "typeVersion": 1.1,
-        "position": [
-          928,
-          224
-        ]
+        }
       },
       {
-        "parameters": {
-          "chunkOverlap": 50,
-          "options": {}
-        },
         "id": "a51a8144-8bdd-42da-83b1-4a4fcf50a241",
         "name": "Text Splitter",
         "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
@@ -886,9 +1017,21 @@
         "position": [
           1008,
           432
-        ]
+        ],
+        "parameters": {
+          "chunkOverlap": 50,
+          "options": {}
+        }
       },
       {
+        "id": "d062e35c-20f5-4066-8e96-cfdf4b9257b8",
+        "name": "Return Saved",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1296,
+          208
+        ],
         "parameters": {
           "assignments": {
             "assignments": [
@@ -907,17 +1050,18 @@
             ]
           },
           "options": {}
-        },
-        "id": "d062e35c-20f5-4066-8e96-cfdf4b9257b8",
-        "name": "Return Saved",
-        "type": "n8n-nodes-base.set",
-        "typeVersion": 3.4,
-        "position": [
-          1296,
-          208
-        ]
+        }
       },
       {
+        "id": "49e2b7c8-0bce-494c-921b-594c38026df4",
+        "name": "Search Similar Tickets",
+        "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+        "typeVersion": 1.3,
+        "alwaysOutputData": true,
+        "position": [
+          448,
+          608
+        ],
         "parameters": {
           "mode": "load",
           "pineconeIndex": {
@@ -932,15 +1076,6 @@
             "pineconeNamespace": "tickets_cache"
           }
         },
-        "id": "49e2b7c8-0bce-494c-921b-594c38026df4",
-        "name": "Search Similar Tickets",
-        "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
-        "typeVersion": 1.3,
-        "position": [
-          448,
-          608
-        ],
-        "alwaysOutputData": true,
         "credentials": {
           "pineconeApi": {
             "id": "ubFhaw4xfNfUylOC",
@@ -949,7 +1084,6 @@
         }
       },
       {
-        "parameters": {},
         "id": "433864cd-030b-42c9-89cf-32ff99e0e284",
         "name": "Embeddings Google Gemini (Search)",
         "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
@@ -958,6 +1092,7 @@
           528,
           832
         ],
+        "parameters": {},
         "credentials": {
           "googlePalmApi": {
             "id": "KQBQgkPqPhjQnbPh",
@@ -966,6 +1101,14 @@
         }
       },
       {
+        "id": "cce90fd6-9a56-40cb-91e7-3fb3a89a920c",
+        "name": "Similar Match Found?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          944,
+          608
+        ],
         "parameters": {
           "conditions": {
             "options": {
@@ -997,39 +1140,39 @@
             "combinator": "and"
           },
           "options": {}
-        },
-        "id": "cce90fd6-9a56-40cb-91e7-3fb3a89a920c",
-        "name": "Similar Match Found?",
-        "type": "n8n-nodes-base.if",
-        "typeVersion": 2.2,
-        "position": [
-          944,
-          608
-        ]
+        }
       },
       {
+        "id": "9fc9afc9-a87a-4aea-b0df-8b00254e4fa3",
+        "name": "Get Jira Issue",
+        "type": "n8n-nodes-base.jira",
+        "typeVersion": 1,
+        "onError": "continueErrorOutput",
+        "position": [
+          1296,
+          512
+        ],
         "parameters": {
           "operation": "get",
           "issueKey": "={{ $json.document.metadata.ticket_key }}",
           "additionalFields": {}
         },
-        "id": "9fc9afc9-a87a-4aea-b0df-8b00254e4fa3",
-        "name": "Get Jira Issue",
-        "type": "n8n-nodes-base.jira",
-        "typeVersion": 1,
-        "position": [
-          1296,
-          512
-        ],
         "credentials": {
           "jiraSoftwareCloudApi": {
             "id": "6niYeoA8FKoTDP95",
             "name": "Jira SW Cloud account"
           }
-        },
-        "onError": "continueErrorOutput"
+        }
       },
       {
+        "id": "74c5b79a-62fe-42c0-9548-ab0f3f322fb1",
+        "name": "Is Ticket Still Open?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          1520,
+          448
+        ],
         "parameters": {
           "conditions": {
             "options": {
@@ -1061,17 +1204,17 @@
             "combinator": "and"
           },
           "options": {}
-        },
-        "id": "74c5b79a-62fe-42c0-9548-ab0f3f322fb1",
-        "name": "Is Ticket Still Open?",
-        "type": "n8n-nodes-base.if",
-        "typeVersion": 2.2,
-        "position": [
-          1520,
-          448
-        ]
+        }
       },
       {
+        "id": "ff60d82b-042c-4ecc-8e29-e388536ec345",
+        "name": "Return Duplicate Found",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          2420,
+          400
+        ],
         "parameters": {
           "assignments": {
             "assignments": [
@@ -1084,41 +1227,41 @@
               {
                 "id": "dup-key",
                 "name": "existingKey",
-                "value": "={{ $json.key }}",
+                "value": "={{ $('Get Jira Issue').item.json.key }}",
                 "type": "string"
               },
               {
                 "id": "dup-status",
                 "name": "existingStatus",
-                "value": "={{ $json.fields?.status?.name || \"Open\" }}",
+                "value": "={{ $('Get Jira Issue').item.json.fields?.status?.name || \"Open\" }}",
                 "type": "string"
               },
               {
                 "id": "dup-summary",
                 "name": "existingSummary",
-                "value": "={{ $json.fields?.summary || \"\" }}",
+                "value": "={{ $('Get Jira Issue').item.json.fields?.summary || \"\" }}",
                 "type": "string"
               },
               {
                 "id": "dup-score",
                 "name": "similarityScore",
-                "value": "={{ $(\"Search Similar Tickets\").item.json.score || 0 }}",
+                "value": "={{ $('Search Similar Tickets').item.json.score || 0 }}",
                 "type": "number"
               }
             ]
           },
           "options": {}
-        },
-        "id": "ff60d82b-042c-4ecc-8e29-e388536ec345",
-        "name": "Return Duplicate Found",
+        }
+      },
+      {
+        "id": "19b835c6-19aa-4f09-b9ec-ff9400da5517",
+        "name": "Return No Duplicate (Closed)",
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
           1744,
-          400
-        ]
-      },
-      {
+          608
+        ],
         "parameters": {
           "assignments": {
             "assignments": [
@@ -1137,17 +1280,17 @@
             ]
           },
           "options": {}
-        },
-        "id": "19b835c6-19aa-4f09-b9ec-ff9400da5517",
-        "name": "Return No Duplicate (Closed)",
+        }
+      },
+      {
+        "id": "55af16b1-e6b7-4a04-bb8e-88baca96ae58",
+        "name": "Return No Duplicate",
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          1744,
-          608
-        ]
-      },
-      {
+          1296,
+          704
+        ],
         "parameters": {
           "assignments": {
             "assignments": [
@@ -1166,15 +1309,97 @@
             ]
           },
           "options": {}
-        },
-        "id": "55af16b1-e6b7-4a04-bb8e-88baca96ae58",
-        "name": "Return No Duplicate",
-        "type": "n8n-nodes-base.set",
-        "typeVersion": 3.4,
+        }
+      },
+      {
+        "id": "dup-get-audit",
+        "name": "Get Master Audit Row",
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
         "position": [
-          1296,
-          704
-        ]
+          1740,
+          400
+        ],
+        "parameters": {
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "value": "0Xa3cI3xvJp6UKV4",
+            "mode": "list",
+            "cachedResultName": "HR_AGENT_AUDIT_LOG"
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "JIRA_NUMBER",
+                "keyValue": "={{ $('Get Jira Issue').item.json.key }}"
+              }
+            ]
+          },
+          "returnAll": false
+        }
+      },
+      {
+        "id": "dup-append-watcher",
+        "name": "Append Watcher",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1960,
+          400
+        ],
+        "parameters": {
+          "jsCode": "const trig = $('When Executed by Another Workflow').first().json || {};\nconst wName = String(trig.watcher_name || '').trim();\nconst wChat = String(trig.watcher_chat_id || '').trim();\nconst row = $input.first()?.json || {};\nlet list = [];\ntry {\n  const parsed = typeof row.WATCHERS === 'string' ? JSON.parse(row.WATCHERS) : row.WATCHERS;\n  if (Array.isArray(parsed)) list = parsed;\n} catch {}\nif (wChat && !list.some((w) => w.chatId === wChat) && row.CHAT_ID !== wChat) {\n  list.push({ name: wName || 'Employee', chatId: wChat, addedAt: new Date().toISOString() });\n}\nreturn [{ json: { watchersJson: JSON.stringify(list), count: list.length } }];"
+        }
+      },
+      {
+        "id": "dup-save-watchers",
+        "name": "Save Master Watchers",
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          2180,
+          400
+        ],
+        "parameters": {
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "value": "0Xa3cI3xvJp6UKV4",
+            "mode": "list",
+            "cachedResultName": "HR_AGENT_AUDIT_LOG"
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "JIRA_NUMBER",
+                "keyValue": "={{ $('Get Jira Issue').item.json.key }}"
+              }
+            ]
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "WATCHERS": "={{ $json.watchersJson }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "WATCHERS",
+                "displayName": "WATCHERS",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        }
       }
     ],
     "connections": {
@@ -1324,7 +1549,7 @@
         "main": [
           [
             {
-              "node": "Return Duplicate Found",
+              "node": "Get Master Audit Row",
               "type": "main",
               "index": 0
             }
@@ -1337,14 +1562,47 @@
             }
           ]
         ]
+      },
+      "Get Master Audit Row": {
+        "main": [
+          [
+            {
+              "node": "Append Watcher",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Append Watcher": {
+        "main": [
+          [
+            {
+              "node": "Save Master Watchers",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Save Master Watchers": {
+        "main": [
+          [
+            {
+              "node": "Return Duplicate Found",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version 12590d7e",
-    "description": "",
-    "autosaved": true,
-    "createdAt": "2026-12-17T10:30:57.001Z",
-    "updatedAt": "2026-12-17T11:06:25.000Z"
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "createdAt": "2026-12-23T11:23:25.102Z",
+    "updatedAt": "2026-12-23T11:23:25.102Z"
   }
 }
