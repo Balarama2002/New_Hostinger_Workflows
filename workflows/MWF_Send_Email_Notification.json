@@ -2,17 +2,18 @@
   "id": "9sBzfdzAz6mYV1Za",
   "name": "MWF_Send Email Notification",
   "active": true,
-  "activeVersionId": "09bee1c2-ef46-4738-bc69-6a2ca7d08f16",
+  "activeVersionId": "4f6f36d7-117c-4496-92ac-e5e81fa513ed",
   "createdAt": "2026-11-27T07:33:05.017Z",
-  "updatedAt": "2026-12-21T07:30:27.801Z",
+  "updatedAt": "2026-12-23T17:59:42.551Z",
   "isArchived": false,
-  "versionId": "09bee1c2-ef46-4738-bc69-6a2ca7d08f16",
+  "versionId": "4f6f36d7-117c-4496-92ac-e5e81fa513ed",
   "triggerCount": 1,
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
         "path": "email-service",
+        "authentication": "basicAuth",
         "options": {}
       },
       "type": "n8n-nodes-base.webhook",
@@ -23,7 +24,13 @@
       ],
       "id": "2f962b1a-032d-4616-a8b2-33b894b8f336",
       "name": "Webhook",
-      "webhookId": "e29cd1d1-4156-4e34-a558-479d2eff943a"
+      "webhookId": "e29cd1d1-4156-4e34-a558-479d2eff943a",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "lLINlz6NYhAXOhtW",
+          "name": "HR Agent Basic Cred"
+        }
+      }
     },
     {
       "parameters": {
@@ -815,13 +822,14 @@
     }
   ],
   "activeVersion": {
-    "versionId": "09bee1c2-ef46-4738-bc69-6a2ca7d08f16",
+    "versionId": "4f6f36d7-117c-4496-92ac-e5e81fa513ed",
     "workflowId": "9sBzfdzAz6mYV1Za",
     "nodes": [
       {
         "parameters": {
           "httpMethod": "POST",
           "path": "email-service",
+          "authentication": "basicAuth",
           "options": {}
         },
         "type": "n8n-nodes-base.webhook",
@@ -832,7 +840,13 @@
         ],
         "id": "2f962b1a-032d-4616-a8b2-33b894b8f336",
         "name": "Webhook",
-        "webhookId": "e29cd1d1-4156-4e34-a558-479d2eff943a"
+        "webhookId": "e29cd1d1-4156-4e34-a558-479d2eff943a",
+        "credentials": {
+          "httpBasicAuth": {
+            "id": "lLINlz6NYhAXOhtW",
+            "name": "HR Agent Basic Cred"
+          }
+        }
       },
       {
         "parameters": {
@@ -1555,10 +1569,10 @@
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version 09bee1c2",
+    "name": "Version 4f6f36d7",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-21T07:30:27.807Z",
-    "updatedAt": "2026-12-21T07:31:13.000Z"
+    "createdAt": "2026-12-23T17:59:42.553Z",
+    "updatedAt": "2026-12-23T18:00:52.000Z"
   }
 }
