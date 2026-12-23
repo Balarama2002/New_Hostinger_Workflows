@@ -2,17 +2,18 @@
   "id": "EIN3YYOlHsNYsdDO",
   "name": "SWF_Sandbox_Proxy_tgh-software-solutions",
   "active": true,
-  "activeVersionId": "5ba22f4f-b5e0-45b9-a7bb-bf89b002a9bb",
+  "activeVersionId": "231705c8-38ea-4153-8ed6-837c6770f151",
   "createdAt": "2026-12-22T17:49:51.326Z",
-  "updatedAt": "2026-12-22T18:36:38.324Z",
+  "updatedAt": "2026-12-23T18:01:29.825Z",
   "isArchived": false,
-  "versionId": "5ba22f4f-b5e0-45b9-a7bb-bf89b002a9bb",
+  "versionId": "231705c8-38ea-4153-8ed6-837c6770f151",
   "triggerCount": 1,
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
         "path": "tgh-sandbox-tgh-software-solutions",
+        "authentication": "basicAuth",
         "responseMode": "responseNode",
         "options": {}
       },
@@ -24,7 +25,13 @@
       "position": [
         0,
         -64
-      ]
+      ],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "lLINlz6NYhAXOhtW",
+          "name": "HR Agent Basic Cred"
+        }
+      }
     },
     {
       "parameters": {
@@ -413,7 +420,9 @@
       }
     ]
   },
-  "meta": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "tags": [],
   "shared": [
     {
@@ -425,13 +434,14 @@
     }
   ],
   "activeVersion": {
-    "versionId": "5ba22f4f-b5e0-45b9-a7bb-bf89b002a9bb",
+    "versionId": "231705c8-38ea-4153-8ed6-837c6770f151",
     "workflowId": "EIN3YYOlHsNYsdDO",
     "nodes": [
       {
         "parameters": {
           "httpMethod": "POST",
           "path": "tgh-sandbox-tgh-software-solutions",
+          "authentication": "basicAuth",
           "responseMode": "responseNode",
           "options": {}
         },
@@ -443,7 +453,13 @@
         "position": [
           0,
           -64
-        ]
+        ],
+        "credentials": {
+          "httpBasicAuth": {
+            "id": "lLINlz6NYhAXOhtW",
+            "name": "HR Agent Basic Cred"
+          }
+        }
       },
       {
         "parameters": {
@@ -791,10 +807,10 @@
     },
     "nodeGroups": [],
     "authors": "Bala Rama Krishna Cherukuri",
-    "name": "Version 5ba22f4f",
+    "name": "Version 231705c8",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-22T18:36:38.325Z",
-    "updatedAt": "2026-12-22T18:36:41.000Z"
+    "createdAt": "2026-12-23T18:01:29.826Z",
+    "updatedAt": "2026-12-23T18:01:32.000Z"
   }
 }
