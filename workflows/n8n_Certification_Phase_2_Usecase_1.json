@@ -1,0 +1,95 @@
+{
+  "id": "DKkdJknOjvCpofuL",
+  "name": "n8n Certification Phase 2 Usecase 1",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-23T06:23:21.473Z",
+  "updatedAt": "2026-12-23T06:26:08.590Z",
+  "isArchived": false,
+  "versionId": "4b76c79b-6c46-4412-b830-503d6c582087",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9f4de54c-abb1-4fef-9b04-580d6239bded",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://learn.app.n8n.cloud/webhook/course/foundations/register",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "assessment_id",
+              "value": "a757ea50f7de1562ea6c59e3aa8e96ab"
+            },
+            {
+              "name": "workflow_name",
+              "value": "Section 1 - Academy Registration"
+            },
+            {
+              "name": "tag",
+              "value": "foundations-course"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e027b4c6-2269-4432-b377-96d04b2e92a1",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "4qENLyg3Eed7BSVR",
+          "name": "n8n Academy API Key"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "DKkdJknOjvCpofuL",
+      "projectId": "2qHCdIvoXHur7xyh",
+      "createdAt": "2026-12-23T06:23:21.481Z",
+      "updatedAt": "2026-12-23T06:23:21.481Z"
+    }
+  ],
+  "activeVersion": null
+}
