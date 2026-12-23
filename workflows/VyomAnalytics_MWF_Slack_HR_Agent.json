@@ -1,12 +1,12 @@
 {
-  "id": "4REBrPoBSx3hh1oR",
+  "id": "0cp5inOEeczMwihP",
   "name": "VyomAnalytics_MWF_Slack_HR_Agent",
   "active": false,
   "activeVersionId": null,
-  "createdAt": "2026-12-15T15:33:37.565Z",
-  "updatedAt": "2026-12-15T15:33:37.565Z",
-  "isArchived": false,
-  "versionId": "f912249b-7659-4891-b091-b123c57aa653",
+  "createdAt": "2026-12-15T15:10:24.526Z",
+  "updatedAt": "2026-12-15T15:15:47.000Z",
+  "isArchived": true,
+  "versionId": "ea5115e2-04f0-4ae4-a8ab-5fae1d494e7a",
   "triggerCount": 0,
   "nodes": [
     {
@@ -209,7 +209,7 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "1nySgTQLPxZQlgG0",
+          "value": "FKVPZYmpLq7w1NVW",
           "mode": "id",
           "cachedResultName": "VyomAnalytics_SWF_RAG_VectorSearch"
         },
@@ -813,10 +813,10 @@
   "shared": [
     {
       "role": "workflow:owner",
-      "workflowId": "4REBrPoBSx3hh1oR",
+      "workflowId": "0cp5inOEeczMwihP",
       "projectId": "2qHCdIvoXHur7xyh",
-      "createdAt": "2026-12-15T15:33:37.566Z",
-      "updatedAt": "2026-12-15T15:33:37.566Z"
+      "createdAt": "2026-12-15T15:10:24.528Z",
+      "updatedAt": "2026-12-15T15:10:24.528Z"
     }
   ],
   "activeVersion": null
